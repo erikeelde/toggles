@@ -240,10 +240,22 @@ fun Navigation(
                 },
                 navigateToScopeView = { applicationId: Long ->
                     backStack.add(Scope(applicationId))
-                }
+                },
+                onApplicationMissing = backStack::removeApplicationScreens,
             ) { backStack.removeLastOrNull() }
         }
     )
+}
+
+internal fun MutableList<NavKey>.removeApplicationScreens(configurations: Configurations) {
+    // Each application owns the editor and scope entries that follow it in the back stack.
+    var inRemovedApplication = false
+    removeAll { key ->
+        if (key is Configurations || TopLevelDestination.entries.any { it.route == key }) {
+            inRemovedApplication = key == configurations
+        }
+        inRemovedApplication
+    }
 }
 
 @AndroidEntryPoint

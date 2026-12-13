@@ -64,6 +64,7 @@ fun EntryProviderScope<NavKey>.configurationsNavigations(
     navigateToStringConfiguration: (scopeId: Long, configurationId: Long) -> Unit,
     navigateToEnumConfiguration: (scopeId: Long, configurationId: Long) -> Unit,
     navigateToScopeView: (Long) -> Unit,
+    onApplicationMissing: (Configurations) -> Unit,
     back: () -> Unit,
 ) {
     entry<Configurations>(
@@ -75,6 +76,11 @@ fun EntryProviderScope<NavKey>.configurationsNavigations(
             )
 
         val uiState = viewModel.state.collectAsStateWithLifecycle()
+
+        if (uiState.value.applicationMissing) {
+            LaunchedEffect(configurations) { onApplicationMissing(configurations) }
+            return@entry
+        }
 
         val launcher =
             rememberLauncherForActivityResult(contract = ActivityResultContracts.StartActivityForResult()) {}
@@ -143,6 +149,7 @@ fun EntryProviderScope<NavKey>.configurationsNavigations(
                         }
                     },
                     actions = {
+                        val application = uiState.value.application ?: return@AppBarWithSearch
                         var showMenu by rememberSaveable { mutableStateOf(false) }
 
                         DropdownMenu(
@@ -151,7 +158,7 @@ fun EntryProviderScope<NavKey>.configurationsNavigations(
                         ) {
                             DropdownMenuItem(
                                 text = { Text("Start application") },
-                                onClick = { viewModel.restartApplication(requireNotNull(uiState.value.application)) },
+                                onClick = { viewModel.restartApplication(application) },
                                 leadingIcon = {
                                     Icon(
                                         imageVector = Icons.Outlined.Cyclone,
@@ -168,7 +175,7 @@ fun EntryProviderScope<NavKey>.configurationsNavigations(
                                             Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
                                             Uri.fromParts(
                                                 "package",
-                                                requireNotNull(uiState.value.application).packageName,
+                                                application.packageName,
                                                 null
                                             )
                                         )
@@ -183,7 +190,7 @@ fun EntryProviderScope<NavKey>.configurationsNavigations(
                             )
                             DropdownMenuItem(
                                 text = { Text("Scopes") },
-                                onClick = { navigateToScopeView(requireNotNull(uiState.value.application).id) },
+                                onClick = { navigateToScopeView(application.id) },
                                 leadingIcon = {
                                     Icon(
                                         imageVector = Icons.AutoMirrored.Outlined.List,
@@ -194,14 +201,14 @@ fun EntryProviderScope<NavKey>.configurationsNavigations(
                             DropdownMenuItem(
                                 text = {
                                     Text(
-                                        if (uiState.value.application?.agentControlEnabled == true) {
+                                        if (application.agentControlEnabled) {
                                             "Disable agent control"
                                         } else {
                                             "Enable agent control"
                                         }
                                     )
                                 },
-                                onClick = { viewModel.toggleAgentControl(requireNotNull(uiState.value.application)) },
+                                onClick = { viewModel.toggleAgentControl(application) },
                                 leadingIcon = {
                                     Icon(
                                         imageVector = Icons.Outlined.SmartToy,
@@ -211,7 +218,10 @@ fun EntryProviderScope<NavKey>.configurationsNavigations(
                             )
                             DropdownMenuItem(
                                 text = { Text("Delete") },
-                                onClick = { viewModel.deleteApplication(requireNotNull(uiState.value.application)) },
+                                onClick = {
+                                    showMenu = false
+                                    viewModel.deleteApplication(application)
+                                },
                                 leadingIcon = {
                                     Icon(
                                         imageVector = Icons.Outlined.Delete,

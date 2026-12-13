@@ -33,12 +33,12 @@ interface TogglesScopeDao {
     @Query(
         "SELECT * FROM " + ScopeTable.TABLE_NAME + " WHERE " + ScopeTable.COL_APP_ID + " = (:applicationId) ORDER BY " + ScopeTable.COL_SELECTED_TIMESTAMP + " DESC LIMIT 1"
     )
-    fun getSelectedScopeFlow(applicationId: Long): Flow<TogglesScope>
+    fun getSelectedScopeFlow(applicationId: Long): Flow<TogglesScope?>
 
     @Query(
         "SELECT * FROM " + ScopeTable.TABLE_NAME + " WHERE " + ScopeTable.COL_APP_ID + " = (:applicationId) AND " + ScopeTable.COL_NAME + " = '" + TogglesScope.SCOPE_DEFAULT + "'"
     )
-    fun getDefaultScopeFlow(applicationId: Long): Flow<TogglesScope>
+    fun getDefaultScopeFlow(applicationId: Long): Flow<TogglesScope?>
 
     @Query(
         "SELECT * FROM " + ScopeTable.TABLE_NAME + " WHERE " + ScopeTable.COL_APP_ID + " = (:applicationId) AND " + ScopeTable.COL_NAME + " = '" + TogglesScope.SCOPE_DEFAULT + "'"
