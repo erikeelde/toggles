@@ -41,11 +41,6 @@ class SystemAgentControlNotifier(
     // process restart is fine (arguably desirable — it re-surfaces the disclosure rather than
     // letting "already told them once, years ago" go stale), and this doesn't need the migration
     // and cleanup story a persisted "already notified" flag would.
-    //
-    // Collections.newSetFromMap rather than ConcurrentHashMap.newKeySet(): the latter is API 24+
-    // and this module's minSdk is 23, so it would throw NoSuchMethodError on older devices. Lint
-    // caught this; no unit test could, because Robolectric runs on a full JVM where the method
-    // exists regardless of the declared minSdk.
     private val alreadyNotified: MutableSet<String> =
         Collections.newSetFromMap(ConcurrentHashMap<String, Boolean>())
 
