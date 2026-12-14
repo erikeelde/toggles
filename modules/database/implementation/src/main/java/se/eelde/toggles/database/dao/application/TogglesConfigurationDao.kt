@@ -92,7 +92,7 @@ interface TogglesConfigurationDao {
     fun getTogglesConfigurationById(applicationId: Long, configurationId: Long): TogglesConfiguration?
 
     @Query("SELECT * FROM configuration WHERE id = :configurationId")
-    fun getConfiguration(configurationId: Long): Flow<TogglesConfiguration>
+    fun getConfiguration(configurationId: Long): Flow<TogglesConfiguration?>
 
     @Transaction
     @Query(

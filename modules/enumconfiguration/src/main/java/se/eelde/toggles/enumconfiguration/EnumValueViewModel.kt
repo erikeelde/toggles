@@ -95,7 +95,7 @@ class EnumValueViewModel @AssistedInject internal constructor(
 
         viewModelScope.launch {
             configurationDao.getConfiguration(configurationId).collect {
-                _state.value = reduce(_state.value, PartialViewState.NewConfiguration(it.key))
+                _state.value = reduce(_state.value, PartialViewState.NewConfiguration(it?.key))
             }
         }
         viewModelScope.launch {

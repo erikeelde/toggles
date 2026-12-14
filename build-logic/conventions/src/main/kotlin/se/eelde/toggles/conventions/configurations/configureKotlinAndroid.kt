@@ -33,7 +33,7 @@ internal fun Project.configureKotlinAndroid(
     enableExplicitApi: Boolean = false,
 ) {
     commonExtension.compileSdk = 37
-    commonExtension.defaultConfig.minSdk = 23
+    commonExtension.defaultConfig.minSdk = 24
 
     configureKotlin<KotlinAndroidProjectExtension>(enableExplicitApi)
     configureLint(commonExtension)

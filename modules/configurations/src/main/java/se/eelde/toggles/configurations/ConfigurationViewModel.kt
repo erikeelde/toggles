@@ -15,7 +15,6 @@ import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
-import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
@@ -28,6 +27,7 @@ import se.eelde.toggles.database.dao.application.TogglesScopeDao
 
 internal data class ViewState(
     val application: TogglesApplication? = null,
+    val applicationMissing: Boolean = false,
     val configurations: List<TogglesConfigurationWithValues> = listOf(),
     val defaultScope: TogglesScope? = null,
     val selectedScope: TogglesScope? = null,
@@ -74,7 +74,7 @@ class ConfigurationViewModel @AssistedInject internal constructor(
 
         viewModelScope.launch {
             combine(
-                applicationDao.getApplicationFlow(applicationId).filterNotNull(),
+                applicationDao.getApplicationFlow(applicationId),
                 scopeDao.getSelectedScopeFlow(applicationId = applicationId),
                 scopeDao.getDefaultScopeFlow(applicationId = applicationId),
             ) { application, selectedScope, defaultScope ->
@@ -87,6 +87,7 @@ class ConfigurationViewModel @AssistedInject internal constructor(
                 _state.update {
                     it.copy(
                         application = newState.application,
+                        applicationMissing = newState.application == null,
                         selectedScope = newState.selectedScope,
                         defaultScope = newState.defaultScope
                     )
