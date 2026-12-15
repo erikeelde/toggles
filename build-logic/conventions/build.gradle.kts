@@ -14,7 +14,6 @@ dependencies {
     compileOnly(libs.com.android.tools.build.gradle)
     compileOnly(libs.android.tools.common)
     compileOnly(libs.org.jetbrains.kotlin.compose.compiler.gradle.plugin)
-    compileOnly(libs.org.jetbrains.kotlin.kotlin.build.tools.api)
     compileOnly(libs.org.jetbrains.kotlin.kotlin.gradle.plugin)
     compileOnly(libs.com.google.devtools.ksp.com.google.devtools.ksp.gradle.plugin)
     compileOnly(libs.io.gitlab.arturbosch.detekt.detekt.gradle.plugin)

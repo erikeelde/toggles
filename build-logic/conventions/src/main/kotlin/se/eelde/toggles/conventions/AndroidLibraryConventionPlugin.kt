@@ -9,6 +9,7 @@ import org.gradle.api.tasks.testing.Test
 import org.gradle.kotlin.dsl.apply
 import org.gradle.kotlin.dsl.configure
 import org.jetbrains.kotlin.gradle.dsl.KotlinAndroidProjectExtension
+import org.jetbrains.kotlin.gradle.dsl.abi.ExperimentalAbiValidation
 import se.eelde.toggles.conventions.configurations.configureKotlinAndroid
 import se.eelde.toggles.conventions.configurations.libs
 
@@ -39,13 +40,15 @@ class AndroidLibraryConventionPlugin : Plugin<Project> {
                 }
             }
 
-            configureKotlinAbi()
             configureJavaCompatibility(8)
             configureKotlinCompatibility(
                 libs.findVersion("kotlinCompatibility").get().requiredVersion
             )
 
             extensions.configure<KotlinAndroidProjectExtension> {
+                @OptIn(ExperimentalAbiValidation::class)
+                abiValidation()
+
                 // Kotlin 2.5 deprecates 2.2, the oldest language level we can still publish for consumers.
                 compilerOptions.freeCompilerArgs.addAll(
                     "-Xsuppress-version-warnings",
