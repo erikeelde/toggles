@@ -5,7 +5,6 @@ plugins {
     alias(libs.plugins.toggles.android.library)
     id("org.jetbrains.dokka")
     alias(libs.plugins.com.vanniktech.maven.publish)
-    alias(libs.plugins.org.jetbrains.kotlinx.binary.compatibility.validator)
 }
 
 android {

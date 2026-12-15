@@ -216,3 +216,14 @@ class MyNoOpTogglesPreferences(context: Context) : TogglesPreferences {
 - JDK 21
 - Android 7.0 (API 24) or higher. All Toggles Android modules follow the minimum SDK required by the AndroidX dependencies used in the project.
 - Android SDK Platform 37.2 (for building the project)
+
+### Library compatibility
+
+Run `./gradlew checkKotlinAbi` to compare the public JVM signatures in each
+published release AAR with its tracked `api/<module>.api` file. The same
+validation runs during `./gradlew check`.
+
+For an intentional API change, review the reported diff and run
+`./gradlew :toggles-core:updateKotlinAbi` for the affected module. Commit the
+reviewed API file with the change. Check Kotlin source compatibility separately,
+especially when changing nullability.

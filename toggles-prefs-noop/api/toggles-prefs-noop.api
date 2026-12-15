@@ -12,4 +12,3 @@ public final class se/eelde/toggles/prefs/TogglesPreferencesImpl : se/eelde/togg
 	public fun getInt (Ljava/lang/String;I)I
 	public fun getString (Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 }
-

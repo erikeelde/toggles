@@ -21,7 +21,6 @@ class AndroidLibraryConventionPlugin : Plugin<Project> {
             apply(plugin = "toggles.dagp")
             apply(plugin = "org.jetbrains.dokka")
             apply(plugin = "com.vanniktech.maven.publish")
-            apply(plugin = "org.jetbrains.kotlinx.binary-compatibility-validator")
 
             extensions.configure<LibraryExtension> {
                 configureKotlinAndroid(commonExtension = this, enableExplicitApi = false)
@@ -40,6 +39,7 @@ class AndroidLibraryConventionPlugin : Plugin<Project> {
                 }
             }
 
+            configureKotlinAbi()
             configureJavaCompatibility(8)
             configureKotlinCompatibility(
                 libs.findVersion("kotlinCompatibility").get().requiredVersion

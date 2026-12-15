@@ -12,4 +12,3 @@ public final class se/eelde/toggles/flow/TogglesImpl : se/eelde/toggles/flow/Tog
 	public fun toggle (Ljava/lang/String;Ljava/lang/String;)Lkotlinx/coroutines/flow/Flow;
 	public fun toggle (Ljava/lang/String;Z)Lkotlinx/coroutines/flow/Flow;
 }
-
