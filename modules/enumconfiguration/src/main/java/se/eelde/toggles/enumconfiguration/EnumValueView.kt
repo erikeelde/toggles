@@ -8,8 +8,8 @@ import androidx.compose.foundation.selection.selectable
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Link
-import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonGroup
+import androidx.compose.material3.ButtonGroupDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
@@ -87,7 +87,7 @@ fun EnumValueView(
 }
 
 @Composable
-@Suppress("LongParameterList", "DEPRECATION")
+@Suppress("LongParameterList")
 internal fun EnumValueView(
     state: ViewState,
     setEnumValue: suspend (String) -> Unit,
@@ -113,7 +113,6 @@ internal fun EnumValueView(
                                     setEnumValue(togglesPredefinedConfigurationValue.value.toString())
                                 }
                             },
-                            headlineContent = { Text(text = togglesPredefinedConfigurationValue.value.toString()) },
                             leadingContent = {
                                 if (state.expressiveList) {
                                     RadioButton(selected = selected, onClick = null)
@@ -124,20 +123,23 @@ internal fun EnumValueView(
                                     )
                                 }
                             }
-                        )
+                        ) {
+                            Text(text = togglesPredefinedConfigurationValue.value.toString())
+                        }
                     }
                 }
             }
             @OptIn(ExperimentalMaterial3ExpressiveApi::class)
-            ButtonGroup(modifier = Modifier.fillMaxWidth().padding(8.dp)) {
-                Button(modifier = Modifier.padding(8.dp), onClick = {
+            ButtonGroup(
+                overflowIndicator = { ButtonGroupDefaults.OverflowIndicator(it) },
+                modifier = Modifier.fillMaxWidth().padding(8.dp),
+            ) {
+                clickableItem(label = "Revert", onClick = {
                     scope.launch {
                         revert()
                         popBackStack()
                     }
-                }) {
-                    Text("Revert")
-                }
+                })
             }
         }
     }

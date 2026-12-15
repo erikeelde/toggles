@@ -15,7 +15,7 @@ buildscript {
 }
 
 plugins {
-    id("dev.premex.pulse") version "0.3.4"
+    id("dev.premex.pulse") version "0.4.1"
     alias(libs.plugins.nl.littlerobots.version.catalog.update)
     alias(libs.plugins.com.github.triplet.play) apply false
     alias(libs.plugins.com.google.devtools.ksp) apply false

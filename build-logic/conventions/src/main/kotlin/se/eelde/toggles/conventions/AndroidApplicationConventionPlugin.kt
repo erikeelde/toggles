@@ -21,7 +21,9 @@ class AndroidApplicationConventionPlugin : Plugin<Project> {
 
             extensions.configure<ApplicationExtension> {
                 configureKotlinAndroid(this)
-                defaultConfig.targetSdk = 37
+                defaultConfig.targetSdk {
+                    version = release(37)
+                }
                 testOptions.animationsDisabled = true
                 configureGradleManagedDevices(this)
 

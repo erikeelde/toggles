@@ -215,4 +215,4 @@ class MyNoOpTogglesPreferences(context: Context) : TogglesPreferences {
 
 - JDK 21
 - Android 7.0 (API 24) or higher. All Toggles Android modules follow the minimum SDK required by the AndroidX dependencies used in the project.
-- Android SDK API 36 (for building the project)
+- Android SDK Platform 37.2 (for building the project)

@@ -13,6 +13,11 @@ class HiltConventionPlugin : Plugin<Project> {
 
             dependencies {
                 "ksp"(libs.findLibrary("com.google.dagger.hilt.compiler").get())
+                constraints {
+                    add("ksp", libs.findLibrary("org.jetbrains.kotlin.kotlin.metadata.jvm").get()) {
+                        because("Hilt must read metadata emitted by the project Kotlin compiler")
+                    }
+                }
             }
 
             // Add support for Jvm Module, base on org.jetbrains.kotlin.jvm

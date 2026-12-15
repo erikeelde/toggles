@@ -8,7 +8,7 @@ Toggles is a multi-module Android library for feature switching. It stores featu
 
 ## Build Commands
 
-Requires **Java 21** and **Android SDK** (API 36). Gradle 9.4.0 with Kotlin DSL.
+Requires **Java 21** and **Android SDK** (API 37.2). Gradle 9.9.4 with Kotlin DSL.
 
 ```bash
 # PR validation (interactive — mirrors CI)

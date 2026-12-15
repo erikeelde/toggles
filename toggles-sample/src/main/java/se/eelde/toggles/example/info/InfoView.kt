@@ -23,23 +23,22 @@ fun InfoView(viewModel: TogglesInfoViewModel, modifier: Modifier = Modifier) {
 private fun InfoView(viewState: InfoViewState, modifier: Modifier = Modifier) {
     val scrollState = rememberScrollState()
     Column(modifier = modifier.verticalScroll(scrollState)) {
-        ListItem(headlineContent = {
+        ListItem {
             Text(text = "Configurations")
-        })
+        }
 
         viewState.configurations.forEach {
-            ListItem(headlineContent = {
+            ListItem(supportingContent = { Text(text = it.type) }) {
                 Text(text = it.key)
-            }, supportingContent = {
-                Text(text = it.type)
-            })
+            }
 
             it.values.forEach {
-                ListItem(modifier = Modifier.padding(start = 16.dp), headlineContent = {
+                ListItem(
+                    modifier = Modifier.padding(start = 16.dp),
+                    supportingContent = { Text(text = it.toString()) }
+                ) {
                     Text(text = "${it.id}")
-                }, supportingContent = {
-                    Text(text = it.toString())
-                })
+                }
             }
         }
     }

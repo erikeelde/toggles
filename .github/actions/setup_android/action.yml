@@ -14,7 +14,7 @@ runs:
       uses: premex-ab/setup-android-cli@35c853708c8a6981651bb0060a17e01fac0143b1 # v1.1.0
       with:
         packages: |
-          platforms/android-37.0
+          platforms/android-37.2
           build-tools/36.0.0
           platform-tools
           ${{ inputs.extra-packages }}

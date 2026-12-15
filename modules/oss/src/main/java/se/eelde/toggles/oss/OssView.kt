@@ -93,14 +93,13 @@ fun OssView(artifacts: ImmutableList<ViewData>, modifier: Modifier = Modifier) {
             }
             items(list) { artifact ->
                 ListItem(
-                    headlineContent = {
-                        Text(text = artifact.title)
-                    },
                     modifier = Modifier.clickable {
                         alertTitle = artifact.title
                         licenses.addAll(artifact.licenses)
                     }
-                )
+                ) {
+                    Text(text = artifact.title)
+                }
             }
         }
     }
@@ -144,9 +143,6 @@ fun LicenseSelector(title: String, licenses: ImmutableList<License>, close: () -
                 Column {
                     licenses.forEach { license ->
                         ListItem(
-                            headlineContent = {
-                                Text(text = license.title)
-                            },
                             leadingContent = {
                                 Icon(
                                     imageVector = Icons.Filled.Link,
@@ -156,7 +152,9 @@ fun LicenseSelector(title: String, licenses: ImmutableList<License>, close: () -
                             modifier = Modifier.clickable {
                                 uriHandler.openUri(license.url)
                             }
-                        )
+                        ) {
+                            Text(text = license.title)
+                        }
                     }
                 }
             },

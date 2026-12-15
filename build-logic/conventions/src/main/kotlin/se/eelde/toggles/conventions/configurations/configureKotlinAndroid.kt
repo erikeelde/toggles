@@ -18,7 +18,6 @@ package se.eelde.toggles.conventions.configurations
 
 import com.android.build.api.dsl.CommonExtension
 import org.gradle.api.Project
-import org.gradle.kotlin.dsl.assign
 import org.gradle.kotlin.dsl.configure
 import org.jetbrains.kotlin.gradle.dsl.ExplicitApiMode
 import org.jetbrains.kotlin.gradle.dsl.KotlinAndroidProjectExtension
@@ -32,8 +31,14 @@ internal fun Project.configureKotlinAndroid(
     commonExtension: CommonExtension,
     enableExplicitApi: Boolean = false,
 ) {
-    commonExtension.compileSdk = 37
-    commonExtension.defaultConfig.minSdk = 24
+    commonExtension.compileSdk {
+        version = release(37) {
+            minorApiLevel = 2
+        }
+    }
+    commonExtension.defaultConfig.minSdk {
+        version = release(24)
+    }
 
     configureKotlin<KotlinAndroidProjectExtension>(enableExplicitApi)
     configureLint(commonExtension)
@@ -58,8 +63,6 @@ private inline fun <reified T : KotlinBaseExtension> Project.configureKotlin(ena
                 explicitApi = ExplicitApiMode.Strict
             }
             jvmToolchain(21)
-            allWarningsAsErrors = warningsAsErrors
-            freeCompilerArgs.add("-Xannotation-target-all")
-            freeCompilerArgs.add("-Xannotation-default-target=param-property")
+            allWarningsAsErrors.set(warningsAsErrors)
         }
     }
