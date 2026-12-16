@@ -1,3 +1,6 @@
+// Detekt 1.23.8 crashes in ktlint WrappingRule on Kotlin 2.5 named destructuring.
+@file:Suppress("Wrapping")
+
 package se.eelde.toggles.agent
 
 import android.content.pm.PackageManager
@@ -52,6 +55,7 @@ class AgentCallHandler(
     packageManager: PackageManager,
 ) {
 
+    @Suppress("UnusedPrivateProperty") // Detekt misses the use in the destructuring declaration.
     private val applicationProvisioner =
         AgentApplicationProvisioner(agentDao, agentMutationDao, packageManager, clock)
     private val configurationValueDeleter =
@@ -295,8 +299,7 @@ class AgentCallHandler(
 
         // Always resolves — see AgentApplicationProvisioner's kdoc for why an unresolvable
         // package is no longer a failure, only a note in the response below.
-        val resolution = applicationProvisioner.resolveOrCreate(packageName)
-        val application = resolution.application
+        (val application, val packageVerified) = applicationProvisioner.resolveOrCreate(packageName)
 
         if (!application.agentControlEnabled) {
             return AgentError.json(
@@ -329,14 +332,14 @@ class AgentCallHandler(
             AgentMutationResponse(
                 method = AgentCallContract.METHOD_CREATE_CONFIGURATION,
                 summary = "created configuration \"$key\" ($type) for $packageName" +
-                    unverifiedPackageNote(packageName, resolution.packageVerified),
+                    unverifiedPackageNote(packageName, packageVerified),
                 applicationPackage = packageName,
                 configurationId = configurationId,
                 configurationKey = key,
                 scopeId = null,
                 scopeName = null,
                 value = null,
-                packageVerified = resolution.packageVerified
+                packageVerified = packageVerified
             )
         )
     }

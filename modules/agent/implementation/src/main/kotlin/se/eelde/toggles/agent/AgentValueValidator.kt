@@ -28,31 +28,21 @@ object AgentValueValidator {
      */
     fun rejectionReason(type: String, value: String, predefinedValues: List<String?>): String? =
         when (type) {
-            TYPE_BOOLEAN -> if (value == "true" || value == "false") {
-                null
-            } else {
+            TYPE_BOOLEAN if value != "true" && value != "false" ->
                 "a boolean configuration accepts exactly \"true\" or \"false\", got \"$value\". " +
                     "The client library parses with String.toBoolean(), which would silently read " +
                     "this as false rather than reporting an error."
-            }
 
-            TYPE_INTEGER -> if (value.toIntOrNull() != null) {
-                null
-            } else {
+            TYPE_INTEGER if value.toIntOrNull() == null ->
                 "an integer configuration accepts a decimal Int, got \"$value\". The client " +
                     "library parses with String.toInt(), which would throw NumberFormatException " +
                     "inside the consuming app."
-            }
 
-            TYPE_STRING -> null
-
-            TYPE_ENUM -> if (predefinedValues.contains(value)) {
-                null
-            } else {
+            TYPE_ENUM if value !in predefinedValues ->
                 "an enum configuration accepts only its predefined values " +
                     "${predefinedValues.filterNotNull()}, got \"$value\"."
-            }
 
+            in VALID_TYPES -> null
             else -> "unknown configuration type \"$type\"; cannot validate the value."
         }
 }
