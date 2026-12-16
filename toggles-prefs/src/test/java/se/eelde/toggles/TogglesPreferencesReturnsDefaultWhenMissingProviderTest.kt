@@ -21,7 +21,8 @@ internal class TogglesPreferencesReturnsDefaultWhenMissingProviderTest {
     private val key = "myKey"
 
     private enum class TestEnum {
-        FIRST, SECOND
+        FIRST,
+        SECOND,
     }
 
     @Before

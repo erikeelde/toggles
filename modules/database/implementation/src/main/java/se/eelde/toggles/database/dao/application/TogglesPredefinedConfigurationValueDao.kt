@@ -20,10 +20,7 @@ interface TogglesPredefinedConfigurationValueDao {
     @Query(
         """SELECT * FROM ${PredefinedConfigurationValueTable.TABLE_NAME} WHERE ${PredefinedConfigurationValueTable.COL_CONFIG_ID} = (:configurationId) AND ${PredefinedConfigurationValueTable.COL_VALUE} = (:value) """
     )
-    fun getByConfigurationAndValueId(
-        configurationId: Long,
-        value: String
-    ): TogglesPredefinedConfigurationValue
+    fun getByConfigurationAndValueId(configurationId: Long, value: String): TogglesPredefinedConfigurationValue
 
     @Insert
     fun insert(fullConfig: TogglesPredefinedConfigurationValue): Long

@@ -25,10 +25,7 @@ import se.eelde.toggles.core.TogglesProviderContract.toggleUri
 import java.util.concurrent.atomic.AtomicReference
 
 @Suppress("TooManyFunctions")
-internal class TogglesProvider(
-    context: Context,
-    private val dispatcher: CoroutineDispatcher = Dispatchers.IO,
-) {
+internal class TogglesProvider(context: Context, private val dispatcher: CoroutineDispatcher = Dispatchers.IO) {
     private val contentResolver: ContentResolver = context.applicationContext.contentResolver
     private val providerAvailable: Boolean = configurationUri().authority?.let { authority ->
         context.applicationContext.packageManager.resolveContentProvider(authority, 0)
@@ -55,8 +52,7 @@ internal class TogglesProvider(
 
     // Returns the actively selected scope (highest timestamp). This may be the default scope
     // when no other scope has been explicitly selected by the user.
-    fun getSelectedScope(scopes: List<ToggleScope>): ToggleScope? =
-        scopes.maxByOrNull { it.timeStamp }
+    fun getSelectedScope(scopes: List<ToggleScope>): ToggleScope? = scopes.maxByOrNull { it.timeStamp }
 
     fun getConfigurationValueForScope(
         scopeId: Long,

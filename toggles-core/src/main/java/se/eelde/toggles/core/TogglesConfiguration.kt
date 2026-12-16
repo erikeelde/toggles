@@ -22,8 +22,7 @@ public class TogglesConfiguration private constructor(
 
         public fun setId(id: Long): Builder = apply { this.id = id }
 
-        public fun setType(@Toggle.ToggleType type: String): Builder =
-            apply { this.type = type }
+        public fun setType(@Toggle.ToggleType type: String): Builder = apply { this.type = type }
 
         /**
          * Sets the key identifying this configuration. Required: [build] throws
@@ -32,19 +31,14 @@ public class TogglesConfiguration private constructor(
          */
         public fun setKey(key: String): Builder = apply { this.key = key }
 
-        public fun build(): TogglesConfiguration =
-            TogglesConfiguration(
-                id = id,
-                type = type,
-                key = requireValidKey(key, ColumnNames.Configuration.COL_KEY)
-            )
+        public fun build(): TogglesConfiguration = TogglesConfiguration(
+            id = id,
+            type = type,
+            key = requireValidKey(key, ColumnNames.Configuration.COL_KEY)
+        )
     }
 
-    public fun copy(
-        id: Long = this.id,
-        type: String = this.type,
-        key: String = this.key,
-    ): TogglesConfiguration =
+    public fun copy(id: Long = this.id, type: String = this.type, key: String = this.key): TogglesConfiguration =
         TogglesConfiguration(
             id = id,
             type = type,
@@ -77,38 +71,31 @@ public class TogglesConfiguration private constructor(
         return result
     }
 
-    override fun toString(): String {
-        return "TogglesConfiguration(id=$id, type='$type', key='$key')"
-    }
+    override fun toString(): String = "TogglesConfiguration(id=$id, type='$type', key='$key')"
 
     public companion object {
         @JvmStatic
-        public fun fromContentValues(values: ContentValues): TogglesConfiguration {
-            return TogglesConfiguration(
-                id = values.getAsLong(ColumnNames.Configuration.COL_ID) ?: 0,
-                type = requireNotNull(values.getAsString(ColumnNames.Configuration.COL_TYPE)) {
-                    "Missing required field: ${ColumnNames.Configuration.COL_TYPE}"
-                },
-                key = requireValidKey(
-                    values.getAsString(ColumnNames.Configuration.COL_KEY),
-                    ColumnNames.Configuration.COL_KEY
-                ),
+        public fun fromContentValues(values: ContentValues): TogglesConfiguration = TogglesConfiguration(
+            id = values.getAsLong(ColumnNames.Configuration.COL_ID) ?: 0,
+            type = requireNotNull(values.getAsString(ColumnNames.Configuration.COL_TYPE)) {
+                "Missing required field: ${ColumnNames.Configuration.COL_TYPE}"
+            },
+            key = requireValidKey(
+                values.getAsString(ColumnNames.Configuration.COL_KEY),
+                ColumnNames.Configuration.COL_KEY
             )
-        }
+        )
 
         @JvmStatic
-        public fun fromCursor(cursor: Cursor): TogglesConfiguration {
-            return TogglesConfiguration(
-                id = cursor.getLongOrThrow(ColumnNames.Configuration.COL_ID),
-                type = cursor.getStringOrThrow(ColumnNames.Configuration.COL_TYPE),
-                key = cursor.getStringOrThrow(ColumnNames.Configuration.COL_KEY),
-            )
-        }
+        public fun fromCursor(cursor: Cursor): TogglesConfiguration = TogglesConfiguration(
+            id = cursor.getLongOrThrow(ColumnNames.Configuration.COL_ID),
+            type = cursor.getStringOrThrow(ColumnNames.Configuration.COL_TYPE),
+            key = cursor.getStringOrThrow(ColumnNames.Configuration.COL_KEY)
+        )
     }
 }
 
 @JvmSynthetic
 @Suppress("LibraryEntitiesShouldNotBePublic")
-public fun TogglesConfiguration(initializer: TogglesConfiguration.Builder.() -> Unit): TogglesConfiguration {
-    return TogglesConfiguration.Builder().apply(initializer).build()
-}
+public fun TogglesConfiguration(initializer: TogglesConfiguration.Builder.() -> Unit): TogglesConfiguration =
+    TogglesConfiguration.Builder().apply(initializer).build()

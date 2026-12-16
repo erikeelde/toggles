@@ -22,7 +22,7 @@ internal data class ViewState(
     val scopes: List<TogglesScope> = listOf(),
     val selectedScope: TogglesScope? = null,
     val saving: Boolean = false,
-    val reverting: Boolean = false
+    val reverting: Boolean = false,
 )
 
 private sealed class PartialViewState {
@@ -44,9 +44,7 @@ class ScopeViewModel @AssistedInject internal constructor(
 
     @AssistedFactory
     interface Factory {
-        fun create(
-            scope: Scope
-        ): ScopeViewModel
+        fun create(scope: Scope): ScopeViewModel
     }
 
     private val applicationId: Long = scope.applicationId
@@ -62,12 +60,16 @@ class ScopeViewModel @AssistedInject internal constructor(
         }
     }
 
-    private fun reduce(previousState: ViewState, partialViewState: PartialViewState): ViewState {
-        return when (partialViewState) {
+    private fun reduce(previousState: ViewState, partialViewState: PartialViewState): ViewState =
+        when (partialViewState) {
             PartialViewState.Empty -> previousState
+
             is PartialViewState.NewConfiguration -> previousState
+
             PartialViewState.Reverting -> previousState
+
             PartialViewState.Saving -> previousState
+
             is PartialViewState.Scopes -> {
                 previousState.copy(
                     selectedScope = partialViewState.scopes.maxByOrNull { it.timeStamp }
@@ -76,7 +78,6 @@ class ScopeViewModel @AssistedInject internal constructor(
                 )
             }
         }
-    }
 
     internal fun selectScope(togglesScope: TogglesScope) {
         viewModelScope.launch {

@@ -56,7 +56,7 @@ import se.eelde.toggles.routes.Configurations
 @OptIn(
     ExperimentalMaterial3Api::class,
     ExperimentalMaterial3ExpressiveApi::class,
-    ExperimentalMaterial3AdaptiveApi::class,
+    ExperimentalMaterial3AdaptiveApi::class
 )
 fun EntryProviderScope<NavKey>.configurationsNavigations(
     navigateToBooleanConfiguration: (scopeId: Long, configurationId: Long) -> Unit,
@@ -129,7 +129,7 @@ fun EntryProviderScope<NavKey>.configurationsNavigations(
                             )
                         }
                     }
-                },
+                }
             )
         }
 
@@ -238,7 +238,7 @@ fun EntryProviderScope<NavKey>.configurationsNavigations(
                         }
                     }
                 )
-            },
+            }
         ) { paddingValues ->
             ConfigurationListView(
                 navigateToBooleanConfiguration = navigateToBooleanConfiguration,
@@ -246,7 +246,7 @@ fun EntryProviderScope<NavKey>.configurationsNavigations(
                 navigateToStringConfiguration = navigateToStringConfiguration,
                 navigateToEnumConfiguration = navigateToEnumConfiguration,
                 uiState = uiState,
-                modifier = Modifier.padding(paddingValues),
+                modifier = Modifier.padding(paddingValues)
             )
         }
 
@@ -254,7 +254,7 @@ fun EntryProviderScope<NavKey>.configurationsNavigations(
         // uiState.configurations is already filtered by the query in the ViewModel.
         ExpandedFullScreenSearchBar(
             state = searchBarState,
-            inputField = inputField,
+            inputField = inputField
         ) {
             ConfigurationListView(
                 navigateToBooleanConfiguration = navigateToBooleanConfiguration,
@@ -262,7 +262,7 @@ fun EntryProviderScope<NavKey>.configurationsNavigations(
                 navigateToStringConfiguration = navigateToStringConfiguration,
                 navigateToEnumConfiguration = navigateToEnumConfiguration,
                 uiState = uiState,
-                modifier = Modifier.fillMaxSize(),
+                modifier = Modifier.fillMaxSize()
             )
         }
     }

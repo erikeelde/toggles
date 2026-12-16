@@ -55,9 +55,7 @@ class MainActivity : ComponentActivity() {
 
 @Composable
 @Suppress("LongMethod")
-fun Navigation(
-    modifier: Modifier = Modifier,
-) {
+fun Navigation(modifier: Modifier = Modifier) {
     val backStack = remember { mutableStateListOf<Any>(Flow) }
 
     NavDisplay(
@@ -120,7 +118,9 @@ fun Navigation(
 }
 
 enum class RootDestination {
-    Info, Flow, Oss
+    Info,
+    Flow,
+    Oss,
 }
 
 @Composable

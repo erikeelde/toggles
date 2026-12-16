@@ -15,7 +15,9 @@ interface ProviderConfigurationValueDao {
     @Query(
         "UPDATE " + ConfigurationValueTable.TABLE_NAME +
             " SET " + ConfigurationValueTable.COL_VALUE + " = (:value)" +
-            " WHERE " + ConfigurationValueTable.COL_CONFIG_ID + " = (:configurationId) AND " + ConfigurationValueTable.COL_SCOPE + " = (:scopeId) "
+            " WHERE " + ConfigurationValueTable.COL_CONFIG_ID + " = (:configurationId) AND " +
+            ConfigurationValueTable.COL_SCOPE +
+            " = (:scopeId) "
     )
     fun updateConfigurationValueSync(configurationId: Long, scopeId: Long, value: String): Int
 

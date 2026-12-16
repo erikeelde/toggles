@@ -35,8 +35,7 @@ internal data class ViewState(
 
 internal sealed class PartialViewState {
     object Empty : PartialViewState()
-    data class Configurations(val configurations: List<TogglesConfigurationWithValues>) :
-        PartialViewState()
+    data class Configurations(val configurations: List<TogglesConfigurationWithValues>) : PartialViewState()
 
     data class SelectedScope(val scope: TogglesScope) : PartialViewState()
     data class DefaultScope(val scope: TogglesScope) : PartialViewState()
@@ -74,7 +73,7 @@ class ConfigurationViewModel @AssistedInject internal constructor(
             combine(
                 applicationDao.getApplicationFlow(applicationId),
                 scopeDao.getSelectedScopeFlow(applicationId = applicationId),
-                scopeDao.getDefaultScopeFlow(applicationId = applicationId),
+                scopeDao.getDefaultScopeFlow(applicationId = applicationId)
             ) { application, selectedScope, defaultScope ->
                 ViewState(
                     application = application,
@@ -106,16 +105,16 @@ class ConfigurationViewModel @AssistedInject internal constructor(
         }
     }
 
-    private fun reduce(viewState: ViewState, partialViewState: PartialViewState): ViewState {
-        return when (partialViewState) {
-            is PartialViewState.Configurations -> viewState.copy(
-                configurations = partialViewState.configurations
-            )
+    private fun reduce(viewState: ViewState, partialViewState: PartialViewState): ViewState = when (partialViewState) {
+        is PartialViewState.Configurations -> viewState.copy(
+            configurations = partialViewState.configurations
+        )
 
-            PartialViewState.Empty -> viewState
-            is PartialViewState.DefaultScope -> viewState.copy(defaultScope = partialViewState.scope)
-            is PartialViewState.SelectedScope -> viewState.copy(selectedScope = partialViewState.scope)
-        }
+        PartialViewState.Empty -> viewState
+
+        is PartialViewState.DefaultScope -> viewState.copy(defaultScope = partialViewState.scope)
+
+        is PartialViewState.SelectedScope -> viewState.copy(selectedScope = partialViewState.scope)
     }
 
     fun getQuery(): StateFlow<String> = queryString

@@ -65,9 +65,7 @@ class EnumValueViewModel @AssistedInject internal constructor(
 
     @AssistedFactory
     interface Factory {
-        fun create(
-            enumConfiguration: EnumConfiguration
-        ): EnumValueViewModel
+        fun create(enumConfiguration: EnumConfiguration): EnumValueViewModel
     }
 
     val state: StateFlow<ViewState>
@@ -107,8 +105,8 @@ class EnumValueViewModel @AssistedInject internal constructor(
         }
     }
 
-    private fun reduce(previousState: ViewState, partialViewState: PartialViewState): ViewState {
-        return when (partialViewState) {
+    private fun reduce(previousState: ViewState, partialViewState: PartialViewState): ViewState =
+        when (partialViewState) {
             is PartialViewState.NewConfiguration -> {
                 previousState.copy(title = partialViewState.title)
             }
@@ -137,7 +135,6 @@ class EnumValueViewModel @AssistedInject internal constructor(
                 previousState.copy(expressiveList = partialViewState.enabled)
             }
         }
-    }
 
     suspend fun saveClick(value: String) {
         state.value = reduce(state.value, PartialViewState.Saving)

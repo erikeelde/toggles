@@ -38,7 +38,7 @@ data class TogglesScope constructor(
     var name: String,
 
     @ColumnInfo(name = ScopeTable.COL_SELECTED_TIMESTAMP)
-    var timeStamp: Instant
+    var timeStamp: Instant,
 ) {
 
     companion object {
@@ -48,9 +48,7 @@ data class TogglesScope constructor(
 
         fun newScope(clock: Clock) = TogglesScope(0, 0, SCOPE_DEFAULT, clock.now())
 
-        fun isDefaultScope(scope: TogglesScope): Boolean {
-            return SCOPE_DEFAULT == scope.name
-        }
+        fun isDefaultScope(scope: TogglesScope): Boolean = SCOPE_DEFAULT == scope.name
 
         /**
          * The two scopes every application gets the moment Toggles creates its row — whether that

@@ -97,7 +97,7 @@ internal fun ConfigurationListView(
 @Suppress("ReturnCount")
 private fun getItemForScope(
     scope: TogglesScope?,
-    togglesConfigurationValues: Set<TogglesConfigurationValue>
+    togglesConfigurationValues: Set<TogglesConfigurationValue>,
 ): TogglesConfigurationValue? {
     if (scope == null) {
         return null
@@ -119,7 +119,7 @@ fun configurationClicked(
     navigateToStringConfiguration: (scopeId: Long, configurationId: Long) -> Unit,
     navigateToEnumConfiguration: (scopeId: Long, configurationId: Long) -> Unit,
     configuration: TogglesConfigurationWithValues,
-    selectedScope: TogglesScope?
+    selectedScope: TogglesScope?,
 ) {
     if (selectedScope == null) {
         return

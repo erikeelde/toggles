@@ -26,7 +26,7 @@ data class ViewState(
     val title: String? = null,
     val checked: Boolean? = null,
     val saving: Boolean = false,
-    val reverting: Boolean = false
+    val reverting: Boolean = false,
 )
 
 private sealed class PartialViewState {
@@ -45,14 +45,12 @@ class BooleanValueViewModel @AssistedInject internal constructor(
     @IoDispatcher
     private val ioDispatcher: CoroutineDispatcher,
     private val clock: Clock,
-    @Assisted booleanConfiguration: BooleanConfiguration
+    @Assisted booleanConfiguration: BooleanConfiguration,
 ) : ViewModel() {
 
     @AssistedFactory
     interface Factory {
-        fun create(
-            booleanConfiguration: BooleanConfiguration
-        ): BooleanValueViewModel
+        fun create(booleanConfiguration: BooleanConfiguration): BooleanValueViewModel
     }
 
     private val configurationId = booleanConfiguration.configurationId
@@ -89,8 +87,8 @@ class BooleanValueViewModel @AssistedInject internal constructor(
         state.value = reduce(state.value, PartialViewState.NewConfigurationValue(checked))
     }
 
-    private fun reduce(previousState: ViewState, partialViewState: PartialViewState): ViewState {
-        return when (partialViewState) {
+    private fun reduce(previousState: ViewState, partialViewState: PartialViewState): ViewState =
+        when (partialViewState) {
             is PartialViewState.NewConfiguration -> {
                 previousState.copy(title = partialViewState.title)
             }
@@ -110,7 +108,6 @@ class BooleanValueViewModel @AssistedInject internal constructor(
             is PartialViewState.NewConfigurationValue ->
                 previousState.copy(checked = partialViewState.checked)
         }
-    }
 
     suspend fun saveClick() {
         state.value = reduce(state.value, PartialViewState.Saving)

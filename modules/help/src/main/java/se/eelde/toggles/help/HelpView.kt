@@ -40,7 +40,7 @@ fun HelpView(modifier: Modifier = Modifier, back: () -> Unit) {
                     }
                 }
             )
-        },
+        }
     ) { paddingValues ->
         // Everything is inside a SelectionContainer so any of it — especially the adb
         // commands — can be long-pressed and copied. Developers reading this are typically

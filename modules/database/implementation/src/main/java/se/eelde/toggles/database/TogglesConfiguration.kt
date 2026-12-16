@@ -38,5 +38,5 @@ data class TogglesConfiguration(
     var type: String,
 
     @field:ColumnInfo(name = ConfigurationTable.COL_LAST_USE)
-    var lastUse: Instant
+    var lastUse: Instant,
 )

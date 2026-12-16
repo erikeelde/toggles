@@ -40,7 +40,7 @@ data class TogglesPredefinedConfigurationValue constructor(
     var configurationId: Long,
 
     @ColumnInfo(name = PredefinedConfigurationValueTable.COL_VALUE)
-    var value: String?
+    var value: String?,
 ) {
     companion object {
 
