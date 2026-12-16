@@ -46,56 +46,26 @@ class AgentMutationDaoTest {
         database.close()
     }
 
-    private fun insertApplication(packageName: String, label: String): Long =
-        database.providerApplicationDao().insert(
-            TogglesApplication(
-                id = 0,
-                shortcutId = packageName,
-                packageName = packageName,
-                applicationLabel = label
-            )
-        )
+    @Test
+    fun `insertConfigurationValue then updateConfigurationValue changes the value and leaves one row`() =
+        context(database) {
+            val appA = insertApplication("com.example.a", "A")
+            val configA = insertConfiguration(appA, "featureA")
+            val scopeA = insertScope(appA, "default")
 
-    private fun insertScope(applicationId: Long, name: String): Long =
-        database.providerScopeDao().insert(
-            TogglesScope(
-                id = 0,
-                applicationId = applicationId,
-                name = name,
-                timeStamp = Instant.fromEpochMilliseconds(0)
+            val _ = agentMutationDao.insertConfigurationValue(
+                TogglesConfigurationValue(id = 0, configurationId = configA, value = "false", scope = scopeA)
             )
-        )
+            val updated = agentMutationDao.updateConfigurationValue(configA, scopeA, "true")
 
-    private fun insertConfiguration(applicationId: Long, key: String): Long =
-        database.providerConfigurationDao().insert(
-            TogglesConfiguration(
-                id = 0,
-                applicationId = applicationId,
-                key = key,
-                type = "boolean",
-                lastUse = Instant.fromEpochMilliseconds(0)
-            )
-        )
+            assertEquals(1, updated)
+            val values = agentDao.getConfigurationValues(appA)
+            assertEquals(1, values.size)
+            assertEquals("true", values[0].value)
+        }
 
     @Test
-    fun `insertConfigurationValue then updateConfigurationValue changes the value and leaves one row`() {
-        val appA = insertApplication("com.example.a", "A")
-        val configA = insertConfiguration(appA, "featureA")
-        val scopeA = insertScope(appA, "default")
-
-        val _ = agentMutationDao.insertConfigurationValue(
-            TogglesConfigurationValue(id = 0, configurationId = configA, value = "false", scope = scopeA)
-        )
-        val updated = agentMutationDao.updateConfigurationValue(configA, scopeA, "true")
-
-        assertEquals(1, updated)
-        val values = agentDao.getConfigurationValues(appA)
-        assertEquals(1, values.size)
-        assertEquals("true", values[0].value)
-    }
-
-    @Test
-    fun `setting a value inserts then updates the same row and touches the configuration`() {
+    fun `setting a value inserts then updates the same row and touches the configuration`() = context(database) {
         val app = insertApplication("com.example.a", "A")
         val config = insertConfiguration(app, "featureA")
         val scope = insertScope(app, "default")
@@ -112,7 +82,7 @@ class AgentMutationDaoTest {
     }
 
     @Test
-    fun `a missing scope leaves the configuration timestamp unchanged`() {
+    fun `a missing scope leaves the configuration timestamp unchanged`() = context(database) {
         val app = insertApplication("com.example.a", "A")
         val config = insertConfiguration(app, "featureA")
 
@@ -123,7 +93,7 @@ class AgentMutationDaoTest {
     }
 
     @Test
-    fun `insertScope creates a scope and returns its id`() {
+    fun `insertScope creates a scope and returns its id`() = context(database) {
         val appA = insertApplication("com.example.a", "A")
 
         val scopeId = agentMutationDao.insertScope(
@@ -137,8 +107,9 @@ class AgentMutationDaoTest {
 
     @Test
     fun `inserting a scope with a duplicate applicationId and name throws SQLiteConstraintException`() {
-        val appA = insertApplication("com.example.a", "A")
-        insertScope(appA, "default")
+        val appA = context(database) {
+            insertApplication("com.example.a", "A").also { insertScope(it, "default") }
+        }
 
         // The (applicationId, name) unique index rejects the duplicate insert outright, rather
         // than silently ignoring it or upserting — verified by running it, not assumed.
@@ -155,7 +126,7 @@ class AgentMutationDaoTest {
     }
 
     @Test
-    fun `touchScope updates selectedTimestamp so getScopes reports it as the latest`() {
+    fun `touchScope updates selectedTimestamp so getScopes reports it as the latest`() = context(database) {
         val appA = insertApplication("com.example.a", "A")
         val scopeOld = insertScope(appA, "old")
         val scopeNew = insertScope(appA, "new")
@@ -169,7 +140,7 @@ class AgentMutationDaoTest {
     }
 
     @Test
-    fun `insertConfiguration returns an id and deleteConfiguration removes it and returns 1`() {
+    fun `insertConfiguration returns an id and deleteConfiguration removes it and returns 1`() = context(database) {
         val appA = insertApplication("com.example.a", "A")
 
         val configId = agentMutationDao.insertConfiguration(
@@ -192,7 +163,7 @@ class AgentMutationDaoTest {
     }
 
     @Test
-    fun `deleteConfiguration cascades to its configurationValue rows`() {
+    fun `deleteConfiguration cascades to its configurationValue rows`() = context(database) {
         val appA = insertApplication("com.example.a", "A")
         val configA = insertConfiguration(appA, "featureA")
         val scopeA = insertScope(appA, "default")
@@ -224,7 +195,7 @@ class AgentMutationDaoTest {
     }
 
     @Test
-    fun `setAgentControlEnabled flips the flag and getApplicationByPackageName reflects it`() {
+    fun `setAgentControlEnabled flips the flag and getApplicationByPackageName reflects it`() = context(database) {
         insertApplication("com.example.a", "A")
 
         val updated = agentMutationDao.setAgentControlEnabled("com.example.a", false)
@@ -235,7 +206,7 @@ class AgentMutationDaoTest {
     }
 
     @Test
-    fun `touch updates lastUse and leaves other configurations untouched`() {
+    fun `touch updates lastUse and leaves other configurations untouched`() = context(database) {
         val appA = insertApplication("com.example.a", "A")
         val configA = insertConfiguration(appA, "featureA")
         val configB = insertConfiguration(appA, "featureB")
@@ -248,7 +219,7 @@ class AgentMutationDaoTest {
     }
 
     @Test
-    fun `getConfiguration and getScope return the row by id, and null for an unknown id`() {
+    fun `getConfiguration and getScope return the row by id, and null for an unknown id`() = context(database) {
         val appA = insertApplication("com.example.a", "A")
         val configA = insertConfiguration(appA, "featureA")
         val scopeA = insertScope(appA, "default")
@@ -261,28 +232,29 @@ class AgentMutationDaoTest {
     }
 
     @Test
-    fun `deleteConfigurationValue removes the matching row and returns 1, leaving other scopes' rows`() {
-        val appA = insertApplication("com.example.a", "A")
-        val configA = insertConfiguration(appA, "featureA")
-        val scopeA = insertScope(appA, "default")
-        val scopeB = insertScope(appA, "other")
-        val _ = agentMutationDao.insertConfigurationValue(
-            TogglesConfigurationValue(id = 0, configurationId = configA, value = "true", scope = scopeA)
-        )
-        val _ = agentMutationDao.insertConfigurationValue(
-            TogglesConfigurationValue(id = 0, configurationId = configA, value = "false", scope = scopeB)
-        )
+    fun `deleteConfigurationValue removes the matching row and returns 1, leaving other scopes' rows`() =
+        context(database) {
+            val appA = insertApplication("com.example.a", "A")
+            val configA = insertConfiguration(appA, "featureA")
+            val scopeA = insertScope(appA, "default")
+            val scopeB = insertScope(appA, "other")
+            val _ = agentMutationDao.insertConfigurationValue(
+                TogglesConfigurationValue(id = 0, configurationId = configA, value = "true", scope = scopeA)
+            )
+            val _ = agentMutationDao.insertConfigurationValue(
+                TogglesConfigurationValue(id = 0, configurationId = configA, value = "false", scope = scopeB)
+            )
 
-        val deleted = agentMutationDao.deleteConfigurationValue(configA, scopeA)
+            val deleted = agentMutationDao.deleteConfigurationValue(configA, scopeA)
 
-        assertEquals(1, deleted)
-        val remaining = agentDao.getConfigurationValues(appA)
-        assertEquals(1, remaining.size)
-        assertEquals(scopeB, remaining[0].scope)
-    }
+            assertEquals(1, deleted)
+            val remaining = agentDao.getConfigurationValues(appA)
+            assertEquals(1, remaining.size)
+            assertEquals(scopeB, remaining[0].scope)
+        }
 
     @Test
-    fun `deleteConfigurationValue returns 0 when there is no matching row`() {
+    fun `deleteConfigurationValue returns 0 when there is no matching row`() = context(database) {
         val appA = insertApplication("com.example.a", "A")
         val configA = insertConfiguration(appA, "featureA")
         val scopeA = insertScope(appA, "default")
@@ -293,7 +265,7 @@ class AgentMutationDaoTest {
     }
 
     @Test
-    fun `deleteScope removes the scope row and returns 1`() {
+    fun `deleteScope removes the scope row and returns 1`() = context(database) {
         val appA = insertApplication("com.example.a", "A")
         val scopeA = insertScope(appA, "other")
 
@@ -304,7 +276,7 @@ class AgentMutationDaoTest {
     }
 
     @Test
-    fun `deleteScope cascades to delete configurationValue rows referencing it`() {
+    fun `deleteScope cascades to delete configurationValue rows referencing it`() = context(database) {
         val appA = insertApplication("com.example.a", "A")
         val configA = insertConfiguration(appA, "featureA")
         val scopeA = insertScope(appA, "other")
