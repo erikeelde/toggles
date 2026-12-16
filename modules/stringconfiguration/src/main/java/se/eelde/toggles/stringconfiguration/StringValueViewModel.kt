@@ -29,12 +29,12 @@ data class ViewState(
     val reverting: Boolean = false,
 )
 
-private sealed class PartialViewState {
-    object Empty : PartialViewState()
-    data class NewConfiguration(val title: String?) : PartialViewState()
-    data class NewConfigurationValue(val value: String) : PartialViewState()
-    object Saving : PartialViewState()
-    object Reverting : PartialViewState()
+private sealed interface PartialViewState {
+    object Empty : PartialViewState
+    data class NewConfiguration(val title: String?) : PartialViewState
+    data class NewConfigurationValue(val value: String) : PartialViewState
+    object Saving : PartialViewState
+    object Reverting : PartialViewState
 }
 
 @HiltViewModel(assistedFactory = StringValueViewModel.Factory::class)

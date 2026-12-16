@@ -106,7 +106,7 @@ internal class TogglesResolver(
             } else {
                 onDefaultMismatch?.invoke(
                     key,
-                    defaultConfigValue.value ?: "",
+                    defaultConfigValue.value.orEmpty(),
                     defaultValue,
                     toggleState
                 )

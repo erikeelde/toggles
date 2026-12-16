@@ -19,18 +19,18 @@ import kotlin.time.Clock
 
 internal data class ViewState(
     val title: String? = null,
-    val scopes: List<TogglesScope> = listOf(),
+    val scopes: List<TogglesScope> = emptyList(),
     val selectedScope: TogglesScope? = null,
     val saving: Boolean = false,
     val reverting: Boolean = false,
 )
 
-private sealed class PartialViewState {
-    object Empty : PartialViewState()
-    data class NewConfiguration(val title: String?) : PartialViewState()
-    class Scopes(val scopes: List<TogglesScope>) : PartialViewState()
-    object Saving : PartialViewState()
-    object Reverting : PartialViewState()
+private sealed interface PartialViewState {
+    object Empty : PartialViewState
+    data class NewConfiguration(val title: String?) : PartialViewState
+    class Scopes(val scopes: List<TogglesScope>) : PartialViewState
+    object Saving : PartialViewState
+    object Reverting : PartialViewState
 }
 
 @HiltViewModel(assistedFactory = ScopeViewModel.Factory::class)

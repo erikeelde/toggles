@@ -4,7 +4,7 @@ import androidx.room.ColumnInfo
 import androidx.room.Relation
 import se.eelde.toggles.database.tables.ConfigurationTable
 
-data class TogglesConfigurationWithValues constructor(
+data class TogglesConfigurationWithValues(
     var id: Long,
 
     var applicationId: Long,

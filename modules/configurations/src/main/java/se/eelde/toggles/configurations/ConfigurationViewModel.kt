@@ -28,17 +28,17 @@ import se.eelde.toggles.database.dao.application.TogglesScopeDao
 internal data class ViewState(
     val application: TogglesApplication? = null,
     val applicationMissing: Boolean = false,
-    val configurations: List<TogglesConfigurationWithValues> = listOf(),
+    val configurations: List<TogglesConfigurationWithValues> = emptyList(),
     val defaultScope: TogglesScope? = null,
     val selectedScope: TogglesScope? = null,
 )
 
-internal sealed class PartialViewState {
-    object Empty : PartialViewState()
-    data class Configurations(val configurations: List<TogglesConfigurationWithValues>) : PartialViewState()
+internal sealed interface PartialViewState {
+    object Empty : PartialViewState
+    data class Configurations(val configurations: List<TogglesConfigurationWithValues>) : PartialViewState
 
-    data class SelectedScope(val scope: TogglesScope) : PartialViewState()
-    data class DefaultScope(val scope: TogglesScope) : PartialViewState()
+    data class SelectedScope(val scope: TogglesScope) : PartialViewState
+    data class DefaultScope(val scope: TogglesScope) : PartialViewState
 }
 
 @OptIn(ExperimentalCoroutinesApi::class)

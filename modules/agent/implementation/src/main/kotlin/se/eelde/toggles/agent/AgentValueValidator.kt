@@ -30,7 +30,7 @@ object AgentValueValidator {
         TYPE_BOOLEAN -> if (value == "true" || value == "false") {
             null
         } else {
-            "a boolean configuration accepts exactly \"true\" or \"false\", got \"$value\". " +
+            """a boolean configuration accepts exactly "true" or "false", got "$value". """ +
                 "The client library parses with String.toBoolean(), which would silently read " +
                 "this as false rather than reporting an error."
         }

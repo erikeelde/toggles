@@ -26,7 +26,7 @@ import kotlin.time.Instant
         )
     ]
 )
-data class TogglesScope constructor(
+data class TogglesScope(
     @PrimaryKey(autoGenerate = true)
     @ColumnInfo(name = ScopeTable.COL_ID)
     var id: Long,

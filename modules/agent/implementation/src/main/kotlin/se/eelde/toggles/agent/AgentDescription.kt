@@ -337,18 +337,18 @@ object AgentDescription {
             "per application inside the Toggles app.",
         agentApiEnablement = "The entire agent API is switched off by default — this `enabled` " +
             "field on this document reports the current state. Turn it on with the " +
-            "\"beta_agent_api\" toggle on the se.eelde.toggles application itself (Toggles " +
+            """"beta_agent_api" toggle on the se.eelde.toggles application itself (Toggles """ +
             "dogfoods its own client library for this), which appears in the Toggles app once " +
             "the app has been opened at least once. While disabled, /describe keeps working — " +
-            "that is how you tell \"Toggles is installed but the API is off\" apart from " +
-            "\"Toggles is not installed\" — but every other endpoint and every call() method " +
+            """that is how you tell "Toggles is installed but the API is off" apart from """ +
+            """"Toggles is not installed" — but every other endpoint and every call() method """ +
             "returns agent_api_disabled instead of serving data or applying a change. If a " +
             "call returns that code, relay it to the user rather than trying to work around " +
             "it: only they can flip the toggle inside the Toggles app.",
         callers = "Only uid 2000 (shell) and uid 0 (root) may call this provider. Every other " +
             "caller receives a not_authorized error.",
         valueFormats = mapOf(
-            "boolean" to "Exactly \"true\" or \"false\". The client library parses with " +
+            "boolean" to """Exactly "true" or "false". The client library parses with """ +
                 "Kotlin's String.toBoolean(), which returns true only for a case-insensitive " +
                 "\"true\" and silently returns false for anything else — a malformed value " +
                 "does not error, it reads as false.",
@@ -356,13 +356,13 @@ object AgentDescription {
                 "String.toInt(), which throws NumberFormatException in the consuming app if " +
                 "the value is not a valid integer.",
             "string" to "Any string. In an adb shell content call --extra binding, every " +
-                "colon inside the value (every URL has them) must be escaped as \"\\:\" or " +
-                "the content tool rejects the binding with \"Binding not well formed\" — an " +
+                """colon inside the value (every URL has them) must be escaped as "\:" or """ +
+                """the content tool rejects the binding with "Binding not well formed" — an """ +
                 "error that gives no hint that escaping exists. The backslash must reach the " +
                 "content tool itself, so it must also survive the device shell: quote the " +
                 "whole command for the device shell and single-quote the binding inside it, " +
-                "e.g. adb shell \"content call ... --extra " +
-                "'value:s:http\\://192.168.10.123\\:8080'\". The escapes are stripped on " +
+                """e.g. adb shell "content call ... --extra """ +
+                """'value:s:http\://192.168.10.123\:8080'". The escapes are stripped on """ +
                 "parse; the stored value is a clean http://192.168.10.123:8080. The same " +
                 "applies to every string extra, not just value: a configuration key or scope " +
                 "name containing colons needs the same escaping, and one containing spaces " +
@@ -373,7 +373,7 @@ object AgentDescription {
         callResultWrapping = "adb shell content call wraps its output in " +
             "\"Result: Bundle[{result=<json>}]\" rather than printing the JSON alone — " +
             "confirmed on device. A host parsing this output must strip that " +
-            "\"Result: Bundle[{result=...}]\" wrapper (and its trailing \"}]\") before " +
+            """"Result: Bundle[{result=...}]" wrapper (and its trailing "}]") before """ +
             "decoding what remains as JSON. adb shell content read (used by every /describe, " +
             "/apps and /apps/{package} example above) has no such wrapper; only content call " +
             "(used by every method example above) does."
