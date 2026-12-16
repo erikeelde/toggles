@@ -70,10 +70,8 @@ class EnumValueViewModel @AssistedInject internal constructor(
         ): EnumValueViewModel
     }
 
-    private val _state = MutableStateFlow(reduce(ViewState(), PartialViewState.Empty))
-
     val state: StateFlow<ViewState>
-        get() = _state
+        field = MutableStateFlow(reduce(ViewState(), PartialViewState.Empty))
 
     private val configurationId: Long = enumConfiguration.configurationId
     private val scopeId: Long = enumConfiguration.scopeId
@@ -83,27 +81,27 @@ class EnumValueViewModel @AssistedInject internal constructor(
     init {
         viewModelScope.launch {
             toggles.toggle("expressive_enum_list", false).collect {
-                _state.value = reduce(_state.value, PartialViewState.ExpressiveList(it))
+                state.value = reduce(state.value, PartialViewState.ExpressiveList(it))
             }
         }
 
         viewModelScope.launch {
             predefinedConfigurationValueDao.getByConfigurationId(configurationId).collect {
-                _state.value = reduce(_state.value, PartialViewState.ConfigurationValues(it))
+                state.value = reduce(state.value, PartialViewState.ConfigurationValues(it))
             }
         }
 
         viewModelScope.launch {
             configurationDao.getConfiguration(configurationId).collect {
-                _state.value = reduce(_state.value, PartialViewState.NewConfiguration(it?.key))
+                state.value = reduce(state.value, PartialViewState.NewConfiguration(it?.key))
             }
         }
         viewModelScope.launch {
             configurationValueDao.getConfigurationValue(configurationId, scopeId).collect {
                 if (it != null) {
                     selectedConfigurationValue = it
-                    _state.value =
-                        reduce(_state.value, PartialViewState.SelectedConfigurationValue(it))
+                    state.value =
+                        reduce(state.value, PartialViewState.SelectedConfigurationValue(it))
                 }
             }
         }
@@ -142,7 +140,7 @@ class EnumValueViewModel @AssistedInject internal constructor(
     }
 
     suspend fun saveClick(value: String) {
-        _state.value = reduce(_state.value, PartialViewState.Saving)
+        state.value = reduce(state.value, PartialViewState.Saving)
         updateConfigurationValue(value).join()
         application.contentResolver.notifyUpdate(
             TogglesProviderContract.toggleUri(configurationId)
@@ -153,7 +151,7 @@ class EnumValueViewModel @AssistedInject internal constructor(
     }
 
     suspend fun revertClick() {
-        _state.value = reduce(_state.value, PartialViewState.Reverting)
+        state.value = reduce(state.value, PartialViewState.Reverting)
         deleteConfigurationValue().join()
         application.contentResolver.notifyInsert(
             TogglesProviderContract.toggleUri(configurationId)

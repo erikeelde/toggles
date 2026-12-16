@@ -58,10 +58,8 @@ class ConfigurationViewModel @AssistedInject internal constructor(
         fun create(applicationId: Long): ConfigurationViewModel
     }
 
-    private val _state = MutableStateFlow(reduce(ViewState(), PartialViewState.Empty))
-
     internal val state: StateFlow<ViewState>
-        get() = _state
+        field = MutableStateFlow(reduce(ViewState(), PartialViewState.Empty))
 
     private val queryString: MutableStateFlow<String> = MutableStateFlow("")
 
@@ -84,7 +82,7 @@ class ConfigurationViewModel @AssistedInject internal constructor(
                     selectedScope = selectedScope
                 )
             }.collect { newState ->
-                _state.update {
+                state.update {
                     it.copy(
                         application = newState.application,
                         applicationMissing = newState.application == null,
@@ -103,7 +101,7 @@ class ConfigurationViewModel @AssistedInject internal constructor(
                     configurationDao.getApplicationConfigurations(applicationId, "%$queryString%")
                 }
             }.collect { value ->
-                _state.value = reduce(_state.value, PartialViewState.Configurations(value))
+                state.value = reduce(state.value, PartialViewState.Configurations(value))
             }
         }
     }

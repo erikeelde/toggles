@@ -24,15 +24,13 @@ internal sealed class PartialViewState {
 internal class ApplicationViewModel @Inject constructor(applicationDao: TogglesApplicationDao) :
     ViewModel() {
 
-    private val _state = MutableStateFlow(reduce(ViewState(), PartialViewState.Empty))
-
     internal val state: StateFlow<ViewState>
-        get() = _state
+        field = MutableStateFlow(reduce(ViewState(), PartialViewState.Empty))
 
     init {
         viewModelScope.launch {
             applicationDao.getApplications().collect {
-                _state.value = reduce(_state.value, PartialViewState.Applications(it))
+                state.value = reduce(state.value, PartialViewState.Applications(it))
             }
         }
     }

@@ -58,17 +58,15 @@ class StringValueViewModel
     private val configurationId = stringConfiguration.configurationId
     private val scopeId = stringConfiguration.scopeId
 
-    private val _state = MutableStateFlow(reduce(ViewState(), PartialViewState.Empty))
-
     val state: StateFlow<ViewState>
-        get() = _state
+        field = MutableStateFlow(reduce(ViewState(), PartialViewState.Empty))
 
     private var selectedConfigurationValue: TogglesConfigurationValue? = null
 
     init {
         viewModelScope.launch {
             configurationDao.getConfiguration(configurationId).collect {
-                _state.value = reduce(state.value, PartialViewState.NewConfiguration(it?.key))
+                state.value = reduce(state.value, PartialViewState.NewConfiguration(it?.key))
             }
         }
 
@@ -76,7 +74,7 @@ class StringValueViewModel
             configurationValueDao.getConfigurationValue(configurationId, scopeId).collect {
                 if (it != null) {
                     selectedConfigurationValue = it
-                    _state.value = reduce(
+                    state.value = reduce(
                         state.value,
                         PartialViewState.NewConfigurationValue(
                             requireNotNull(it.value) { "ConfigurationValue ${it.id} has null value" }
@@ -112,11 +110,11 @@ class StringValueViewModel
     }
 
     fun setStringValue(newValue: String) {
-        _state.value = reduce(state.value, PartialViewState.NewConfigurationValue(newValue))
+        state.value = reduce(state.value, PartialViewState.NewConfigurationValue(newValue))
     }
 
     suspend fun saveClick() {
-        _state.value = reduce(state.value, PartialViewState.Saving)
+        state.value = reduce(state.value, PartialViewState.Saving)
         state.value.stringValue?.let {
             updateConfigurationValue(it).join()
         } ?: run {
@@ -125,7 +123,7 @@ class StringValueViewModel
     }
 
     suspend fun revertClick() {
-        _state.value = reduce(state.value, PartialViewState.Reverting)
+        state.value = reduce(state.value, PartialViewState.Reverting)
         deleteConfigurationValue()
     }
 

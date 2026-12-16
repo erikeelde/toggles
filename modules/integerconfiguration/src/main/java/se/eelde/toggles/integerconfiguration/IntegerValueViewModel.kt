@@ -54,10 +54,8 @@ class IntegerValueViewModel @AssistedInject internal constructor(
             integerConfiguration: IntegerConfiguration
         ): IntegerValueViewModel
     }
-    private val _state = MutableStateFlow(reduce(ViewState(), PartialViewState.Empty))
-
     val state: StateFlow<ViewState>
-        get() = _state
+        field = MutableStateFlow(reduce(ViewState(), PartialViewState.Empty))
 
     private val configurationId: Long = integerConfiguration.configurationId
     private val scopeId: Long = integerConfiguration.scopeId
@@ -67,7 +65,7 @@ class IntegerValueViewModel @AssistedInject internal constructor(
     init {
         viewModelScope.launch {
             configurationDao.getConfiguration(configurationId).collect {
-                _state.value = reduce(state.value, PartialViewState.NewConfiguration(it?.key))
+                state.value = reduce(state.value, PartialViewState.NewConfiguration(it?.key))
             }
         }
 
@@ -76,7 +74,7 @@ class IntegerValueViewModel @AssistedInject internal constructor(
                 if (it != null) {
                     selectedConfigurationValue = it
                     try {
-                        _state.value = reduce(
+                        state.value = reduce(
                             state.value,
                             PartialViewState.NewConfigurationValue(
                                 requireNotNull(it.value) { "ConfigurationValue ${it.id} has null value" }.toInt()
@@ -112,11 +110,11 @@ class IntegerValueViewModel @AssistedInject internal constructor(
     }
 
     fun setIntegerValue(newValue: Int) {
-        _state.value = reduce(state.value, PartialViewState.NewConfigurationValue(newValue))
+        state.value = reduce(state.value, PartialViewState.NewConfigurationValue(newValue))
     }
 
     suspend fun saveClick() {
-        _state.value = reduce(state.value, PartialViewState.Saving)
+        state.value = reduce(state.value, PartialViewState.Saving)
         // updateConfigurationValue(state.value.integerValue).join()
 
         state.value.integerValue?.let {
@@ -127,7 +125,7 @@ class IntegerValueViewModel @AssistedInject internal constructor(
     }
 
     suspend fun revertClick() {
-        _state.value = reduce(state.value, PartialViewState.Reverting)
+        state.value = reduce(state.value, PartialViewState.Reverting)
         deleteConfigurationValue().join()
     }
 
