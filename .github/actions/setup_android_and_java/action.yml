@@ -2,6 +2,10 @@ name: "Setup android"
 description: "Setup android and java to run in a workflow"
 
 inputs:
+  extra-android-packages:
+    description: "Additional SDK packages for this job"
+    required: false
+    default: ""
   cache-cleanup:
     required: false
     default: "on-success"
@@ -20,3 +24,5 @@ runs:
 
     - name: "Setup Android"
       uses: ./.github/actions/setup_android
+      with:
+        extra-packages: ${{ inputs.extra-android-packages }}

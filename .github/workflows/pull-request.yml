@@ -52,6 +52,10 @@ jobs:
         uses: ./.github/actions/version_information
 
       - uses: ./.github/actions/setup_android_and_java
+        with:
+          extra-android-packages: |
+            emulator
+            system-images/android-35/google_apis/x86_64
 
       - name: Enable KVM group perms
         run: |

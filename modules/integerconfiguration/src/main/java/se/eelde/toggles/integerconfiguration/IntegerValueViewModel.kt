@@ -67,7 +67,7 @@ class IntegerValueViewModel @AssistedInject internal constructor(
     init {
         viewModelScope.launch {
             configurationDao.getConfiguration(configurationId).collect {
-                _state.value = reduce(state.value, PartialViewState.NewConfiguration(it.key))
+                _state.value = reduce(state.value, PartialViewState.NewConfiguration(it?.key))
             }
         }
 
