@@ -95,8 +95,8 @@ internal class AgentApplicationProvisioner(
         // Every application needs both scopes for setConfigurationValue's default-scope fallback
         // to work; see TogglesScope.defaultScope/developmentScope for why this must match
         // TogglesProvider's first-touch creation exactly.
-        agentMutationDao.insertScope(TogglesScope.defaultScope(application.id, clock))
-        agentMutationDao.insertScope(TogglesScope.developmentScope(application.id, clock))
+        val _ = agentMutationDao.insertScope(TogglesScope.defaultScope(application.id, clock))
+        val _ = agentMutationDao.insertScope(TogglesScope.developmentScope(application.id, clock))
 
         return ApplicationResolution(application, packageVerified = applicationInfo != null)
     }

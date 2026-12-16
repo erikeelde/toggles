@@ -50,7 +50,8 @@ class AgentControlDisableReceiver : BroadcastReceiver() {
             .provideAgentMutationDao()
 
         executor.execute {
-            agentMutationDao.setAgentControlEnabled(packageName, false)
+            // An app removed since the notification was posted already has no agent access.
+            val _ = agentMutationDao.setAgentControlEnabled(packageName, false)
         }
     }
 

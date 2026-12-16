@@ -72,7 +72,9 @@ internal class AgentScopeDeleter(
 
         val wasSelected = agentDao.getScopes(application.id).maxByOrNull { it.timeStamp }?.id == scope.id
 
-        agentMutationDao.deleteScope(scopeId)
+        if (agentMutationDao.deleteScope(scopeId) == 0) {
+            return unknownIdError("no scope with id $scopeId")
+        }
         changeNotifier.notifyScopesChanged()
         controlNotifier.notifyFirstMutation(application.packageName, application.applicationLabel)
 

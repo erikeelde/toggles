@@ -5,6 +5,7 @@ package se.eelde.toggles.database.dao.agent
 import androidx.room.Dao
 import androidx.room.Insert
 import androidx.room.Query
+import androidx.room.Transaction
 import se.eelde.toggles.database.TogglesApplication
 import se.eelde.toggles.database.TogglesConfiguration
 import se.eelde.toggles.database.TogglesConfigurationValue
@@ -17,6 +18,7 @@ import kotlin.time.Instant
  */
 @Suppress("TooManyFunctions")
 @Dao
+@MustUseReturnValues
 interface AgentMutationDao {
 
     @Insert
@@ -36,8 +38,19 @@ interface AgentMutationDao {
     )
     fun updateConfigurationValue(configurationId: Long, scopeId: Long, value: String): Int
 
-    @Query("SELECT id FROM configurationValue WHERE configurationId = (:configurationId) AND scope = (:scopeId)")
-    fun findConfigurationValueId(configurationId: Long, scopeId: Long): Long?
+    // A configuration or scope can disappear after the agent validates the request. Keep the
+    // timestamp and the value in one transaction so callers only notify for a committed write.
+    @Transaction
+    fun setConfigurationValue(configurationId: Long, scopeId: Long, value: String, date: Instant): Boolean {
+        if (getScope(scopeId) == null || touch(configurationId, date) == 0) return false
+
+        if (updateConfigurationValue(configurationId, scopeId, value) == 0) {
+            val _ = insertConfigurationValue(
+                TogglesConfigurationValue(id = 0, configurationId = configurationId, value = value, scope = scopeId)
+            )
+        }
+        return true
+    }
 
     @Query("DELETE FROM configurationValue WHERE configurationId = (:configurationId) AND scope = (:scopeId)")
     fun deleteConfigurationValue(configurationId: Long, scopeId: Long): Int

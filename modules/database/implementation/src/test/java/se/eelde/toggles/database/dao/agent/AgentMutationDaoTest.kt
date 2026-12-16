@@ -83,7 +83,7 @@ class AgentMutationDaoTest {
         val configA = insertConfiguration(appA, "featureA")
         val scopeA = insertScope(appA, "default")
 
-        agentMutationDao.insertConfigurationValue(
+        val _ = agentMutationDao.insertConfigurationValue(
             TogglesConfigurationValue(id = 0, configurationId = configA, value = "false", scope = scopeA)
         )
         val updated = agentMutationDao.updateConfigurationValue(configA, scopeA, "true")
@@ -95,18 +95,31 @@ class AgentMutationDaoTest {
     }
 
     @Test
-    fun `findConfigurationValueId returns the id when present and null otherwise`() {
-        val appA = insertApplication("com.example.a", "A")
-        val configA = insertConfiguration(appA, "featureA")
-        val scopeA = insertScope(appA, "default")
+    fun `setting a value inserts then updates the same row and touches the configuration`() {
+        val app = insertApplication("com.example.a", "A")
+        val config = insertConfiguration(app, "featureA")
+        val scope = insertScope(app, "default")
+        val now = Instant.fromEpochMilliseconds(5_000)
 
-        assertNull(agentMutationDao.findConfigurationValueId(configA, scopeA))
+        assertTrue(agentMutationDao.setConfigurationValue(config, scope, "false", Instant.fromEpochMilliseconds(0)))
+        val id = agentDao.getConfigurationValues(app).single().id
+        assertTrue(agentMutationDao.setConfigurationValue(config, scope, "true", now))
 
-        val id = agentMutationDao.insertConfigurationValue(
-            TogglesConfigurationValue(id = 0, configurationId = configA, value = "true", scope = scopeA)
-        )
+        val row = agentDao.getConfigurationValues(app).single()
+        assertEquals(id, row.id)
+        assertEquals("true", row.value)
+        assertEquals(now, agentMutationDao.getConfiguration(config)?.lastUse)
+    }
 
-        assertEquals(id, agentMutationDao.findConfigurationValueId(configA, scopeA))
+    @Test
+    fun `a missing scope leaves the configuration timestamp unchanged`() {
+        val app = insertApplication("com.example.a", "A")
+        val config = insertConfiguration(app, "featureA")
+
+        assertFalse(agentMutationDao.setConfigurationValue(config, 999L, "true", Instant.fromEpochMilliseconds(5_000)))
+
+        assertEquals(Instant.fromEpochMilliseconds(0), agentMutationDao.getConfiguration(config)?.lastUse)
+        assertTrue(agentDao.getConfigurationValues(app).isEmpty())
     }
 
     @Test
@@ -130,7 +143,7 @@ class AgentMutationDaoTest {
         // The (applicationId, name) unique index rejects the duplicate insert outright, rather
         // than silently ignoring it or upserting — verified by running it, not assumed.
         assertThrows(SQLiteConstraintException::class.java) {
-            agentMutationDao.insertScope(
+            val _ = agentMutationDao.insertScope(
                 TogglesScope(
                     id = 0,
                     applicationId = appA,
@@ -147,7 +160,7 @@ class AgentMutationDaoTest {
         val scopeOld = insertScope(appA, "old")
         val scopeNew = insertScope(appA, "new")
 
-        agentMutationDao.touchScope(scopeOld, Instant.fromEpochMilliseconds(5_000))
+        assertEquals(1, agentMutationDao.touchScope(scopeOld, Instant.fromEpochMilliseconds(5_000)))
 
         val scopes = agentDao.getScopes(appA)
         val latest = scopes.maxByOrNull { it.timeStamp }
@@ -183,13 +196,13 @@ class AgentMutationDaoTest {
         val appA = insertApplication("com.example.a", "A")
         val configA = insertConfiguration(appA, "featureA")
         val scopeA = insertScope(appA, "default")
-        agentMutationDao.insertConfigurationValue(
+        val _ = agentMutationDao.insertConfigurationValue(
             TogglesConfigurationValue(id = 0, configurationId = configA, value = "true", scope = scopeA)
         )
 
         // Room enables PRAGMA foreign_keys=ON by default, but the cascade is asserted for real
         // here rather than assumed.
-        agentMutationDao.deleteConfiguration(configA)
+        assertEquals(1, agentMutationDao.deleteConfiguration(configA))
 
         assertTrue(agentDao.getConfigurationValues(appA).isEmpty())
     }
@@ -253,10 +266,10 @@ class AgentMutationDaoTest {
         val configA = insertConfiguration(appA, "featureA")
         val scopeA = insertScope(appA, "default")
         val scopeB = insertScope(appA, "other")
-        agentMutationDao.insertConfigurationValue(
+        val _ = agentMutationDao.insertConfigurationValue(
             TogglesConfigurationValue(id = 0, configurationId = configA, value = "true", scope = scopeA)
         )
-        agentMutationDao.insertConfigurationValue(
+        val _ = agentMutationDao.insertConfigurationValue(
             TogglesConfigurationValue(id = 0, configurationId = configA, value = "false", scope = scopeB)
         )
 
@@ -295,11 +308,11 @@ class AgentMutationDaoTest {
         val appA = insertApplication("com.example.a", "A")
         val configA = insertConfiguration(appA, "featureA")
         val scopeA = insertScope(appA, "other")
-        agentMutationDao.insertConfigurationValue(
+        val _ = agentMutationDao.insertConfigurationValue(
             TogglesConfigurationValue(id = 0, configurationId = configA, value = "true", scope = scopeA)
         )
 
-        agentMutationDao.deleteScope(scopeA)
+        assertEquals(1, agentMutationDao.deleteScope(scopeA))
 
         // configurationValue.scope has a foreign key to scope(id) ON DELETE CASCADE (MIGRATION_9_10),
         // so no explicit cleanup is required for these rows to disappear along with the scope.
