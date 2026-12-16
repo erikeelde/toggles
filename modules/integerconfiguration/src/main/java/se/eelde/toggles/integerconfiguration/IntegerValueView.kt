@@ -6,8 +6,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonGroup
+import androidx.compose.material3.ButtonGroupDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
@@ -106,7 +106,7 @@ fun IntegerValueView(
 }
 
 @Composable
-@Suppress("LongParameterList", "DEPRECATION")
+@Suppress("LongParameterList")
 internal fun IntegerValueView(
     uiState: ViewState,
     popBackStack: () -> Unit,
@@ -119,6 +119,8 @@ internal fun IntegerValueView(
 
     Surface(modifier = modifier.padding(16.dp)) {
         Column {
+            // The ViewModel owns the editable value and receives database updates.
+            @Suppress("DEPRECATION")
             OutlinedTextField(
                 keyboardOptions = KeyboardOptions.Default.copy(keyboardType = KeyboardType.Number),
                 modifier = Modifier
@@ -131,23 +133,22 @@ internal fun IntegerValueView(
                 },
             )
             @OptIn(ExperimentalMaterial3ExpressiveApi::class)
-            ButtonGroup(modifier = Modifier.fillMaxWidth().padding(8.dp)) {
-                Button(modifier = Modifier.padding(8.dp), onClick = {
+            ButtonGroup(
+                overflowIndicator = { ButtonGroupDefaults.OverflowIndicator(it) },
+                modifier = Modifier.fillMaxWidth().padding(8.dp),
+            ) {
+                clickableItem(label = "Revert", onClick = {
                     scope.launch {
                         revert()
                         popBackStack()
                     }
-                }) {
-                    Text("Revert")
-                }
-                Button(modifier = Modifier.padding(8.dp), onClick = {
+                })
+                clickableItem(label = "Save", onClick = {
                     scope.launch {
                         save()
                         popBackStack()
                     }
-                }) {
-                    Text("Save")
-                }
+                })
             }
         }
     }

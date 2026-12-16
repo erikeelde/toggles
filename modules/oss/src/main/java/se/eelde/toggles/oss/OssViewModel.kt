@@ -37,15 +37,12 @@ class OssProjectViewModel @Inject constructor(
     licenseParser: LicenceProvider,
 ) : ViewModel() {
 
-    private val _state =
-        MutableStateFlow(OssViewState())
-
     val uiState: StateFlow<OssViewState>
-        get() = _state
+        field = MutableStateFlow(OssViewState())
 
     init {
-        _state.value = reduce(
-            _state.value,
+        uiState.value = reduce(
+            uiState.value,
             OssViewEffect.Loaded(
                 licenseParser.licences().map {
                     val licenses = it.spdxLicenses.orEmpty()

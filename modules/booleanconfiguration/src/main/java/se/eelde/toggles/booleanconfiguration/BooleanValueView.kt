@@ -6,8 +6,8 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonGroup
+import androidx.compose.material3.ButtonGroupDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
@@ -15,7 +15,6 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.ToggleButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -57,7 +56,7 @@ fun BooleanValueView(
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-@Suppress("LongParameterList", "LongMethod", "DEPRECATION")
+@Suppress("LongParameterList", "LongMethod")
 fun BooleanValueView(
     viewState: ViewState,
     save: () -> Unit,
@@ -72,31 +71,39 @@ fun BooleanValueView(
 
     val body: @Composable ColumnScope.() -> Unit = {
         @OptIn(ExperimentalMaterial3ExpressiveApi::class)
-        ButtonGroup(modifier = Modifier.padding(8.dp)) {
-            ToggleButton(
+        ButtonGroup(
+            overflowIndicator = { ButtonGroupDefaults.OverflowIndicator(it) },
+            modifier = Modifier.padding(8.dp),
+        ) {
+            toggleableItem(
                 checked = viewState.checked == false,
+                label = "Off",
                 onCheckedChange = { checkedChanged(false) },
-            ) { Text("Off") }
-            ToggleButton(
+            )
+            toggleableItem(
                 checked = viewState.checked == true,
+                label = "On",
                 onCheckedChange = { checkedChanged(true) },
-            ) { Text("On") }
+            )
         }
 
         @OptIn(ExperimentalMaterial3ExpressiveApi::class)
-        ButtonGroup(modifier = Modifier.fillMaxWidth().padding(8.dp)) {
-            Button(onClick = {
+        ButtonGroup(
+            overflowIndicator = { ButtonGroupDefaults.OverflowIndicator(it) },
+            modifier = Modifier.fillMaxWidth().padding(8.dp),
+        ) {
+            clickableItem(label = "Revert", onClick = {
                 scope.launch {
                     revert()
                     popBackStack()
                 }
-            }) { Text("Revert") }
-            Button(onClick = {
+            })
+            clickableItem(label = "Save", onClick = {
                 scope.launch {
                     save()
                     popBackStack()
                 }
-            }) { Text("Save") }
+            })
         }
     }
 

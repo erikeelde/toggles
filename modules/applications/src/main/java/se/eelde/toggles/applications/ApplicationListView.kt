@@ -102,12 +102,13 @@ internal fun ApplicationListView(
                                     )
                                 }
                             },
-                            headlineContent = { Text(application.applicationLabel) },
                             supportingContent = { Text(secondaryText) },
                             modifier = Modifier.clickable {
                                 navigateToConfigurations(application.id)
                             }
-                        )
+                        ) {
+                            Text(application.applicationLabel)
+                        }
                     }
                 }
             }

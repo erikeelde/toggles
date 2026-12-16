@@ -51,15 +51,13 @@ class ScopeViewModel @AssistedInject internal constructor(
 
     private val applicationId: Long = scope.applicationId
 
-    private val _state = MutableStateFlow(reduce(ViewState(), PartialViewState.Empty))
-
     internal val state: StateFlow<ViewState>
-        get() = _state
+        field = MutableStateFlow(reduce(ViewState(), PartialViewState.Empty))
 
     init {
         viewModelScope.launch {
             scopeDao.getScopes(applicationId = applicationId).collect {
-                _state.value = reduce(_state.value, PartialViewState.Scopes(it))
+                state.value = reduce(state.value, PartialViewState.Scopes(it))
             }
         }
     }

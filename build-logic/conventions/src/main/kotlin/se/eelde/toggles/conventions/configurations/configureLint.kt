@@ -13,9 +13,9 @@ internal fun Project.configureLint(commonExtension: CommonExtension) {
     }
 
     val enableLintBaseline: Boolean =
-        project.properties.getOrDefault("enableLintBaseline", "true").toString().toBoolean()
+        providers.gradleProperty("enableLintBaseline").getOrElse("true").toBoolean()
     val lintAbortOnError: Boolean =
-        project.properties.getOrDefault("abortOnError", "true").toString().toBoolean()
+        providers.gradleProperty("abortOnError").getOrElse("true").toBoolean()
     commonExtension.lint.apply {
         baseline = if (enableLintBaseline) {
             file("lint-baseline.xml")
@@ -28,7 +28,6 @@ internal fun Project.configureLint(commonExtension: CommonExtension) {
         checkGeneratedSources = true
         lintConfig = rootProject.file("config/lint/lint.xml")
         showAll = true // will soon be enable
-        htmlReport = true
         checkAllWarnings = true
         warningsAsErrors = true
     }

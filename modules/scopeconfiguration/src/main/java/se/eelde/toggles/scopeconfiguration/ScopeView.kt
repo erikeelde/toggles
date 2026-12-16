@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Link
@@ -122,9 +123,10 @@ internal fun ScopeValueView(
                                         contentDescription = null
                                     )
                                 }
-                            },
-                            headlineContent = { Text(text = scope.name) }
-                        )
+                            }
+                        ) {
+                            Text(text = scope.name)
+                        }
                     }
                 }
             }
@@ -177,7 +179,7 @@ fun AddScopeView(
     dismiss: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    val scopeName = rememberSaveable { mutableStateOf("") }
+    val scopeName = rememberTextFieldState()
     Dialog(onDismissRequest = { dismiss() }) {
         Card(modifier = modifier) {
             Column(modifier = Modifier.padding(16.dp)) {
@@ -186,11 +188,8 @@ fun AddScopeView(
                     style = MaterialTheme.typography.titleMedium,
                     text = stringResource(id = R.string.scope_add_information)
                 )
-                TextField(
-                    value = scopeName.value,
-                    onValueChange = { scopeName.value = it }
-                )
-                Button(onClick = { addScope(scopeName.value) }) {
+                TextField(state = scopeName)
+                Button(onClick = { addScope(scopeName.text.toString()) }) {
                     Text("Add")
                 }
             }
