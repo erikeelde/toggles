@@ -108,5 +108,4 @@ public class TogglesConfigurationValue private constructor(
 @Suppress("LibraryEntitiesShouldNotBePublic")
 public fun TogglesConfigurationValue(
     initializer: TogglesConfigurationValue.Builder.() -> Unit,
-):
-    TogglesConfigurationValue = TogglesConfigurationValue.Builder().apply(initializer).build()
+): TogglesConfigurationValue = TogglesConfigurationValue.Builder().apply(initializer).build()
