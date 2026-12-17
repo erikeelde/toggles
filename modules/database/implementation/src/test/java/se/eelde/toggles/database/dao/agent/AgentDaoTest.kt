@@ -12,13 +12,9 @@ import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.annotation.Config
-import se.eelde.toggles.database.TogglesApplication
-import se.eelde.toggles.database.TogglesConfiguration
 import se.eelde.toggles.database.TogglesConfigurationValue
 import se.eelde.toggles.database.TogglesDatabase
 import se.eelde.toggles.database.TogglesPredefinedConfigurationValue
-import se.eelde.toggles.database.TogglesScope
-import kotlin.time.Instant
 
 @RunWith(AndroidJUnit4::class)
 @Config(sdk = [Build.VERSION_CODES.P])
@@ -41,37 +37,6 @@ class AgentDaoTest {
         database.close()
     }
 
-    private fun insertApplication(packageName: String, label: String): Long =
-        database.providerApplicationDao().insert(
-            TogglesApplication(
-                id = 0,
-                shortcutId = packageName,
-                packageName = packageName,
-                applicationLabel = label
-            )
-        )
-
-    private fun insertScope(applicationId: Long, name: String): Long =
-        database.providerScopeDao().insert(
-            TogglesScope(
-                id = 0,
-                applicationId = applicationId,
-                name = name,
-                timeStamp = Instant.fromEpochMilliseconds(0)
-            )
-        )
-
-    private fun insertConfiguration(applicationId: Long, key: String): Long =
-        database.providerConfigurationDao().insert(
-            TogglesConfiguration(
-                id = 0,
-                applicationId = applicationId,
-                key = key,
-                type = "boolean",
-                lastUse = Instant.fromEpochMilliseconds(0)
-            )
-        )
-
     private fun insertConfigurationValue(configurationId: Long, scopeId: Long, value: String): Long =
         database.providerConfigurationValueDao().insertSync(
             TogglesConfigurationValue(
@@ -92,7 +57,7 @@ class AgentDaoTest {
         )
 
     @Test
-    fun `getApplications returns inserted applications`() {
+    fun `getApplications returns inserted applications`() = context(database) {
         insertApplication("com.example.app", "Example")
 
         val applications = agentDao.getApplications()
@@ -113,7 +78,7 @@ class AgentDaoTest {
     }
 
     @Test
-    fun `getApplicationByPackageName returns the matching application`() {
+    fun `getApplicationByPackageName returns the matching application`() = context(database) {
         insertApplication("com.example.app", "Example")
 
         val application = agentDao.getApplicationByPackageName("com.example.app")
@@ -122,7 +87,7 @@ class AgentDaoTest {
     }
 
     @Test
-    fun `getApplicationByPackageName selects the right one when several exist`() {
+    fun `getApplicationByPackageName selects the right one when several exist`() = context(database) {
         insertApplication("com.example.a", "A")
         insertApplication("com.example.b", "B")
 
@@ -131,7 +96,7 @@ class AgentDaoTest {
     }
 
     @Test
-    fun `getApplicationById returns the matching application and null for an unknown id`() {
+    fun `getApplicationById returns the matching application and null for an unknown id`() = context(database) {
         val appA = insertApplication("com.example.a", "A")
         insertApplication("com.example.b", "B")
 
@@ -140,20 +105,21 @@ class AgentDaoTest {
     }
 
     @Test
-    fun `getConfigurations returns only the requested application's configurations, ordered by key`() {
-        val appA = insertApplication("com.example.a", "A")
-        val appB = insertApplication("com.example.b", "B")
-        insertConfiguration(appA, "zebra")
-        insertConfiguration(appA, "apple")
-        insertConfiguration(appB, "middle")
+    fun `getConfigurations returns only the requested application's configurations, ordered by key`() =
+        context(database) {
+            val appA = insertApplication("com.example.a", "A")
+            val appB = insertApplication("com.example.b", "B")
+            insertConfiguration(appA, "zebra")
+            insertConfiguration(appA, "apple")
+            insertConfiguration(appB, "middle")
 
-        val configurations = agentDao.getConfigurations(appA)
+            val configurations = agentDao.getConfigurations(appA)
 
-        assertEquals(listOf("apple", "zebra"), configurations.map { it.key })
-    }
+            assertEquals(listOf("apple", "zebra"), configurations.map { it.key })
+        }
 
     @Test
-    fun `getConfigurations is empty for an application with no configurations`() {
+    fun `getConfigurations is empty for an application with no configurations`() = context(database) {
         val appA = insertApplication("com.example.a", "A")
         insertApplication("com.example.b", "B").also { insertConfiguration(it, "middle") }
 
@@ -161,14 +127,14 @@ class AgentDaoTest {
     }
 
     @Test
-    fun `getConfigurations is empty for an applicationId that does not exist`() {
+    fun `getConfigurations is empty for an applicationId that does not exist`() = context(database) {
         insertApplication("com.example.a", "A").also { insertConfiguration(it, "featureA") }
 
         assertTrue(agentDao.getConfigurations(999L).isEmpty())
     }
 
     @Test
-    fun `getScopes returns only the requested application's scopes, ordered by id`() {
+    fun `getScopes returns only the requested application's scopes, ordered by id`() = context(database) {
         val appA = insertApplication("com.example.a", "A")
         val appB = insertApplication("com.example.b", "B")
         insertScope(appA, "beta")
@@ -182,7 +148,7 @@ class AgentDaoTest {
     }
 
     @Test
-    fun `getConfigurationValues returns only the requested application's values`() {
+    fun `getConfigurationValues returns only the requested application's values`() = context(database) {
         // Filler applications and a filler configuration desynchronize the application id
         // sequence from the configuration id sequence, so a query that accidentally filters on
         // configuration.id instead of configuration.applicationId cannot coincidentally pass.
@@ -208,7 +174,7 @@ class AgentDaoTest {
     }
 
     @Test
-    fun `getConfigurationValues is empty when configurations exist but have no value rows`() {
+    fun `getConfigurationValues is empty when configurations exist but have no value rows`() = context(database) {
         val appA = insertApplication("com.example.a", "A")
         insertConfiguration(appA, "featureA")
 
@@ -216,7 +182,7 @@ class AgentDaoTest {
     }
 
     @Test
-    fun `getConfigurationValues is empty for an applicationId that does not exist`() {
+    fun `getConfigurationValues is empty for an applicationId that does not exist`() = context(database) {
         val appA = insertApplication("com.example.a", "A")
         val configA = insertConfiguration(appA, "featureA")
         val scopeA = insertScope(appA, "default")
@@ -226,7 +192,7 @@ class AgentDaoTest {
     }
 
     @Test
-    fun `getConfigurationValues returns all scoped values for a configuration`() {
+    fun `getConfigurationValues returns all scoped values for a configuration`() = context(database) {
         val appA = insertApplication("com.example.a", "A")
         val configA = insertConfiguration(appA, "featureA")
         val defaultScope = insertScope(appA, "default")
@@ -241,7 +207,7 @@ class AgentDaoTest {
     }
 
     @Test
-    fun `getPredefinedConfigurationValues returns only the requested application's values`() {
+    fun `getPredefinedConfigurationValues returns only the requested application's values`() = context(database) {
         // Filler applications and a filler configuration desynchronize the application id
         // sequence from the configuration id sequence, so a query that accidentally filters on
         // configuration.id instead of configuration.applicationId cannot coincidentally pass.
@@ -265,7 +231,7 @@ class AgentDaoTest {
     }
 
     @Test
-    fun `getPredefinedConfigurationValues returns all predefined values for a configuration`() {
+    fun `getPredefinedConfigurationValues returns all predefined values for a configuration`() = context(database) {
         val appA = insertApplication("com.example.a", "A")
         val configA = insertConfiguration(appA, "featureA")
         insertPredefinedConfigurationValue(configA, "true")
