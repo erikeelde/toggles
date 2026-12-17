@@ -165,7 +165,6 @@ com-squareup-moshi-moshi-kotlin-codegen = { module = "com.squareup.moshi:moshi-k
 com-squareup-okio = "com.squareup.okio:okio:3.18.2"
 com-vanniktech-gradle-maven-publish-plugin = { module = "com.vanniktech:gradle-maven-publish-plugin", version.ref = "com-vanniktech-maven-publish" }
 dev-detekt-detekt-gradle-plugin = { module = "dev.detekt:detekt-gradle-plugin", version.ref = "dev-detekt" }
-dev-detekt-detekt-rules-ktlint-wrapper = { module = "dev.detekt:detekt-rules-ktlint-wrapper", version.ref = "dev-detekt" }
 dev-detekt-detekt-rules-libraries = { module = "dev.detekt:detekt-rules-libraries", version.ref = "dev-detekt" }
 hilt-ext-work = { module = "androidx.hilt:hilt-work", version.ref = "hiltExt" }
 javax-inject = "javax.inject:javax.inject:1"

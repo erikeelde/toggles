@@ -25,7 +25,8 @@ object AgentModule {
     fun provideAgentDao(togglesDatabase: TogglesDatabase): AgentDao = togglesDatabase.agentDao()
 
     @Provides
-    fun provideAgentMutationDao(togglesDatabase: TogglesDatabase): AgentMutationDao = togglesDatabase.agentMutationDao()
+    fun provideAgentMutationDao(togglesDatabase: TogglesDatabase): AgentMutationDao =
+        togglesDatabase.agentMutationDao()
 
     @Provides
     fun provideAgentChangeNotifier(@ApplicationContext context: Context): AgentChangeNotifier =
@@ -39,7 +40,8 @@ object AgentModule {
         SystemAgentControlNotifier(context)
 
     @Provides
-    fun providePackageManager(@ApplicationContext context: Context): PackageManager = context.packageManager
+    fun providePackageManager(@ApplicationContext context: Context): PackageManager =
+        context.packageManager
 
     // Clock is deliberately NOT provided here: toggles-app's ClockModule already binds
     // kotlin.time.Clock into this same SingletonComponent, and both AgentModule and ClockModule

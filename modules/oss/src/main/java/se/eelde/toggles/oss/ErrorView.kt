@@ -15,9 +15,10 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 
 @Composable
-fun ErrorView(errorString: String, modifier: Modifier = Modifier) = ErrorView(modifier = modifier) {
-    androidx.compose.material3.Text(text = errorString)
-}
+fun ErrorView(errorString: String, modifier: Modifier = Modifier) =
+    ErrorView(modifier = modifier) {
+        androidx.compose.material3.Text(text = errorString)
+    }
 
 @Composable
 fun ErrorView(modifier: Modifier = Modifier, content: @Composable () -> Unit) {

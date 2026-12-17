@@ -26,7 +26,7 @@ data class ViewState(
     val title: String? = null,
     val integerValue: Int? = null,
     val saving: Boolean = false,
-    val reverting: Boolean = false,
+    val reverting: Boolean = false
 )
 
 private sealed interface PartialViewState {
@@ -50,7 +50,9 @@ class IntegerValueViewModel @AssistedInject internal constructor(
 
     @AssistedFactory
     interface Factory {
-        fun create(integerConfiguration: IntegerConfiguration): IntegerValueViewModel
+        fun create(
+            integerConfiguration: IntegerConfiguration
+        ): IntegerValueViewModel
     }
     val state: StateFlow<ViewState>
         field = MutableStateFlow(reduce(ViewState(), PartialViewState.Empty))
@@ -87,28 +89,25 @@ class IntegerValueViewModel @AssistedInject internal constructor(
         }
     }
 
-    private fun reduce(previousState: ViewState, partialViewState: PartialViewState): ViewState =
-        when (partialViewState) {
+    private fun reduce(previousState: ViewState, partialViewState: PartialViewState): ViewState {
+        return when (partialViewState) {
             is PartialViewState.NewConfiguration -> {
                 previousState.copy(title = partialViewState.title)
             }
-
             is PartialViewState.Empty -> {
                 previousState
             }
-
             is PartialViewState.Saving -> {
                 previousState.copy(saving = true)
             }
-
             is PartialViewState.Reverting -> {
                 previousState.copy(reverting = true)
             }
-
             is PartialViewState.NewConfigurationValue -> {
                 previousState.copy(integerValue = partialViewState.value)
             }
         }
+    }
 
     fun setIntegerValue(newValue: Int) {
         state.value = reduce(state.value, PartialViewState.NewConfigurationValue(newValue))

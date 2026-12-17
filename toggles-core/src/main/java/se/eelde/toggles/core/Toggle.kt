@@ -27,7 +27,8 @@ public class Toggle private constructor(
         public var value: String? = null
 
         public fun setId(id: Long): Builder = apply { this.id = id }
-        public fun setType(@ToggleType type: String): Builder = apply { this.type = type }
+        public fun setType(@ToggleType type: String): Builder =
+            apply { this.type = type }
 
         /**
          * Sets the key identifying this toggle. Required: [build] throws
@@ -37,25 +38,27 @@ public class Toggle private constructor(
         public fun setKey(key: String): Builder = apply { this.key = key }
         public fun setValue(value: String?): Builder = apply { this.value = value }
 
-        public fun build(): Toggle = Toggle(
-            id = id,
-            type = type,
-            key = requireValidKey(key, ColumnNames.Toggle.COL_KEY),
-            value = value
-        )
+        public fun build(): Toggle =
+            Toggle(
+                id = id,
+                type = type,
+                key = requireValidKey(key, ColumnNames.Toggle.COL_KEY),
+                value = value
+            )
     }
 
     public fun copy(
         id: Long = this.id,
         type: String = this.type,
         key: String = this.key,
-        value: String? = this.value,
-    ): Toggle = Toggle(
-        id = id,
-        type = type,
-        key = requireValidKey(key, ColumnNames.Toggle.COL_KEY),
-        value = value
-    )
+        value: String? = this.value
+    ): Toggle =
+        Toggle(
+            id = id,
+            type = type,
+            key = requireValidKey(key, ColumnNames.Toggle.COL_KEY),
+            value = value
+        )
 
     public fun toContentValues(): ContentValues = ContentValues().apply {
         put(ColumnNames.Toggle.COL_ID, id)
@@ -86,7 +89,9 @@ public class Toggle private constructor(
         return result
     }
 
-    override fun toString(): String = "Toggle(id=$id, type='$type', key='$key', value=$value)"
+    override fun toString(): String {
+        return "Toggle(id=$id, type='$type', key='$key', value=$value)"
+    }
 
     @StringDef(TYPE.BOOLEAN, TYPE.STRING, TYPE.INTEGER, TYPE.ENUM)
     @Retention(AnnotationRetention.SOURCE)
@@ -101,28 +106,34 @@ public class Toggle private constructor(
 
     public companion object {
         @JvmStatic
-        public fun fromContentValues(values: ContentValues): Toggle = Toggle(
-            id = values.getAsLong(ColumnNames.Toggle.COL_ID) ?: 0,
-            type = requireNotNull(values.getAsString(ColumnNames.Toggle.COL_TYPE)) {
-                "Missing required field: ${ColumnNames.Toggle.COL_TYPE}"
-            },
-            key = requireValidKey(
-                values.getAsString(ColumnNames.Toggle.COL_KEY),
-                ColumnNames.Toggle.COL_KEY
-            ),
-            value = values.getAsString(ColumnNames.Toggle.COL_VALUE)
-        )
+        public fun fromContentValues(values: ContentValues): Toggle {
+            return Toggle(
+                id = values.getAsLong(ColumnNames.Toggle.COL_ID) ?: 0,
+                type = requireNotNull(values.getAsString(ColumnNames.Toggle.COL_TYPE)) {
+                    "Missing required field: ${ColumnNames.Toggle.COL_TYPE}"
+                },
+                key = requireValidKey(
+                    values.getAsString(ColumnNames.Toggle.COL_KEY),
+                    ColumnNames.Toggle.COL_KEY
+                ),
+                value = values.getAsString(ColumnNames.Toggle.COL_VALUE)
+            )
+        }
 
         @JvmStatic
-        public fun fromCursor(cursor: Cursor): Toggle = Toggle(
-            id = cursor.getLongOrThrow(ColumnNames.Toggle.COL_ID),
-            type = cursor.getStringOrThrow(ColumnNames.Toggle.COL_TYPE),
-            key = cursor.getStringOrThrow(ColumnNames.Toggle.COL_KEY),
-            value = cursor.getStringOrNull(ColumnNames.Toggle.COL_VALUE)
-        )
+        public fun fromCursor(cursor: Cursor): Toggle {
+            return Toggle(
+                id = cursor.getLongOrThrow(ColumnNames.Toggle.COL_ID),
+                type = cursor.getStringOrThrow(ColumnNames.Toggle.COL_TYPE),
+                key = cursor.getStringOrThrow(ColumnNames.Toggle.COL_KEY),
+                value = cursor.getStringOrNull(ColumnNames.Toggle.COL_VALUE),
+            )
+        }
     }
 }
 
 @JvmSynthetic
 @Suppress("LibraryEntitiesShouldNotBePublic")
-public fun Toggle(initializer: Toggle.Builder.() -> Unit): Toggle = Toggle.Builder().apply(initializer).build()
+public fun Toggle(initializer: Toggle.Builder.() -> Unit): Toggle {
+    return Toggle.Builder().apply(initializer).build()
+}

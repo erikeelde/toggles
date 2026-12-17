@@ -35,11 +35,8 @@ class AgentReadHandler(
         } else {
             when (match) {
                 AgentUriMatch.DESCRIBE -> AgentDescription.json(appVersionName, apiEnabled)
-
                 AgentUriMatch.APPLICATIONS -> agentJson.encodeToString(applications())
-
                 AgentUriMatch.APPLICATION -> application(uri)
-
                 AgentUriMatch.UNKNOWN -> AgentError.json(
                     AgentErrorCode.UNKNOWN_ENDPOINT,
                     "no such endpoint: ${uri.path}. Read /describe for the available endpoints."
@@ -129,19 +126,22 @@ class AgentReadHandler(
         predefinedValues = predefined.map { it.value }
     )
 
-    private fun resolveEffectiveValue(values: List<TogglesConfigurationValue>, chain: ScopeChain?): String? =
-        chain?.let {
-            // Key presence means "this scope has a value row", matching the INNER JOIN the provider
-            // resolves values with.
-            ScopeResolution.effectiveValue(values.associate { value -> value.scope to value.value }, it)
-        }
+    private fun resolveEffectiveValue(
+        values: List<TogglesConfigurationValue>,
+        chain: ScopeChain?,
+    ): String? = chain?.let {
+        // Key presence means "this scope has a value row", matching the INNER JOIN the provider
+        // resolves values with.
+        ScopeResolution.effectiveValue(values.associate { value -> value.scope to value.value }, it)
+    }
 
-    private fun TogglesConfigurationValue.toAgentScopeValue(scopes: List<TogglesScope>) = AgentScopeValue(
-        id = id,
-        scopeId = scope,
-        scopeName = scopes.firstOrNull { candidate -> candidate.id == scope }?.name,
-        value = value
-    )
+    private fun TogglesConfigurationValue.toAgentScopeValue(scopes: List<TogglesScope>) =
+        AgentScopeValue(
+            id = id,
+            scopeId = scope,
+            scopeName = scopes.firstOrNull { candidate -> candidate.id == scope }?.name,
+            value = value
+        )
 
     private fun TogglesScope.toAgentScope(selectedScope: TogglesScope?) = AgentScope(
         id = id,

@@ -9,10 +9,12 @@ import dagger.hilt.components.SingletonComponent
 @InstallIn(SingletonComponent::class)
 object ProviderDaoModule {
     @Provides
-    fun provideProviderApplicationDao(togglesDatabase: TogglesDatabase) = togglesDatabase.providerApplicationDao()
+    fun provideProviderApplicationDao(togglesDatabase: TogglesDatabase) =
+        togglesDatabase.providerApplicationDao()
 
     @Provides
-    fun provideProviderConfigurationDao(togglesDatabase: TogglesDatabase) = togglesDatabase.providerConfigurationDao()
+    fun provideProviderConfigurationDao(togglesDatabase: TogglesDatabase) =
+        togglesDatabase.providerConfigurationDao()
 
     @Provides
     fun provideProviderConfigurationValueDao(togglesDatabase: TogglesDatabase) =

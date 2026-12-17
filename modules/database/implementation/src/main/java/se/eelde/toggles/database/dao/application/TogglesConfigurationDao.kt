@@ -25,8 +25,7 @@ interface TogglesConfigurationDao {
             " configuration.configurationType," +
             " configurationValue.value" +
             " FROM " + ConfigurationTable.TABLE_NAME +
-            " INNER JOIN " + ConfigurationValueTable.TABLE_NAME +
-            " ON configuration.id = configurationValue.configurationId " +
+            " INNER JOIN " + ConfigurationValueTable.TABLE_NAME + " ON configuration.id = configurationValue.configurationId " +
             " WHERE configuration.id = (:configurationId) AND configurationValue.scope = (:scopeId)"
     )
     fun getToggle(configurationId: Long, scopeId: Long): Cursor
@@ -37,8 +36,7 @@ interface TogglesConfigurationDao {
             " configuration.configurationType," +
             " configurationValue.value" +
             " FROM " + ConfigurationTable.TABLE_NAME +
-            " INNER JOIN " + ConfigurationValueTable.TABLE_NAME +
-            " ON configuration.id = configurationValue.configurationId " +
+            " INNER JOIN " + ConfigurationValueTable.TABLE_NAME + " ON configuration.id = configurationValue.configurationId " +
             " WHERE configuration.configurationKey = (:configurationKey) AND configurationValue.scope = (:scopeId)"
     )
     fun getToggle(configurationKey: String, scopeId: Long): Cursor
@@ -50,8 +48,7 @@ interface TogglesConfigurationDao {
             " configurationValue.value," +
             " scope.name as scope" +
             " FROM " + ConfigurationTable.TABLE_NAME +
-            " INNER JOIN " + ConfigurationValueTable.TABLE_NAME +
-            " ON configuration.id = configurationValue.configurationId " +
+            " INNER JOIN " + ConfigurationValueTable.TABLE_NAME + " ON configuration.id = configurationValue.configurationId " +
             " INNER JOIN " + ScopeTable.TABLE_NAME + " ON configurationValue.scope = scope.id " +
             " WHERE configuration.configurationKey = (:configurationKey) AND configurationValue.scope IN (:scopeId)"
     )
@@ -64,8 +61,7 @@ interface TogglesConfigurationDao {
             " configurationValue.value," +
             " scope.name as scope" +
             " FROM " + ConfigurationTable.TABLE_NAME +
-            " INNER JOIN " + ConfigurationValueTable.TABLE_NAME +
-            " ON configuration.id = configurationValue.configurationId " +
+            " INNER JOIN " + ConfigurationValueTable.TABLE_NAME + " ON configuration.id = configurationValue.configurationId " +
             " INNER JOIN " + ScopeTable.TABLE_NAME + " ON configurationValue.scope = scope.id " +
             " WHERE configuration.configurationKey = (:configurationKey)"
     )
@@ -83,7 +79,10 @@ interface TogglesConfigurationDao {
             " FROM " + ConfigurationTable.TABLE_NAME +
             " WHERE configuration.applicationId = (:applicationId) AND configuration.configurationKey = (:configurationKey)"
     )
-    fun getTogglesConfigurationByKey(applicationId: Long, configurationKey: String): TogglesConfiguration?
+    fun getTogglesConfigurationByKey(
+        applicationId: Long,
+        configurationKey: String
+    ): TogglesConfiguration?
 
     @Query(
         "SELECT * " +
@@ -105,7 +104,10 @@ interface TogglesConfigurationDao {
     @Query(
         "SELECT id, applicationId, configurationKey, configurationType FROM configuration WHERE applicationId = :applicationId AND configurationKey LIKE :query ORDER BY lastUse DESC"
     )
-    fun getApplicationConfigurations(applicationId: Long, query: String): Flow<List<TogglesConfigurationWithValues>>
+    fun getApplicationConfigurations(
+        applicationId: Long,
+        query: String
+    ): Flow<List<TogglesConfigurationWithValues>>
 
     @Query("DELETE FROM configuration WHERE applicationId = :callingApplication AND id = :id")
     fun deleteConfiguration(callingApplication: Long, id: Long): Int
