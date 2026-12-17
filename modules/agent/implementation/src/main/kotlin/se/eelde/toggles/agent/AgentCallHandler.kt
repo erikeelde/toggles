@@ -5,7 +5,6 @@ import android.database.sqlite.SQLiteConstraintException
 import android.os.Bundle
 import se.eelde.toggles.database.TogglesApplication
 import se.eelde.toggles.database.TogglesConfiguration
-import se.eelde.toggles.database.TogglesConfigurationValue
 import se.eelde.toggles.database.TogglesScope
 import se.eelde.toggles.database.dao.agent.AgentDao
 import se.eelde.toggles.database.dao.agent.AgentMutationDao
@@ -131,30 +130,15 @@ class AgentCallHandler(
             return AgentError.json(AgentErrorCode.INVALID_ARGUMENT, rejectionReason)
         }
 
-        upsertConfigurationValue(configurationId, scopeId, value)
-        agentMutationDao.touch(configurationId, clock.now())
+        if (!agentMutationDao.setConfigurationValue(configurationId, scopeId, value, clock.now())) {
+            return unknownIdError("configuration $configurationId or scope $scopeId no longer exists")
+        }
         changeNotifier.notifyConfigurationChanged(configurationId)
         controlNotifier.notifyFirstMutation(application.packageName, application.applicationLabel)
 
         return agentJson.encodeToString(
             successResponse(application, configuration, scope, value)
         )
-    }
-
-    private fun upsertConfigurationValue(configurationId: Long, scopeId: Long, value: String) {
-        val existingId = agentMutationDao.findConfigurationValueId(configurationId, scopeId)
-        if (existingId != null) {
-            agentMutationDao.updateConfigurationValue(configurationId, scopeId, value)
-        } else {
-            agentMutationDao.insertConfigurationValue(
-                TogglesConfigurationValue(
-                    id = 0,
-                    configurationId = configurationId,
-                    value = value,
-                    scope = scopeId
-                )
-            )
-        }
     }
 
     // Each early return is a distinct validation gate, same rationale as setConfigurationValue.
@@ -248,7 +232,9 @@ class AgentCallHandler(
             )
         }
 
-        agentMutationDao.touchScope(scopeId, clock.now())
+        if (agentMutationDao.touchScope(scopeId, clock.now()) == 0) {
+            return unknownIdError("no scope with id $scopeId")
+        }
         // Selection changes what every configuration in the application resolves to.
         // notifyScopesChanged() alone is sufficient to reach a running toggles-flow client:
         // observeToggleState registers the same observer on scopeUri() (in addition to
@@ -366,7 +352,9 @@ class AgentCallHandler(
 
         // ON DELETE CASCADE (see TogglesConfigurationValue's foreign key) removes every value row
         // for this configuration along with it.
-        agentMutationDao.deleteConfiguration(configurationId)
+        if (agentMutationDao.deleteConfiguration(configurationId) == 0) {
+            return unknownIdError("no configuration with id $configurationId")
+        }
         changeNotifier.notifyConfigurationChanged(configurationId)
         controlNotifier.notifyFirstMutation(application.packageName, application.applicationLabel)
 

@@ -59,10 +59,14 @@ class AgentCallHandlerTest {
         ).allowMainThreadQueries().build()
         notifier = RecordingChangeNotifier()
         controlNotifier = RecordingControlNotifier()
+        useMutationDao(database.agentMutationDao())
+    }
+
+    private fun useMutationDao(dao: AgentMutationDao) {
         val context = ApplicationProvider.getApplicationContext<Application>()
         handler = AgentCallHandler(
             agentDao = database.agentDao(),
-            agentMutationDao = database.agentMutationDao(),
+            agentMutationDao = dao,
             changeNotifier = notifier,
             controlNotifier = controlNotifier,
             clock = fixedClock,
@@ -73,6 +77,81 @@ class AgentCallHandlerTest {
     @After
     fun tearDown() {
         database.close()
+    }
+
+    // Delete the real row after lookup to reproduce a concurrent deletion without timing a thread.
+    private fun deleteScopeAfterLookup() {
+        val dao = database.agentMutationDao()
+        useMutationDao(object : AgentMutationDao by dao {
+            override fun getScope(scopeId: Long): TogglesScope? =
+                dao.getScope(scopeId)?.also { assertEquals(1, dao.deleteScope(scopeId)) }
+        })
+    }
+
+    private fun deleteConfigurationAfterLookup() {
+        val dao = database.agentMutationDao()
+        useMutationDao(object : AgentMutationDao by dao {
+            override fun getConfiguration(configurationId: Long): TogglesConfiguration? =
+                dao.getConfiguration(configurationId)?.also {
+                    assertEquals(1, dao.deleteConfiguration(configurationId))
+                }
+        })
+    }
+
+    private fun assertMissingWithoutNotifications(response: String) {
+        assertEquals("unknown_id", errorCode(response))
+        assertTrue(notifier.configurationsNotified.isEmpty())
+        assertEquals(0, notifier.scopesNotified)
+        assertTrue(controlNotifier.notified.isEmpty())
+    }
+
+    @Test
+    fun `selecting a scope deleted after lookup reports unknown id without notifying`() {
+        val appId = insertApplication("com.example.app", "Example")
+        val scopeId = insertScope(appId, "Development")
+        deleteScopeAfterLookup()
+
+        assertMissingWithoutNotifications(selectScope("com.example.app", scopeId))
+    }
+
+    @Test
+    fun `deleting a scope deleted after lookup reports unknown id without notifying`() {
+        val appId = insertApplication("com.example.app", "Example")
+        val scopeId = insertScope(appId, "Development")
+        deleteScopeAfterLookup()
+
+        assertMissingWithoutNotifications(deleteScope("com.example.app", scopeId))
+    }
+
+    @Test
+    fun `deleting a configuration deleted after lookup reports unknown id without notifying`() {
+        val appId = insertApplication("com.example.app", "Example")
+        val configId = insertConfiguration(appId, "feature_x", "boolean")
+        deleteConfigurationAfterLookup()
+
+        assertMissingWithoutNotifications(deleteConfiguration(configId))
+    }
+
+    @Test
+    fun `setting a value after its configuration disappears reports unknown id without notifying`() {
+        val appId = insertApplication("com.example.app", "Example")
+        val configId = insertConfiguration(appId, "feature_x", "boolean")
+        val scopeId = insertScope(appId, "toggles_default")
+        deleteConfigurationAfterLookup()
+
+        assertMissingWithoutNotifications(call(configId, scopeId, "true"))
+        assertTrue(database.agentDao().getConfigurationValues(appId).isEmpty())
+    }
+
+    @Test
+    fun `setting a value after its scope disappears reports unknown id without notifying`() {
+        val appId = insertApplication("com.example.app", "Example")
+        val configId = insertConfiguration(appId, "feature_x", "boolean")
+        val scopeId = insertScope(appId, "Development")
+        deleteScopeAfterLookup()
+
+        assertMissingWithoutNotifications(call(configId, scopeId, "true"))
+        assertTrue(database.agentDao().getConfigurationValues(appId).isEmpty())
     }
 
     @Test
