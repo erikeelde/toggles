@@ -20,28 +20,28 @@ object ApplicationModule {
     fun provideIoDispatcher() = Dispatchers.IO
 
     @Provides
-    fun provideTogglesFlow(
-        application: Application,
-        ioDispatcher: CoroutineDispatcher
-    ): Toggles =
-        TogglesImpl(
-            context = application,
-            ioDispatcher = ioDispatcher,
-            addDefaultAutomatically = true,
-            updateDefaultAutomatically = true,
-            onMissingToggle = { key: String,
-                                defaultValue: String,
-                                toggleState: ToggleState ->
-                Log.w("TogglesSample", "Missing toggle for '$key': $defaultValue\n$toggleState")
-            },
-            onDefaultMismatch = { key: String,
-                                  storedDefault: String,
-                                  requestedDefault: String,
-                                  toggleState: ToggleState ->
-                Log.w(
-                    "TogglesSample",
-                    "Default mismatch for '$key': stored=$storedDefault, requested=$requestedDefault\n$toggleState"
-                )
-            }
-        )
+    fun provideTogglesFlow(application: Application, ioDispatcher: CoroutineDispatcher): Toggles = TogglesImpl(
+        context = application,
+        ioDispatcher = ioDispatcher,
+        addDefaultAutomatically = true,
+        updateDefaultAutomatically = true,
+        onMissingToggle = {
+                key: String,
+                defaultValue: String,
+                toggleState: ToggleState,
+            ->
+            Log.w("TogglesSample", "Missing toggle for '$key': $defaultValue\n$toggleState")
+        },
+        onDefaultMismatch = {
+                key: String,
+                storedDefault: String,
+                requestedDefault: String,
+                toggleState: ToggleState,
+            ->
+            Log.w(
+                "TogglesSample",
+                "Default mismatch for '$key': stored=$storedDefault, requested=$requestedDefault\n$toggleState"
+            )
+        }
+    )
 }

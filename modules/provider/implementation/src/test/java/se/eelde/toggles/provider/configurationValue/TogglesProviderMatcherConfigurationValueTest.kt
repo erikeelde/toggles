@@ -78,7 +78,7 @@ class TogglesProviderMatcherConfigurationValueTest {
 
         val configUri = togglesProvider.insert(
             TogglesProviderContract.configurationUri(),
-            togglesConfiguration.toContentValues(),
+            togglesConfiguration.toContentValues()
         )
         val configId = requireNotNull(configUri?.lastPathSegment).toLong()
 
@@ -89,7 +89,7 @@ class TogglesProviderMatcherConfigurationValueTest {
         }
         togglesProvider.insert(
             TogglesProviderContract.configurationValueUri(configId),
-            configValue.toContentValues(),
+            configValue.toContentValues()
         )
 
         togglesProvider.query(
@@ -115,7 +115,7 @@ class TogglesProviderMatcherConfigurationValueTest {
 
         val configUri = togglesProvider.insert(
             TogglesProviderContract.configurationUri(),
-            togglesConfiguration.toContentValues(),
+            togglesConfiguration.toContentValues()
         )
         val configId = requireNotNull(configUri?.lastPathSegment).toLong()
 
@@ -126,7 +126,7 @@ class TogglesProviderMatcherConfigurationValueTest {
         }
         togglesProvider.insert(
             TogglesProviderContract.configurationValueUri(configId),
-            configValue.toContentValues(),
+            configValue.toContentValues()
         )
 
         togglesProvider.query(
@@ -152,7 +152,7 @@ class TogglesProviderMatcherConfigurationValueTest {
 
         val configUri = togglesProvider.insert(
             TogglesProviderContract.configurationUri(),
-            togglesConfiguration.toContentValues(),
+            togglesConfiguration.toContentValues()
         )
         val configId = requireNotNull(configUri?.lastPathSegment).toLong()
 
@@ -165,7 +165,7 @@ class TogglesProviderMatcherConfigurationValueTest {
         }
         val uri = togglesProvider.insert(
             TogglesProviderContract.configurationValueUri(configId),
-            configValue.toContentValues(),
+            configValue.toContentValues()
         )
 
         // A fresh insert must return a non-null URI shaped like ".../values/{id}". insert() only
@@ -201,7 +201,7 @@ class TogglesProviderMatcherConfigurationValueTest {
 
         val configUri = togglesProvider.insert(
             TogglesProviderContract.configurationUri(),
-            togglesConfiguration.toContentValues(),
+            togglesConfiguration.toContentValues()
         )
         val configId = requireNotNull(configUri?.lastPathSegment).toLong()
         val defaultScopeId = getDefaultScopeId()
@@ -213,7 +213,7 @@ class TogglesProviderMatcherConfigurationValueTest {
         }
         val firstUri = togglesProvider.insert(
             TogglesProviderContract.configurationValueUri(configId),
-            configValue.toContentValues(),
+            configValue.toContentValues()
         )
         val firstId = requireNotNull(firstUri?.lastPathSegment).toLong()
 
@@ -221,7 +221,7 @@ class TogglesProviderMatcherConfigurationValueTest {
         // and the fallback lookup must resolve to the row that already exists.
         val secondUri = togglesProvider.insert(
             TogglesProviderContract.configurationValueUri(configId),
-            configValue.copy(value = "irrelevant").toContentValues(),
+            configValue.copy(value = "irrelevant").toContentValues()
         )
         val secondId = requireNotNull(secondUri?.lastPathSegment).toLong()
 
@@ -247,7 +247,7 @@ class TogglesProviderMatcherConfigurationValueTest {
 
         val configUri = togglesProvider.insert(
             TogglesProviderContract.configurationUri(),
-            togglesConfiguration.toContentValues(),
+            togglesConfiguration.toContentValues()
         )
         val configId = requireNotNull(configUri?.lastPathSegment).toLong()
 
@@ -258,7 +258,7 @@ class TogglesProviderMatcherConfigurationValueTest {
         }
         val uri = togglesProvider.insert(
             TogglesProviderContract.configurationValueUri(configId),
-            configValue.toContentValues(),
+            configValue.toContentValues()
         )
 
         assertEquals("insert against a nonexistent scope must return null", null, uri)
@@ -283,7 +283,7 @@ class TogglesProviderMatcherConfigurationValueTest {
 
         val configUri = togglesProvider.insert(
             TogglesProviderContract.configurationUri(),
-            togglesConfiguration.toContentValues(),
+            togglesConfiguration.toContentValues()
         )
         val configId = requireNotNull(configUri?.lastPathSegment).toLong()
         val defaultScopeId = getDefaultScopeId()
@@ -297,7 +297,7 @@ class TogglesProviderMatcherConfigurationValueTest {
         }
         val uri = togglesProvider.insert(
             TogglesProviderContract.configurationValueUri(configId),
-            configValue.toContentValues(),
+            configValue.toContentValues()
         )
 
         assertEquals("insert with a null value must return null", null, uri)
@@ -322,7 +322,7 @@ class TogglesProviderMatcherConfigurationValueTest {
 
         val configUri = togglesProvider.insert(
             TogglesProviderContract.configurationUri(),
-            togglesConfiguration.toContentValues(),
+            togglesConfiguration.toContentValues()
         )
         val configId = requireNotNull(configUri?.lastPathSegment).toLong()
 
@@ -333,7 +333,7 @@ class TogglesProviderMatcherConfigurationValueTest {
         }
         togglesProvider.insert(
             TogglesProviderContract.configurationValueUri(configId),
-            configValue.toContentValues(),
+            configValue.toContentValues()
         )
 
         val updatedValue = configValue.copy(value = "false")
@@ -364,7 +364,7 @@ class TogglesProviderMatcherConfigurationValueTest {
         togglesProvider.delete(
             TogglesProviderContract.configurationValueUri(1L),
             null,
-            null,
+            null
         )
     }
 
@@ -373,7 +373,7 @@ class TogglesProviderMatcherConfigurationValueTest {
         togglesProvider.delete(
             TogglesProviderContract.configurationValueUri("key"),
             null,
-            null,
+            null
         )
     }
 
@@ -432,7 +432,7 @@ class TogglesProviderMatcherConfigurationValueTest {
 
         val configUri = togglesProvider.insert(
             TogglesProviderContract.configurationUri(),
-            togglesConfiguration.toContentValues(),
+            togglesConfiguration.toContentValues()
         )
         val configId = requireNotNull(configUri?.lastPathSegment).toLong()
 
@@ -460,7 +460,7 @@ class TogglesProviderMatcherConfigurationValueTest {
 
         val configUri = togglesProvider.insert(
             TogglesProviderContract.configurationUri(),
-            togglesConfiguration.toContentValues(),
+            togglesConfiguration.toContentValues()
         )
         val configId = requireNotNull(configUri?.lastPathSegment).toLong()
 
@@ -473,7 +473,7 @@ class TogglesProviderMatcherConfigurationValueTest {
         }
         togglesProvider.insert(
             TogglesProviderContract.configurationValueUri(configId),
-            configValue.toContentValues(),
+            configValue.toContentValues()
         )
 
         togglesProvider.query(
@@ -500,7 +500,7 @@ class TogglesProviderMatcherConfigurationValueTest {
 
         val configUri = togglesProvider.insert(
             TogglesProviderContract.configurationUri(),
-            togglesConfiguration.toContentValues(),
+            togglesConfiguration.toContentValues()
         )
         val configId = requireNotNull(configUri?.lastPathSegment).toLong()
 
@@ -514,7 +514,7 @@ class TogglesProviderMatcherConfigurationValueTest {
         }
         togglesProvider.insert(
             TogglesProviderContract.configurationValueUri(configId),
-            defaultValue.toContentValues(),
+            defaultValue.toContentValues()
         )
 
         val developmentValue = TogglesConfigurationValue {
@@ -524,7 +524,7 @@ class TogglesProviderMatcherConfigurationValueTest {
         }
         togglesProvider.insert(
             TogglesProviderContract.configurationValueUri(configId),
-            developmentValue.toContentValues(),
+            developmentValue.toContentValues()
         )
 
         togglesProvider.query(
@@ -554,7 +554,7 @@ class TogglesProviderMatcherConfigurationValueTest {
 
         val configUri = togglesProvider.insert(
             TogglesProviderContract.configurationUri(),
-            togglesConfiguration.toContentValues(),
+            togglesConfiguration.toContentValues()
         )
         val configId = requireNotNull(configUri?.lastPathSegment).toLong()
 
@@ -568,7 +568,7 @@ class TogglesProviderMatcherConfigurationValueTest {
         }
         togglesProvider.insert(
             TogglesProviderContract.configurationValueUri(configId),
-            defaultValue.toContentValues(),
+            defaultValue.toContentValues()
         )
 
         val devValue = TogglesConfigurationValue {
@@ -578,7 +578,7 @@ class TogglesProviderMatcherConfigurationValueTest {
         }
         togglesProvider.insert(
             TogglesProviderContract.configurationValueUri(configId),
-            devValue.toContentValues(),
+            devValue.toContentValues()
         )
 
         val updatedDevValue = devValue.copy(value = "updatedDevValue")

@@ -24,7 +24,7 @@ plugins {
     alias(libs.plugins.android.application) apply false
     alias(libs.plugins.com.android.library) apply false
     alias(libs.plugins.kotlin.compose) apply false
-    alias(libs.plugins.io.gitlab.arturbosch.detekt) apply false
+    alias(libs.plugins.dev.detekt) apply false
     alias(libs.plugins.org.jetbrains.kotlinx.binary.compatibility.validator) apply false
     alias(libs.plugins.com.vanniktech.maven.publish) apply false
     alias(libs.plugins.org.jetbrains.dokka) apply false

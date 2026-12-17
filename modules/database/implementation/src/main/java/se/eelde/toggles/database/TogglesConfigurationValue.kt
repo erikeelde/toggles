@@ -54,5 +54,5 @@ data class TogglesConfigurationValue(
     var value: String,
 
     @field:ColumnInfo(name = ConfigurationValueTable.COL_SCOPE)
-    var scope: Long
+    var scope: Long,
 )

@@ -64,7 +64,7 @@ Toggles is a multi-module Android project providing feature switching capabiliti
    ```bash
    ./gradlew detekt  # Static analysis - takes 2-5 minutes. NEVER CANCEL. Set timeout to 10+ minutes.
    ./gradlew versionCatalogFormat  # Version catalog formatting - takes 30 seconds
-   # ./gradlew detektMain  # TODO: restore when detekt supports AGP 9 built-in Kotlin (https://github.com/detekt/detekt/issues/8320)
+   ./gradlew detektMain
    ```
 
 3. **Build and test**:
@@ -274,8 +274,8 @@ toggles/
 ./gradlew versionCatalogFormat  # Format version catalog
 
 # Static analysis
-./gradlew detekt  # Full detekt analysis - takes 2-5 minutes. Set timeout to 10+ minutes.
-# ./gradlew detektMain  # TODO: restore when detekt supports AGP 9 built-in Kotlin (https://github.com/detekt/detekt/issues/8320)
+./gradlew detekt  # Static analysis - takes 2-5 minutes. Set timeout to 10+ minutes.
+./gradlew detektMain
 ```
 
 ### Library Publishing

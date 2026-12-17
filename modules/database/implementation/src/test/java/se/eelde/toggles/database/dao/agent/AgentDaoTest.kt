@@ -41,25 +41,23 @@ class AgentDaoTest {
         database.close()
     }
 
-    private fun insertApplication(packageName: String, label: String): Long =
-        database.providerApplicationDao().insert(
-            TogglesApplication(
-                id = 0,
-                shortcutId = packageName,
-                packageName = packageName,
-                applicationLabel = label
-            )
+    private fun insertApplication(packageName: String, label: String): Long = database.providerApplicationDao().insert(
+        TogglesApplication(
+            id = 0,
+            shortcutId = packageName,
+            packageName = packageName,
+            applicationLabel = label
         )
+    )
 
-    private fun insertScope(applicationId: Long, name: String): Long =
-        database.providerScopeDao().insert(
-            TogglesScope(
-                id = 0,
-                applicationId = applicationId,
-                name = name,
-                timeStamp = Instant.fromEpochMilliseconds(0)
-            )
+    private fun insertScope(applicationId: Long, name: String): Long = database.providerScopeDao().insert(
+        TogglesScope(
+            id = 0,
+            applicationId = applicationId,
+            name = name,
+            timeStamp = Instant.fromEpochMilliseconds(0)
         )
+    )
 
     private fun insertConfiguration(applicationId: Long, key: String): Long =
         database.providerConfigurationDao().insert(

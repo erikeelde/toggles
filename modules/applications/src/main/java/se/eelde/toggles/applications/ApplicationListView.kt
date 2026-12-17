@@ -47,9 +47,7 @@ internal fun ApplicationEmptyViewPreview() {
 }
 
 @Composable
-internal fun ApplicationEmptyView(
-    modifier: Modifier = Modifier,
-) {
+internal fun ApplicationEmptyView(modifier: Modifier = Modifier) {
     Surface(modifier = modifier.padding(16.dp)) {
         Column {
             Text(
@@ -68,7 +66,7 @@ internal fun ApplicationEmptyView(
 internal fun ApplicationListView(
     viewState: ViewState,
     modifier: Modifier = Modifier,
-    navigateToConfigurations: (Long) -> Unit
+    navigateToConfigurations: (Long) -> Unit,
 ) {
     val context = LocalContext.current
 

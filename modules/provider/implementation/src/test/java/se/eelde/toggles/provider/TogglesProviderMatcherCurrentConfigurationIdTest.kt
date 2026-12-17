@@ -179,12 +179,10 @@ class TogglesProviderMatcherCurrentConfigurationIdTest {
         }
     }
 
-    private fun getToggle(key: String): Toggle {
-        return Toggle {
-            id = 0L
-            type = "toggletype"
-            this.key = key
-            value = "togglevalue"
-        }
+    private fun getToggle(key: String): Toggle = Toggle {
+        id = 0L
+        type = "toggletype"
+        this.key = key
+        value = "togglevalue"
     }
 }

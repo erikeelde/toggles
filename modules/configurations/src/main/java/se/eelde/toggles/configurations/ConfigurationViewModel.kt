@@ -28,18 +28,17 @@ import se.eelde.toggles.database.dao.application.TogglesScopeDao
 internal data class ViewState(
     val application: TogglesApplication? = null,
     val applicationMissing: Boolean = false,
-    val configurations: List<TogglesConfigurationWithValues> = listOf(),
+    val configurations: List<TogglesConfigurationWithValues> = emptyList(),
     val defaultScope: TogglesScope? = null,
     val selectedScope: TogglesScope? = null,
 )
 
-internal sealed class PartialViewState {
-    object Empty : PartialViewState()
-    data class Configurations(val configurations: List<TogglesConfigurationWithValues>) :
-        PartialViewState()
+internal sealed interface PartialViewState {
+    object Empty : PartialViewState
+    data class Configurations(val configurations: List<TogglesConfigurationWithValues>) : PartialViewState
 
-    data class SelectedScope(val scope: TogglesScope) : PartialViewState()
-    data class DefaultScope(val scope: TogglesScope) : PartialViewState()
+    data class SelectedScope(val scope: TogglesScope) : PartialViewState
+    data class DefaultScope(val scope: TogglesScope) : PartialViewState
 }
 
 @OptIn(ExperimentalCoroutinesApi::class)
@@ -58,10 +57,8 @@ class ConfigurationViewModel @AssistedInject internal constructor(
         fun create(applicationId: Long): ConfigurationViewModel
     }
 
-    private val _state = MutableStateFlow(reduce(ViewState(), PartialViewState.Empty))
-
     internal val state: StateFlow<ViewState>
-        get() = _state
+        field = MutableStateFlow(reduce(ViewState(), PartialViewState.Empty))
 
     private val queryString: MutableStateFlow<String> = MutableStateFlow("")
 
@@ -76,7 +73,7 @@ class ConfigurationViewModel @AssistedInject internal constructor(
             combine(
                 applicationDao.getApplicationFlow(applicationId),
                 scopeDao.getSelectedScopeFlow(applicationId = applicationId),
-                scopeDao.getDefaultScopeFlow(applicationId = applicationId),
+                scopeDao.getDefaultScopeFlow(applicationId = applicationId)
             ) { application, selectedScope, defaultScope ->
                 ViewState(
                     application = application,
@@ -84,7 +81,7 @@ class ConfigurationViewModel @AssistedInject internal constructor(
                     selectedScope = selectedScope
                 )
             }.collect { newState ->
-                _state.update {
+                state.update {
                     it.copy(
                         application = newState.application,
                         applicationMissing = newState.application == null,
@@ -103,21 +100,21 @@ class ConfigurationViewModel @AssistedInject internal constructor(
                     configurationDao.getApplicationConfigurations(applicationId, "%$queryString%")
                 }
             }.collect { value ->
-                _state.value = reduce(_state.value, PartialViewState.Configurations(value))
+                state.value = reduce(state.value, PartialViewState.Configurations(value))
             }
         }
     }
 
-    private fun reduce(viewState: ViewState, partialViewState: PartialViewState): ViewState {
-        return when (partialViewState) {
-            is PartialViewState.Configurations -> viewState.copy(
-                configurations = partialViewState.configurations
-            )
+    private fun reduce(viewState: ViewState, partialViewState: PartialViewState): ViewState = when (partialViewState) {
+        is PartialViewState.Configurations -> viewState.copy(
+            configurations = partialViewState.configurations
+        )
 
-            PartialViewState.Empty -> viewState
-            is PartialViewState.DefaultScope -> viewState.copy(defaultScope = partialViewState.scope)
-            is PartialViewState.SelectedScope -> viewState.copy(selectedScope = partialViewState.scope)
-        }
+        PartialViewState.Empty -> viewState
+
+        is PartialViewState.DefaultScope -> viewState.copy(defaultScope = partialViewState.scope)
+
+        is PartialViewState.SelectedScope -> viewState.copy(selectedScope = partialViewState.scope)
     }
 
     fun getQuery(): StateFlow<String> = queryString

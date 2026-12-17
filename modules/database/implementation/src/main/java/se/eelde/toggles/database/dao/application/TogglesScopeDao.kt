@@ -15,7 +15,11 @@ import se.eelde.toggles.database.tables.ScopeTable
 interface TogglesScopeDao {
 
     @Query(
-        "SELECT * FROM " + ScopeTable.TABLE_NAME + " WHERE " + ScopeTable.COL_APP_ID + " = (:applicationId) AND " + ScopeTable.COL_NAME + " != '" + TogglesScope.SCOPE_DEFAULT + "'"
+        "SELECT * FROM " + ScopeTable.TABLE_NAME + " WHERE " + ScopeTable.COL_APP_ID + " = (:applicationId) AND " +
+            ScopeTable.COL_NAME +
+            " != '" +
+            TogglesScope.SCOPE_DEFAULT +
+            "'"
     )
     fun getScopes(applicationId: Long): Flow<List<TogglesScope>>
 
@@ -26,22 +30,34 @@ interface TogglesScopeDao {
     fun delete(scope: TogglesScope)
 
     @Query(
-        "SELECT * FROM " + ScopeTable.TABLE_NAME + " WHERE " + ScopeTable.COL_APP_ID + " = (:applicationId) ORDER BY " + ScopeTable.COL_SELECTED_TIMESTAMP + " DESC LIMIT 1"
+        "SELECT * FROM " + ScopeTable.TABLE_NAME + " WHERE " + ScopeTable.COL_APP_ID + " = (:applicationId) ORDER BY " +
+            ScopeTable.COL_SELECTED_TIMESTAMP +
+            " DESC LIMIT 1"
     )
     fun getSelectedScope(applicationId: Long): TogglesScope?
 
     @Query(
-        "SELECT * FROM " + ScopeTable.TABLE_NAME + " WHERE " + ScopeTable.COL_APP_ID + " = (:applicationId) ORDER BY " + ScopeTable.COL_SELECTED_TIMESTAMP + " DESC LIMIT 1"
+        "SELECT * FROM " + ScopeTable.TABLE_NAME + " WHERE " + ScopeTable.COL_APP_ID + " = (:applicationId) ORDER BY " +
+            ScopeTable.COL_SELECTED_TIMESTAMP +
+            " DESC LIMIT 1"
     )
     fun getSelectedScopeFlow(applicationId: Long): Flow<TogglesScope?>
 
     @Query(
-        "SELECT * FROM " + ScopeTable.TABLE_NAME + " WHERE " + ScopeTable.COL_APP_ID + " = (:applicationId) AND " + ScopeTable.COL_NAME + " = '" + TogglesScope.SCOPE_DEFAULT + "'"
+        "SELECT * FROM " + ScopeTable.TABLE_NAME + " WHERE " + ScopeTable.COL_APP_ID + " = (:applicationId) AND " +
+            ScopeTable.COL_NAME +
+            " = '" +
+            TogglesScope.SCOPE_DEFAULT +
+            "'"
     )
     fun getDefaultScopeFlow(applicationId: Long): Flow<TogglesScope?>
 
     @Query(
-        "SELECT * FROM " + ScopeTable.TABLE_NAME + " WHERE " + ScopeTable.COL_APP_ID + " = (:applicationId) AND " + ScopeTable.COL_NAME + " = '" + TogglesScope.SCOPE_DEFAULT + "'"
+        "SELECT * FROM " + ScopeTable.TABLE_NAME + " WHERE " + ScopeTable.COL_APP_ID + " = (:applicationId) AND " +
+            ScopeTable.COL_NAME +
+            " = '" +
+            TogglesScope.SCOPE_DEFAULT +
+            "'"
     )
     fun getDefaultScope(applicationId: Long): TogglesScope?
 

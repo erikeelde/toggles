@@ -34,7 +34,7 @@ internal class FlowTest {
             context = context,
             database = database,
             toggles = FakeToggles(),
-            ioDispatcher = standardTestDispatcher,
+            ioDispatcher = standardTestDispatcher
         )
     }
 

@@ -122,7 +122,7 @@ internal class AgentConfigurationValueDeleter(
 
     private fun describeResolution(resolution: EffectiveValueResolution): String =
         if (resolution.resolvedFromScopeName != null) {
-            "\"${resolution.value}\" from \"${resolution.resolvedFromScopeName}\""
+            """"${resolution.value}" from "${resolution.resolvedFromScopeName}""""
         } else {
             "nothing (no scope has a value for it)"
         }

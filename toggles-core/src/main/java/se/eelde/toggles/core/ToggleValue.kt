@@ -6,7 +6,7 @@ import android.content.ContentValues
 public class ToggleValue private constructor(
     public val id: Long = 0,
     public val configurationId: Long = 0,
-    public val value: String? = null
+    public val value: String? = null,
 ) {
 
     public class Builder {
@@ -20,13 +20,11 @@ public class ToggleValue private constructor(
         public var value: String? = null
 
         public fun setId(id: Long): Builder = apply { this.id = id }
-        public fun setConfigurationId(configurationId: Long): Builder =
-            apply { this.configurationId = configurationId }
+        public fun setConfigurationId(configurationId: Long): Builder = apply { this.configurationId = configurationId }
 
         public fun setValue(value: String?): Builder = apply { this.value = value }
 
-        public fun build(): ToggleValue =
-            ToggleValue(id = id, configurationId = configurationId, value = value)
+        public fun build(): ToggleValue = ToggleValue(id = id, configurationId = configurationId, value = value)
     }
 
     public fun toContentValues(): ContentValues = ContentValues().apply {
@@ -57,13 +55,10 @@ public class ToggleValue private constructor(
         return result
     }
 
-    override fun toString(): String {
-        return "ToggleValue(id=$id, configurationId=$configurationId, value=$value)"
-    }
+    override fun toString(): String = "ToggleValue(id=$id, configurationId=$configurationId, value=$value)"
 }
 
 @JvmSynthetic
 @Suppress("LibraryEntitiesShouldNotBePublic")
-public fun ToggleValue(initializer: ToggleValue.Builder.() -> Unit): ToggleValue {
-    return ToggleValue.Builder().apply(initializer).build()
-}
+public fun ToggleValue(initializer: ToggleValue.Builder.() -> Unit): ToggleValue =
+    ToggleValue.Builder().apply(initializer).build()

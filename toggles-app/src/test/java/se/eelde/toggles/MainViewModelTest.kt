@@ -9,12 +9,10 @@ import org.junit.Test
 import se.eelde.toggles.flow.Toggles
 
 private class FakeToggles(private val boolValues: Map<String, Boolean> = emptyMap()) : Toggles {
-    override fun toggle(key: String, defaultValue: Boolean): Flow<Boolean> =
-        flowOf(boolValues[key] ?: defaultValue)
+    override fun toggle(key: String, defaultValue: Boolean): Flow<Boolean> = flowOf(boolValues[key] ?: defaultValue)
     override fun toggle(key: String, defaultValue: String): Flow<String> = flowOf(defaultValue)
     override fun toggle(key: String, defaultValue: Int): Flow<Int> = flowOf(defaultValue)
-    override fun <T : Enum<T>> toggle(key: String, type: Class<T>, defaultValue: T): Flow<T> =
-        flowOf(defaultValue)
+    override fun <T : Enum<T>> toggle(key: String, type: Class<T>, defaultValue: T): Flow<T> = flowOf(defaultValue)
 }
 
 class MainViewModelTest {
