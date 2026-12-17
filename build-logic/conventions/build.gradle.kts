@@ -18,7 +18,6 @@ dependencies {
     compileOnly(libs.com.google.devtools.ksp.com.google.devtools.ksp.gradle.plugin)
     compileOnly(libs.io.gitlab.arturbosch.detekt.detekt.gradle.plugin)
     compileOnly(libs.com.vanniktech.gradle.maven.publish.plugin)
-    compileOnly(libs.org.jetbrains.kotlinx.binary.compatibility.validator)
     compileOnly(libs.org.jetbrains.dokka.dokka.gradle.plugin)
     implementation(libs.tapmoc.gradle.plugin)
     lintChecks(libs.androidx.lint.gradle)
