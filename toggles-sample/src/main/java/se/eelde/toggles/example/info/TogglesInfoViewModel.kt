@@ -17,19 +17,28 @@ import se.eelde.toggles.core.TogglesConfigurationValue
 import se.eelde.toggles.core.TogglesProviderContract
 import javax.inject.Inject
 
-data class SampleConfigurationValue(val id: Long, val configurationId: Long, val value: String?, val scope: Long)
+data class SampleConfigurationValue(
+    val id: Long,
+    val configurationId: Long,
+    val value: String?,
+    val scope: Long,
+)
 
 data class SampleConfiguration(
     val id: Long,
     val type: String,
     val key: String,
-    val values: ImmutableList<SampleConfigurationValue>,
+    val values: ImmutableList<SampleConfigurationValue>
 )
 
-data class InfoViewState(val configurations: ImmutableList<SampleConfiguration> = persistentListOf())
+data class InfoViewState(
+    val configurations: ImmutableList<SampleConfiguration> = persistentListOf(),
+)
 
 @HiltViewModel
-class TogglesInfoViewModel @Inject internal constructor(application: Application) : ViewModel() {
+class TogglesInfoViewModel @Inject internal constructor(
+    application: Application,
+) : ViewModel() {
 
     private val contentResolver = application.contentResolver
 
@@ -74,7 +83,7 @@ class TogglesInfoViewModel @Inject internal constructor(application: Application
                                     id = it.id,
                                     configurationId = it.configurationId,
                                     value = it.value,
-                                    scope = it.scope
+                                    scope = it.scope,
                                 )
                             )
                         }
@@ -84,7 +93,7 @@ class TogglesInfoViewModel @Inject internal constructor(application: Application
                             id = configuration.id,
                             type = configuration.type,
                             key = configuration.key,
-                            values = values.toImmutableList()
+                            values = values.toImmutableList(),
                         )
                     )
                 }

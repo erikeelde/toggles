@@ -30,7 +30,8 @@ object ScopeResolution {
      *
      * A `null` return means no scope in the chain has a row at all.
      */
-    fun effectiveValue(valuesByScopeId: Map<Long, String>, chain: ScopeChain): String? = chain.orderedScopeIds
-        .firstOrNull { scopeId -> valuesByScopeId.containsKey(scopeId) }
-        ?.let { scopeId -> valuesByScopeId[scopeId] }
+    fun effectiveValue(valuesByScopeId: Map<Long, String>, chain: ScopeChain): String? =
+        chain.orderedScopeIds
+            .firstOrNull { scopeId -> valuesByScopeId.containsKey(scopeId) }
+            ?.let { scopeId -> valuesByScopeId[scopeId] }
 }

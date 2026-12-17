@@ -61,7 +61,11 @@ import se.eelde.toggles.scopeconfiguration.ScopeValueView
 import se.eelde.toggles.scopeconfiguration.ScopeViewModel
 import se.eelde.toggles.stringconfiguration.StringValueView
 
-private enum class TopLevelDestination(val label: String, val icon: ImageVector, val route: NavKey) {
+private enum class TopLevelDestination(
+    val label: String,
+    val icon: ImageVector,
+    val route: NavKey,
+) {
     APPLICATIONS("Applications", Icons.Filled.Apps, Applications),
     OSS("Licenses", Icons.Filled.Info, Oss),
     HELP("Help", Icons.AutoMirrored.Filled.HelpOutline, Help),
@@ -96,7 +100,7 @@ private fun TogglesApp() {
                         }
                     },
                     icon = { Icon(destination.icon, contentDescription = null) },
-                    label = { Text(destination.label) }
+                    label = { Text(destination.label) },
                 )
             }
         }
@@ -151,7 +155,7 @@ fun Navigation(
                             factory.create(scope)
                         }
                     ),
-                    asDialog = editorAsDialog
+                    asDialog = editorAsDialog,
                 ) { backStack.removeLastOrNull() }
             }
             entry<IntegerConfiguration>(
@@ -163,7 +167,7 @@ fun Navigation(
                             factory.create(integerConfiguration)
                         }
                     ),
-                    asDialog = editorAsDialog
+                    asDialog = editorAsDialog,
                 ) { backStack.removeLastOrNull() }
             }
             entry<StringConfiguration>(
@@ -171,7 +175,7 @@ fun Navigation(
             ) { stringConfiguration ->
                 StringValueView(
                     stringConfiguration = stringConfiguration,
-                    asDialog = editorAsDialog
+                    asDialog = editorAsDialog,
                 ) { backStack.removeLastOrNull() }
             }
             entry<EnumConfiguration>(
@@ -201,7 +205,7 @@ fun Navigation(
                                 }
                             }
                         )
-                    }
+                    },
                 ) { paddingValues ->
                     OssView(modifier = Modifier.padding(paddingValues))
                 }
@@ -213,7 +217,7 @@ fun Navigation(
             applicationNavigations(
                 navigateToConfigurations = { applicationId ->
                     backStack.add(Configurations(applicationId))
-                }
+                },
             )
 
             configurationsNavigations(
@@ -237,7 +241,7 @@ fun Navigation(
                 navigateToScopeView = { applicationId: Long ->
                     backStack.add(Scope(applicationId))
                 },
-                onApplicationMissing = backStack::removeApplicationScreens
+                onApplicationMissing = backStack::removeApplicationScreens,
             ) { backStack.removeLastOrNull() }
         }
     )

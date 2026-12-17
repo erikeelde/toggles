@@ -34,7 +34,8 @@ object TestAgentModule {
     fun provideAgentDao(togglesDatabase: TogglesDatabase): AgentDao = togglesDatabase.agentDao()
 
     @Provides
-    fun provideAgentMutationDao(togglesDatabase: TogglesDatabase): AgentMutationDao = togglesDatabase.agentMutationDao()
+    fun provideAgentMutationDao(togglesDatabase: TogglesDatabase): AgentMutationDao =
+        togglesDatabase.agentMutationDao()
 
     @Provides
     fun provideAgentChangeNotifier(@ApplicationContext context: Context): AgentChangeNotifier =
@@ -49,5 +50,6 @@ object TestAgentModule {
     fun provideClock(): Clock = Clock.System
 
     @Provides
-    fun providePackageManager(@ApplicationContext context: Context): PackageManager = context.packageManager
+    fun providePackageManager(@ApplicationContext context: Context): PackageManager =
+        context.packageManager
 }

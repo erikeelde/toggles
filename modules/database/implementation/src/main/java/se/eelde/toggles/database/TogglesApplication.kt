@@ -28,5 +28,5 @@ data class TogglesApplication(
         name = ApplicationTable.COL_AGENT_CONTROL_ENABLED,
         defaultValue = "1"
     )
-    var agentControlEnabled: Boolean = true,
+    var agentControlEnabled: Boolean = true
 )

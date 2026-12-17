@@ -1152,62 +1152,69 @@ class AgentCallHandlerTest {
         }
     }
 
-    private fun call(configurationId: Long, scopeId: Long, value: String): String = handler.handle(
-        "setConfigurationValue",
-        Bundle().apply {
-            putLong("configurationId", configurationId)
-            putLong("scopeId", scopeId)
-            putString("value", value)
-        }
-    )
+    private fun call(configurationId: Long, scopeId: Long, value: String): String =
+        handler.handle(
+            "setConfigurationValue",
+            Bundle().apply {
+                putLong("configurationId", configurationId)
+                putLong("scopeId", scopeId)
+                putString("value", value)
+            }
+        )
 
-    private fun createScope(packageName: String, name: String): String = handler.handle(
-        "createScope",
-        Bundle().apply {
-            putString("package", packageName)
-            putString("name", name)
-        }
-    )
+    private fun createScope(packageName: String, name: String): String =
+        handler.handle(
+            "createScope",
+            Bundle().apply {
+                putString("package", packageName)
+                putString("name", name)
+            }
+        )
 
-    private fun selectScope(packageName: String, scopeId: Long): String = handler.handle(
-        "selectScope",
-        Bundle().apply {
-            putString("package", packageName)
-            putLong("scopeId", scopeId)
-        }
-    )
+    private fun selectScope(packageName: String, scopeId: Long): String =
+        handler.handle(
+            "selectScope",
+            Bundle().apply {
+                putString("package", packageName)
+                putLong("scopeId", scopeId)
+            }
+        )
 
-    private fun createConfiguration(packageName: String, key: String, type: String): String = handler.handle(
-        "createConfiguration",
-        Bundle().apply {
-            putString("package", packageName)
-            putString("key", key)
-            putString("type", type)
-        }
-    )
+    private fun createConfiguration(packageName: String, key: String, type: String): String =
+        handler.handle(
+            "createConfiguration",
+            Bundle().apply {
+                putString("package", packageName)
+                putString("key", key)
+                putString("type", type)
+            }
+        )
 
-    private fun deleteConfiguration(configurationId: Long): String = handler.handle(
-        "deleteConfiguration",
-        Bundle().apply {
-            putLong("configurationId", configurationId)
-        }
-    )
+    private fun deleteConfiguration(configurationId: Long): String =
+        handler.handle(
+            "deleteConfiguration",
+            Bundle().apply {
+                putLong("configurationId", configurationId)
+            }
+        )
 
-    private fun deleteConfigurationValue(configurationId: Long, scopeId: Long): String = handler.handle(
-        "deleteConfigurationValue",
-        Bundle().apply {
-            putLong("configurationId", configurationId)
-            putLong("scopeId", scopeId)
-        }
-    )
+    private fun deleteConfigurationValue(configurationId: Long, scopeId: Long): String =
+        handler.handle(
+            "deleteConfigurationValue",
+            Bundle().apply {
+                putLong("configurationId", configurationId)
+                putLong("scopeId", scopeId)
+            }
+        )
 
-    private fun deleteScope(packageName: String, scopeId: Long): String = handler.handle(
-        "deleteScope",
-        Bundle().apply {
-            putString("package", packageName)
-            putLong("scopeId", scopeId)
-        }
-    )
+    private fun deleteScope(packageName: String, scopeId: Long): String =
+        handler.handle(
+            "deleteScope",
+            Bundle().apply {
+                putString("package", packageName)
+                putLong("scopeId", scopeId)
+            }
+        )
 
     /** Makes [packageName] "installed" as far as PackageManager.getApplicationInfo is concerned. */
     private fun installPackage(packageName: String, label: String) {
@@ -1240,18 +1247,21 @@ class AgentCallHandlerTest {
 
     private fun decode(payload: String): AgentMutationResponse = json.decodeFromString(payload)
 
-    private fun errorCode(payload: String): String = json.decodeFromString<AgentErrorEnvelope>(payload).error.code
+    private fun errorCode(payload: String): String =
+        json.decodeFromString<AgentErrorEnvelope>(payload).error.code
 
-    private fun errorMessage(payload: String): String = json.decodeFromString<AgentErrorEnvelope>(payload).error.message
+    private fun errorMessage(payload: String): String =
+        json.decodeFromString<AgentErrorEnvelope>(payload).error.message
 
-    private fun insertApplication(packageName: String, label: String): Long = database.providerApplicationDao().insert(
-        TogglesApplication(
-            id = 0,
-            shortcutId = packageName,
-            packageName = packageName,
-            applicationLabel = label
+    private fun insertApplication(packageName: String, label: String): Long =
+        database.providerApplicationDao().insert(
+            TogglesApplication(
+                id = 0,
+                shortcutId = packageName,
+                packageName = packageName,
+                applicationLabel = label
+            )
         )
-    )
 
     private fun insertScope(applicationId: Long, name: String, epochMillis: Long = 0): Long =
         database.providerScopeDao().insert(

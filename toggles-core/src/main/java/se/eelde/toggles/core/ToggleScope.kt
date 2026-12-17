@@ -29,8 +29,11 @@ public class ToggleScope private constructor(
         public fun build(): ToggleScope = ToggleScope(id = id, name = name, timeStamp = timeStamp)
     }
 
-    public fun copy(id: Long = this.id, name: String = this.name, timeStamp: Date = this.timeStamp): ToggleScope =
-        ToggleScope(id = id, name = name, timeStamp = timeStamp)
+    public fun copy(
+        id: Long = this.id,
+        name: String = this.name,
+        timeStamp: Date = this.timeStamp,
+    ): ToggleScope = ToggleScope(id = id, name = name, timeStamp = timeStamp)
 
     public fun toContentValues(): ContentValues = ContentValues().apply {
         put(ColumnNames.ToggleScope.COL_ID, id)
@@ -58,28 +61,35 @@ public class ToggleScope private constructor(
         return result
     }
 
-    override fun toString(): String = "ToggleScope(id=$id, name='$name', timeStamp=$timeStamp)"
+    override fun toString(): String {
+        return "ToggleScope(id=$id, name='$name', timeStamp=$timeStamp)"
+    }
 
     public companion object {
         @JvmStatic
-        public fun fromContentValues(contentValues: ContentValues): ToggleScope = ToggleScope(
-            id = contentValues.getAsLong(ColumnNames.ToggleScope.COL_ID),
-            name = contentValues.getAsString(ColumnNames.ToggleScope.COL_NAME),
-            timeStamp = Date(
-                contentValues.getAsLong(ColumnNames.ToggleScope.COL_SELECTED_TIMESTAMP)
+        public fun fromContentValues(contentValues: ContentValues): ToggleScope {
+            return ToggleScope(
+                id = contentValues.getAsLong(ColumnNames.ToggleScope.COL_ID),
+                name = contentValues.getAsString(ColumnNames.ToggleScope.COL_NAME),
+                timeStamp = Date(
+                    contentValues.getAsLong(ColumnNames.ToggleScope.COL_SELECTED_TIMESTAMP)
+                )
             )
-        )
+        }
 
         @JvmStatic
-        public fun fromCursor(cursor: Cursor): ToggleScope = ToggleScope(
-            id = cursor.getLongOrThrow(ColumnNames.ToggleScope.COL_ID),
-            name = cursor.getStringOrThrow(ColumnNames.ToggleScope.COL_NAME),
-            timeStamp = Date(cursor.getLongOrThrow(ColumnNames.ToggleScope.COL_SELECTED_TIMESTAMP))
-        )
+        public fun fromCursor(cursor: Cursor): ToggleScope {
+            return ToggleScope(
+                id = cursor.getLongOrThrow(ColumnNames.ToggleScope.COL_ID),
+                name = cursor.getStringOrThrow(ColumnNames.ToggleScope.COL_NAME),
+                timeStamp = Date(cursor.getLongOrThrow(ColumnNames.ToggleScope.COL_SELECTED_TIMESTAMP))
+            )
+        }
     }
 }
 
 @JvmSynthetic
 @Suppress("LibraryEntitiesShouldNotBePublic")
-public fun ToggleScope(initializer: ToggleScope.Builder.() -> Unit): ToggleScope =
-    ToggleScope.Builder().apply(initializer).build()
+public fun ToggleScope(initializer: ToggleScope.Builder.() -> Unit): ToggleScope {
+    return ToggleScope.Builder().apply(initializer).build()
+}

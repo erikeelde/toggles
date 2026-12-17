@@ -42,7 +42,7 @@ internal fun IntegerValueViewPreview() {
         popBackStack = {},
         revert = {},
         save = {},
-        setIntegerValue = {}
+        setIntegerValue = {},
     )
 }
 
@@ -63,14 +63,14 @@ fun IntegerValueView(
             popBackStack = { back() },
             revert = { viewModel.revertClick() },
             save = { viewModel.saveClick() },
-            setIntegerValue = { viewModel.setIntegerValue(it) }
+            setIntegerValue = { viewModel.setIntegerValue(it) },
         )
     }
 
     if (asDialog) {
         ToggleEditorDialog(
             title = viewState.title.orEmpty(),
-            modifier = modifier
+            modifier = modifier,
         ) {
             body()
         }
@@ -89,9 +89,9 @@ fun IntegerValueView(
                                 )
                             }
                         }
-                    }
+                    },
                 )
-            }
+            },
         ) { paddingValues ->
             IntegerValueView(
                 uiState = viewState,
@@ -99,7 +99,7 @@ fun IntegerValueView(
                 revert = { viewModel.revertClick() },
                 save = { viewModel.saveClick() },
                 setIntegerValue = { viewModel.setIntegerValue(it) },
-                modifier = Modifier.padding(paddingValues)
+                modifier = Modifier.padding(paddingValues),
             )
         }
     }
@@ -130,12 +130,12 @@ internal fun IntegerValueView(
                     try {
                         setIntegerValue(it.toInt())
                     } catch (_: NumberFormatException) { }
-                }
+                },
             )
             @OptIn(ExperimentalMaterial3ExpressiveApi::class)
             ButtonGroup(
                 overflowIndicator = { ButtonGroupDefaults.OverflowIndicator(it) },
-                modifier = Modifier.fillMaxWidth().padding(8.dp)
+                modifier = Modifier.fillMaxWidth().padding(8.dp),
             ) {
                 clickableItem(label = "Revert", onClick = {
                     scope.launch {

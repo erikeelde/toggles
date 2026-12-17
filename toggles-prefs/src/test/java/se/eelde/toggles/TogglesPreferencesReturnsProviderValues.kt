@@ -31,8 +31,7 @@ internal class TogglesPreferencesReturnsProviderValues {
     private val key = "myKey"
 
     private enum class TestEnum {
-        FIRST,
-        SECOND,
+        FIRST, SECOND
     }
 
     private lateinit var contentProviderController: ContentProviderController<NewApiMockContentProvider>
@@ -108,7 +107,7 @@ internal class NewApiMockContentProvider : ContentProvider() {
         projection: Array<String>?,
         selection: String?,
         selectionArgs: Array<String>?,
-        sortOrder: String?,
+        sortOrder: String?
     ): Cursor {
         when (matchUri(uri)) {
             "SCOPES" -> {
@@ -125,7 +124,6 @@ internal class NewApiMockContentProvider : ContentProvider() {
                 cursor.addRow(arrayOf<Any>(2L, "user", System.currentTimeMillis()))
                 return cursor
             }
-
             "CONFIGURATION_KEY" -> {
                 val cursor = MatrixCursor(
                     arrayOf(
@@ -140,7 +138,6 @@ internal class NewApiMockContentProvider : ContentProvider() {
                 }
                 return cursor
             }
-
             "CONFIGURATION_VALUES" -> {
                 val cursor = MatrixCursor(
                     arrayOf(
@@ -156,7 +153,6 @@ internal class NewApiMockContentProvider : ContentProvider() {
                 }
                 return cursor
             }
-
             else -> throw UnsupportedOperationException("Not yet implemented $uri")
         }
     }
@@ -175,7 +171,6 @@ internal class NewApiMockContentProvider : ContentProvider() {
                 configurations.add(config)
                 return ContentUris.withAppendedId(uri, id)
             }
-
             "CONFIGURATION_VALUES" -> {
                 val id = nextValueId++
                 val value = StoredValue(
@@ -187,16 +182,19 @@ internal class NewApiMockContentProvider : ContentProvider() {
                 configurationValues.add(value)
                 return ContentUris.withAppendedId(uri, id)
             }
-
             "PREDEFINED" -> {
                 return ContentUris.withAppendedId(uri, 1L)
             }
-
             else -> throw UnsupportedOperationException("Not yet implemented $uri")
         }
     }
 
-    override fun update(uri: Uri, values: ContentValues?, selection: String?, selectionArgs: Array<String>?): Int {
+    override fun update(
+        uri: Uri,
+        values: ContentValues?,
+        selection: String?,
+        selectionArgs: Array<String>?
+    ): Int {
         requireNotNull(values)
         when (matchUri(uri)) {
             "CONFIGURATION_VALUES" -> {
@@ -212,12 +210,12 @@ internal class NewApiMockContentProvider : ContentProvider() {
                 }
                 return 0
             }
-
             else -> throw UnsupportedOperationException("Not yet implemented $uri")
         }
     }
 
-    override fun delete(uri: Uri, selection: String?, selectionArgs: Array<String>?): Int = error("Not implemented")
+    override fun delete(uri: Uri, selection: String?, selectionArgs: Array<String>?): Int =
+        error("Not implemented")
 
     override fun getType(uri: Uri): String = error("Not implemented")
 }

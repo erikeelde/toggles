@@ -26,6 +26,7 @@ public class ToggleState(
         return result
     }
 
-    override fun toString(): String =
-        "ToggleState(configuration=$configuration, configurationValues=$configurationValues, scopes=$scopes)"
+    override fun toString(): String {
+        return "ToggleState(configuration=$configuration, configurationValues=$configurationValues, scopes=$scopes)"
+    }
 }

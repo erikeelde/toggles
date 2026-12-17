@@ -13,7 +13,10 @@ import se.eelde.toggles.flow.Toggles
 import javax.inject.Inject
 
 @HiltViewModel
-class TogglesFlowViewModel @Inject constructor(application: Application, private val toggles: Toggles) : ViewModel() {
+class TogglesFlowViewModel @Inject constructor(
+    application: Application,
+    private val toggles: Toggles
+) : ViewModel() {
     private val resources = application.resources
 
     internal val viewState: MutableState<ViewState> = mutableStateOf(ViewState.loading(resources))

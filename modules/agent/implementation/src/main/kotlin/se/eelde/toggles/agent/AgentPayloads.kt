@@ -10,13 +10,25 @@ data class AgentApplicationSummary(
 )
 
 @Serializable
-data class AgentApplicationList(val applications: List<AgentApplicationSummary>)
+data class AgentApplicationList(
+    val applications: List<AgentApplicationSummary>,
+)
 
 @Serializable
-data class AgentScope(val id: Long, val name: String, val selected: Boolean, val default: Boolean)
+data class AgentScope(
+    val id: Long,
+    val name: String,
+    val selected: Boolean,
+    val default: Boolean,
+)
 
 @Serializable
-data class AgentScopeValue(val id: Long, val scopeId: Long, val scopeName: String?, val value: String)
+data class AgentScopeValue(
+    val id: Long,
+    val scopeId: Long,
+    val scopeName: String?,
+    val value: String,
+)
 
 @Serializable
 data class AgentConfiguration(
