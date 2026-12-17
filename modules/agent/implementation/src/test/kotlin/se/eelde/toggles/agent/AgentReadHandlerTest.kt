@@ -253,18 +253,20 @@ class AgentReadHandlerTest {
     private fun detail(packageName: String): AgentApplicationDetail =
         json.decodeFromString(handler.handle(uri("/apps/$packageName"), apiEnabled = true))
 
-    private fun errorCode(payload: String): String = json.decodeFromString<AgentErrorEnvelope>(payload).error.code
+    private fun errorCode(payload: String): String =
+        json.decodeFromString<AgentErrorEnvelope>(payload).error.code
 
     private fun uri(path: String) = Uri.parse("content://${AgentDescription.AGENT_AUTHORITY}$path")
 
-    private fun insertApplication(packageName: String, label: String): Long = database.providerApplicationDao().insert(
-        TogglesApplication(
-            id = 0,
-            shortcutId = packageName,
-            packageName = packageName,
-            applicationLabel = label
+    private fun insertApplication(packageName: String, label: String): Long =
+        database.providerApplicationDao().insert(
+            TogglesApplication(
+                id = 0,
+                shortcutId = packageName,
+                packageName = packageName,
+                applicationLabel = label
+            )
         )
-    )
 
     private fun insertScope(applicationId: Long, name: String, timeStamp: Instant): Long =
         database.providerScopeDao().insert(

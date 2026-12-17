@@ -3,10 +3,19 @@ package se.eelde.toggles.agent
 import kotlinx.serialization.Serializable
 
 @Serializable
-data class AgentEndpoint(val path: String, val returns: String, val example: String)
+data class AgentEndpoint(
+    val path: String,
+    val returns: String,
+    val example: String,
+)
 
 @Serializable
-data class AgentMethodArgument(val name: String, val type: String, val required: Boolean, val description: String)
+data class AgentMethodArgument(
+    val name: String,
+    val type: String,
+    val required: Boolean,
+    val description: String,
+)
 
 @Serializable
 data class AgentMethod(
@@ -57,16 +66,17 @@ object AgentDescription {
     const val AGENT_API_VERSION = 1
     const val AGENT_AUTHORITY = "se.eelde.toggles.agentprovider"
 
-    fun document(appVersionName: String, apiEnabled: Boolean): AgentDescriptionDocument = AgentDescriptionDocument(
-        agentApiVersion = AGENT_API_VERSION,
-        togglesAppVersion = appVersionName,
-        authority = AGENT_AUTHORITY,
-        endpoints = endpoints(),
-        methods = Methods.all(),
-        model = model(),
-        errors = AgentErrorCode.entries.map { it.wireValue },
-        enabled = apiEnabled
-    )
+    fun document(appVersionName: String, apiEnabled: Boolean): AgentDescriptionDocument =
+        AgentDescriptionDocument(
+            agentApiVersion = AGENT_API_VERSION,
+            togglesAppVersion = appVersionName,
+            authority = AGENT_AUTHORITY,
+            endpoints = endpoints(),
+            methods = Methods.all(),
+            model = model(),
+            errors = AgentErrorCode.entries.map { it.wireValue },
+            enabled = apiEnabled
+        )
 
     fun json(appVersionName: String, apiEnabled: Boolean): String =
         agentJson.encodeToString(document(appVersionName, apiEnabled))

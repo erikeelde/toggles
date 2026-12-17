@@ -22,8 +22,7 @@ interface ProviderConfigurationDao {
             " configuration.configurationType," +
             " configurationValue.value" +
             " FROM " + ConfigurationTable.TABLE_NAME +
-            " INNER JOIN " + ConfigurationValueTable.TABLE_NAME +
-            " ON configuration.id = configurationValue.configurationId " +
+            " INNER JOIN " + ConfigurationValueTable.TABLE_NAME + " ON configuration.id = configurationValue.configurationId " +
             " WHERE configuration.id = (:configurationId) AND configurationValue.scope = (:scopeId)"
     )
     fun getToggle(configurationId: Long, scopeId: Long): Cursor
@@ -34,8 +33,7 @@ interface ProviderConfigurationDao {
             " configuration.configurationType," +
             " configurationValue.value" +
             " FROM " + ConfigurationTable.TABLE_NAME +
-            " INNER JOIN " + ConfigurationValueTable.TABLE_NAME +
-            " ON configuration.id = configurationValue.configurationId " +
+            " INNER JOIN " + ConfigurationValueTable.TABLE_NAME + " ON configuration.id = configurationValue.configurationId " +
             " WHERE configuration.configurationKey = (:configurationKey) AND configurationValue.scope = (:scopeId)"
     )
     fun getToggle(configurationKey: String, scopeId: Long): Cursor
@@ -47,8 +45,7 @@ interface ProviderConfigurationDao {
             " configurationValue.value," +
             " scope.name as scope" +
             " FROM " + ConfigurationTable.TABLE_NAME +
-            " INNER JOIN " + ConfigurationValueTable.TABLE_NAME +
-            " ON configuration.id = configurationValue.configurationId " +
+            " INNER JOIN " + ConfigurationValueTable.TABLE_NAME + " ON configuration.id = configurationValue.configurationId " +
             " INNER JOIN " + ScopeTable.TABLE_NAME + " ON configurationValue.scope = scope.id " +
             " WHERE configuration.configurationKey = (:configurationKey) AND configurationValue.scope IN (:scopeId)"
     )
@@ -61,8 +58,7 @@ interface ProviderConfigurationDao {
             " configurationValue.value," +
             " scope.name as scope" +
             " FROM " + ConfigurationTable.TABLE_NAME +
-            " INNER JOIN " + ConfigurationValueTable.TABLE_NAME +
-            " ON configuration.id = configurationValue.configurationId " +
+            " INNER JOIN " + ConfigurationValueTable.TABLE_NAME + " ON configuration.id = configurationValue.configurationId " +
             " INNER JOIN " + ScopeTable.TABLE_NAME + " ON configurationValue.scope = scope.id " +
             " WHERE configuration.configurationKey = (:configurationKey)"
     )

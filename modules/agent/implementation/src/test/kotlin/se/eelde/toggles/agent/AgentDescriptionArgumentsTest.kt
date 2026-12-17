@@ -93,15 +93,16 @@ class AgentDescriptionArgumentsTest {
         }
     }
 
-    private fun bundleFor(arguments: List<AgentMethodArgument>, omit: String? = null): Bundle = Bundle().apply {
-        arguments.filter { it.name != omit }.forEach { argument ->
-            when (argument.type) {
-                "long" -> putLong(argument.name, 1L)
-                "string" -> putString(argument.name, "dummy")
-                else -> error("unhandled documented argument type \"${argument.type}\"")
+    private fun bundleFor(arguments: List<AgentMethodArgument>, omit: String? = null): Bundle =
+        Bundle().apply {
+            arguments.filter { it.name != omit }.forEach { argument ->
+                when (argument.type) {
+                    "long" -> putLong(argument.name, 1L)
+                    "string" -> putString(argument.name, "dummy")
+                    else -> error("unhandled documented argument type \"${argument.type}\"")
+                }
             }
         }
-    }
 
     private fun isAnyMissingArgumentError(response: String): Boolean {
         val error = errorOrNull(response) ?: return false

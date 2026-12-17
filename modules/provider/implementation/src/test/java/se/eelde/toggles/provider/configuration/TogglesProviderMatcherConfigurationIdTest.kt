@@ -80,7 +80,7 @@ class TogglesProviderMatcherConfigurationIdTest {
         val uri = requireNotNull(
             togglesProvider.insert(
                 TogglesProviderContract.configurationUri(),
-                togglesConfiguration.toContentValues()
+                togglesConfiguration.toContentValues(),
             )
         )
 
@@ -110,7 +110,7 @@ class TogglesProviderMatcherConfigurationIdTest {
         val uri = requireNotNull(
             togglesProvider.insert(
                 TogglesProviderContract.configurationUri(),
-                togglesConfiguration.toContentValues()
+                togglesConfiguration.toContentValues(),
             )
         )
 
@@ -130,7 +130,7 @@ class TogglesProviderMatcherConfigurationIdTest {
         val uri = requireNotNull(
             togglesProvider.insert(
                 TogglesProviderContract.configurationUri(),
-                togglesConfiguration.toContentValues()
+                togglesConfiguration.toContentValues(),
             )
         )
 

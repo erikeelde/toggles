@@ -13,5 +13,6 @@ import se.eelde.toggles.flow.TogglesImpl
 @InstallIn(SingletonComponent::class)
 object ApplicationModule {
     @Provides
-    fun providesToggles(@ApplicationContext context: Context): Toggles = TogglesImpl(context)
+    fun providesToggles(@ApplicationContext context: Context): Toggles =
+        TogglesImpl(context)
 }

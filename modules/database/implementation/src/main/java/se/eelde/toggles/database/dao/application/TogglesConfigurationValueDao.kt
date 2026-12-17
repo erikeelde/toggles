@@ -15,27 +15,21 @@ import se.eelde.toggles.database.tables.ConfigurationValueTable
 interface TogglesConfigurationValueDao {
     @Query(
         "SELECT * FROM " + ConfigurationValueTable.TABLE_NAME +
-            " WHERE " + ConfigurationValueTable.COL_CONFIG_ID + " = (:configurationId) AND " +
-            ConfigurationValueTable.COL_SCOPE +
-            " = (:scopeId)"
+            " WHERE " + ConfigurationValueTable.COL_CONFIG_ID + " = (:configurationId) AND " + ConfigurationValueTable.COL_SCOPE + " = (:scopeId)"
     )
     fun getConfigurationValue(configurationId: Long, scopeId: Long): Flow<TogglesConfigurationValue?>
 
     @Query(
         "UPDATE " + ConfigurationValueTable.TABLE_NAME +
             " SET " + ConfigurationValueTable.COL_VALUE + " = (:value)" +
-            " WHERE " + ConfigurationValueTable.COL_CONFIG_ID + " = (:configurationId) AND " +
-            ConfigurationValueTable.COL_SCOPE +
-            " = (:scopeId) "
+            " WHERE " + ConfigurationValueTable.COL_CONFIG_ID + " = (:configurationId) AND " + ConfigurationValueTable.COL_SCOPE + " = (:scopeId) "
     )
     fun updateConfigurationValueSync(configurationId: Long, scopeId: Long, value: String): Int
 
     @Query(
         "UPDATE " + ConfigurationValueTable.TABLE_NAME +
             " SET " + ConfigurationValueTable.COL_VALUE + " = (:value)" +
-            " WHERE " + ConfigurationValueTable.COL_CONFIG_ID + " = (:configurationId) AND " +
-            ConfigurationValueTable.COL_SCOPE +
-            " = (:scopeId) "
+            " WHERE " + ConfigurationValueTable.COL_CONFIG_ID + " = (:configurationId) AND " + ConfigurationValueTable.COL_SCOPE + " = (:scopeId) "
     )
     suspend fun updateConfigurationValue(configurationId: Long, scopeId: Long, value: String): Int
 

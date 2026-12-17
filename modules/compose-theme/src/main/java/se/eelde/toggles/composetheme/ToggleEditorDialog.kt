@@ -28,18 +28,22 @@ import androidx.compose.ui.unit.dp
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun ToggleEditorDialog(title: String, modifier: Modifier = Modifier, content: @Composable ColumnScope.() -> Unit) {
+fun ToggleEditorDialog(
+    title: String,
+    modifier: Modifier = Modifier,
+    content: @Composable ColumnScope.() -> Unit,
+) {
     Surface(
         modifier = modifier
             .fillMaxWidth()
             .heightIn(min = 200.dp, max = 560.dp),
         shape = MaterialTheme.shapes.extraLarge,
-        tonalElevation = 6.dp
+        tonalElevation = 6.dp,
     ) {
         Column(modifier = Modifier.fillMaxWidth()) {
             TopAppBar(
                 title = { Text(title) },
-                colors = TopAppBarDefaults.topAppBarColors(containerColor = Color.Transparent)
+                colors = TopAppBarDefaults.topAppBarColors(containerColor = Color.Transparent),
             )
             content()
         }

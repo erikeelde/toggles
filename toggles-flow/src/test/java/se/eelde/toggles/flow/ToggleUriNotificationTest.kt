@@ -56,7 +56,7 @@ internal class ToggleUriNotificationTest {
             context = context,
             database = database,
             toggles = FakeToggles(),
-            ioDispatcher = testDispatcher
+            ioDispatcher = testDispatcher,
         )
 
         // Register the provider with the package manager so that

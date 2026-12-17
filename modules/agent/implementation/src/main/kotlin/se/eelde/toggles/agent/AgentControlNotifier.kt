@@ -33,7 +33,9 @@ interface AgentControlNotifier {
     fun notifyFirstMutation(packageName: String, applicationLabel: String)
 }
 
-class SystemAgentControlNotifier(private val context: Context) : AgentControlNotifier {
+class SystemAgentControlNotifier(
+    private val context: Context,
+) : AgentControlNotifier {
 
     // Per-process, in-memory, deliberately not persisted: a fresh notification after every
     // process restart is fine (arguably desirable — it re-surfaces the disclosure rather than

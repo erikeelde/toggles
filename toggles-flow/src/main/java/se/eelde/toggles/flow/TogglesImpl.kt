@@ -40,7 +40,11 @@ public class TogglesImpl @JvmOverloads constructor(
     override fun toggle(key: String, defaultValue: String): Flow<String> =
         resolveFlow(key, Toggle.TYPE.STRING, defaultValue)
 
-    override fun <T : Enum<T>> toggle(key: String, type: Class<T>, defaultValue: T): Flow<T> =
+    override fun <T : Enum<T>> toggle(
+        key: String,
+        type: Class<T>,
+        defaultValue: T
+    ): Flow<T> =
         resolveFlow(key, Toggle.TYPE.ENUM, defaultValue.toString()) { configurationId ->
             provider.insertPredefinedValues(
                 configurationId,
@@ -53,9 +57,10 @@ public class TogglesImpl @JvmOverloads constructor(
         type: String,
         defaultValue: String,
         onFirstCreate: ((configurationId: Long) -> Unit)? = null,
-    ): Flow<String> = provider.observeToggleState(key)
-        .map { toggleState ->
-            resolver.resolve(toggleState, key, type, defaultValue, onFirstCreate)
-        }
-        .flowOn(ioDispatcher)
+    ): Flow<String> =
+        provider.observeToggleState(key)
+            .map { toggleState ->
+                resolver.resolve(toggleState, key, type, defaultValue, onFirstCreate)
+            }
+            .flowOn(ioDispatcher)
 }

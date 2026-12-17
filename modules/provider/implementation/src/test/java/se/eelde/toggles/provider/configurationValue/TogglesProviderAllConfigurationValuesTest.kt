@@ -62,7 +62,7 @@ class TogglesProviderAllConfigurationValuesTest {
             TogglesConfiguration {
                 type = Toggle.TYPE.STRING
                 this.key = key
-            }.toContentValues()
+            }.toContentValues(),
         )
         val configId = requireNotNull(configUri?.lastPathSegment).toLong()
         togglesProvider.insert(
@@ -71,7 +71,7 @@ class TogglesProviderAllConfigurationValuesTest {
                 configurationId = configId
                 this.value = value
                 scope = getDefaultScopeId()
-            }.toContentValues()
+            }.toContentValues(),
         )
         return configId
     }
@@ -114,7 +114,7 @@ class TogglesProviderAllConfigurationValuesTest {
                 configurationId = configId
                 value = "developmentValue"
                 scope = getDevelopmentScopeId()
-            }.toContentValues()
+            }.toContentValues(),
         )
 
         togglesProvider.query(

@@ -37,21 +37,26 @@ import se.eelde.toggles.database.TogglesScope
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun ScopeValueView(viewModel: ScopeViewModel, asDialog: Boolean, modifier: Modifier = Modifier, back: () -> Unit) {
+fun ScopeValueView(
+    viewModel: ScopeViewModel,
+    asDialog: Boolean,
+    modifier: Modifier = Modifier,
+    back: () -> Unit
+) {
     val uiState = viewModel.state.collectAsStateWithLifecycle()
     val showNavigationIcon = rememberShowNavigationIconInExtraPane()
 
     if (asDialog) {
         ToggleEditorDialog(
             title = "Scopes",
-            modifier = modifier
+            modifier = modifier,
         ) {
             ScopeValueView(
                 viewState = uiState.value,
                 selectScope = { scope -> viewModel.selectScope(scope) },
                 deleteScope = { scope -> viewModel.removeScope(scope) },
                 createScope = { viewModel.createScope(it) },
-                asDialog = true
+                asDialog = true,
             )
         }
     } else {
@@ -69,9 +74,9 @@ fun ScopeValueView(viewModel: ScopeViewModel, asDialog: Boolean, modifier: Modif
                                 )
                             }
                         }
-                    }
+                    },
                 )
-            }
+            },
         ) { paddingValues ->
             ScopeValueView(
                 viewState = uiState.value,
@@ -169,7 +174,11 @@ internal fun ScopeValueView(
 }
 
 @Composable
-fun AddScopeView(addScope: (String) -> Unit, dismiss: () -> Unit, modifier: Modifier = Modifier) {
+fun AddScopeView(
+    addScope: (String) -> Unit,
+    dismiss: () -> Unit,
+    modifier: Modifier = Modifier
+) {
     val scopeName = rememberTextFieldState()
     Dialog(onDismissRequest = { dismiss() }) {
         Card(modifier = modifier) {

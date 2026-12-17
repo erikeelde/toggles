@@ -29,13 +29,14 @@ data class ViewState(
     val enumConfig: Config<MyEnum>,
 ) {
     companion object {
-        fun loading(resources: Resources): ViewState = ViewState(
-            stringConfig = Config.Loading(resources.getString(R.string.string_configuration)),
-            intConfig = Config.Loading(resources.getString(R.string.int_configuration)),
-            boolConfig = Config.Loading(resources.getString(R.string.boolean_configuration)),
-            urlConfig = Config.Loading(resources.getString(R.string.url_configuration)),
-            enumConfig = Config.Loading(resources.getString(R.string.enum_configuration))
-        )
+        fun loading(resources: Resources): ViewState =
+            ViewState(
+                stringConfig = Config.Loading(resources.getString(R.string.string_configuration)),
+                intConfig = Config.Loading(resources.getString(R.string.int_configuration)),
+                boolConfig = Config.Loading(resources.getString(R.string.boolean_configuration)),
+                urlConfig = Config.Loading(resources.getString(R.string.url_configuration)),
+                enumConfig = Config.Loading(resources.getString(R.string.enum_configuration)),
+            )
     }
 }
 

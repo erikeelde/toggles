@@ -19,30 +19,31 @@ object LicencesModule {
 }
 
 class LicenceParserImpl : LicenceProvider {
-    override fun licences(): List<Artifact> = Gross.artifacts.map { artifact ->
-        Artifact(
-            groupId = artifact.groupId,
-            artifactId = artifact.artifactId,
-            version = artifact.version,
-            name = artifact.name,
-            spdxLicenses = artifact.spdxLicenses.map { spdxLicenses ->
-                SpdxLicenses(
-                    identifier = spdxLicenses.identifier,
-                    name = spdxLicenses.name,
-                    url = spdxLicenses.url
-                )
-            },
-            scm = if (artifact.scm != null) {
-                Scm(url = artifact.scm.url)
-            } else {
-                null
-            },
-            unknownLicenses = artifact.unknownLicenses.map { unknownLicenses ->
-                UnknownLicenses(
-                    name = unknownLicenses.name,
-                    url = unknownLicenses.url
-                )
-            }
-        )
-    }
+    override fun licences(): List<Artifact> =
+        Gross.artifacts.map { artifact ->
+            Artifact(
+                groupId = artifact.groupId,
+                artifactId = artifact.artifactId,
+                version = artifact.version,
+                name = artifact.name,
+                spdxLicenses = artifact.spdxLicenses.map { spdxLicenses ->
+                    SpdxLicenses(
+                        identifier = spdxLicenses.identifier,
+                        name = spdxLicenses.name,
+                        url = spdxLicenses.url
+                    )
+                },
+                scm = if (artifact.scm != null) {
+                    Scm(url = artifact.scm.url)
+                } else {
+                    null
+                },
+                unknownLicenses = artifact.unknownLicenses.map { unknownLicenses ->
+                    UnknownLicenses(
+                        name = unknownLicenses.name,
+                        url = unknownLicenses.url
+                    )
+                }
+            )
+        }
 }
