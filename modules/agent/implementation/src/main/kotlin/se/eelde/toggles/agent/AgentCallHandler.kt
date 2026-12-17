@@ -295,8 +295,7 @@ class AgentCallHandler(
 
         // Always resolves — see AgentApplicationProvisioner's kdoc for why an unresolvable
         // package is no longer a failure, only a note in the response below.
-        val resolution = applicationProvisioner.resolveOrCreate(packageName)
-        val application = resolution.application
+        (val application, val packageVerified) = applicationProvisioner.resolveOrCreate(packageName)
 
         if (!application.agentControlEnabled) {
             return AgentError.json(
@@ -329,14 +328,14 @@ class AgentCallHandler(
             AgentMutationResponse(
                 method = AgentCallContract.METHOD_CREATE_CONFIGURATION,
                 summary = "created configuration \"$key\" ($type) for $packageName" +
-                    unverifiedPackageNote(packageName, resolution.packageVerified),
+                    unverifiedPackageNote(packageName, packageVerified),
                 applicationPackage = packageName,
                 configurationId = configurationId,
                 configurationKey = key,
                 scopeId = null,
                 scopeName = null,
                 value = null,
-                packageVerified = resolution.packageVerified
+                packageVerified = packageVerified
             )
         )
     }
