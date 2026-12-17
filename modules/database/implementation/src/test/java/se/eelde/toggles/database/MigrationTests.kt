@@ -36,7 +36,7 @@ class MigrationTests {
     var testHelper = MigrationTestHelper(
         InstrumentationRegistry.getInstrumentation(),
         TogglesDatabase::class.java,
-        listOf<AutoMigrationSpec>(),
+        emptyList<AutoMigrationSpec>(),
         FrameworkSQLiteOpenHelperFactory()
     )
 

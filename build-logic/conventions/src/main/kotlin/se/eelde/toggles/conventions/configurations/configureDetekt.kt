@@ -1,11 +1,10 @@
 package se.eelde.toggles.conventions.configurations
 
-import io.gitlab.arturbosch.detekt.Detekt
-import io.gitlab.arturbosch.detekt.DetektPlugin
-import io.gitlab.arturbosch.detekt.extensions.DetektExtension
+import dev.detekt.gradle.Detekt
+import dev.detekt.gradle.extensions.DetektExtension
+import dev.detekt.gradle.plugin.DetektPlugin
 import org.gradle.api.Project
 import org.gradle.kotlin.dsl.configure
-import org.gradle.kotlin.dsl.dependencies
 import org.gradle.kotlin.dsl.withType
 
 internal fun Project.configureDetekt(libraryRules: Boolean) {
@@ -13,31 +12,21 @@ internal fun Project.configureDetekt(libraryRules: Boolean) {
         apply(DetektPlugin::class.java)
     }
 
-    dependencies {
-        add(
+    if (libraryRules) {
+        dependencies.add(
             "detektPlugins",
-            libs.findLibrary("io.gitlab.arturbosch.detekt.detekt.formatting").get()
+            libs.findLibrary("dev.detekt.detekt.rules.libraries").get()
         )
-        if (libraryRules) {
-            add(
-                "detektPlugins",
-                libs.findLibrary("io.gitlab.arturbosch.detekt.detekt.rules.libraries").get()
-            )
-        }
     }
 
     extensions.configure<DetektExtension> {
-        autoCorrect = true
-        ignoreFailures = false
-        buildUponDefaultConfig = true
-        config.setFrom(files(rootProject.file("config/detekt/detekt.yml")))
-        baseline = file(project.file("detekt-baseline.xml"))
-        parallel = true
-        basePath = projectDir.absolutePath
+        buildUponDefaultConfig.set(true)
+        config.setFrom(rootProject.file("config/detekt/detekt.yml"))
+        parallel.set(true)
+        basePath.set(layout.projectDirectory)
     }
 
     tasks.withType<Detekt>().configureEach {
-        basePath = projectDir.canonicalPath
         reports {
             html.required.set(true)
         }

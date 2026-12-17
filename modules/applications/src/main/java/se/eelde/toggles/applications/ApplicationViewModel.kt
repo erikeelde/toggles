@@ -11,13 +11,13 @@ import se.eelde.toggles.database.dao.application.TogglesApplicationDao
 import javax.inject.Inject
 
 internal data class ViewState(
-    val applications: List<TogglesApplication> = listOf(),
+    val applications: List<TogglesApplication> = emptyList(),
 )
 
-internal sealed class PartialViewState {
-    object Empty : PartialViewState()
+internal sealed interface PartialViewState {
+    object Empty : PartialViewState
     class Applications(val applications: List<TogglesApplication>) :
-        PartialViewState()
+        PartialViewState
 }
 
 @HiltViewModel

@@ -29,24 +29,24 @@ import kotlin.time.Clock
 data class ViewState(
     val title: String? = null,
     val selectedConfigurationValue: TogglesConfigurationValue? = null,
-    val configurationValues: List<TogglesPredefinedConfigurationValue> = listOf(),
+    val configurationValues: List<TogglesPredefinedConfigurationValue> = emptyList(),
     val saving: Boolean = false,
     val reverting: Boolean = false,
     val expressiveList: Boolean = false,
 )
 
-internal sealed class PartialViewState {
-    data object Empty : PartialViewState()
-    data class NewConfiguration(val title: String?) : PartialViewState()
+internal sealed interface PartialViewState {
+    data object Empty : PartialViewState
+    data class NewConfiguration(val title: String?) : PartialViewState
     data class ConfigurationValues(val configurationValues: List<TogglesPredefinedConfigurationValue>) :
-        PartialViewState()
+        PartialViewState
 
     data class SelectedConfigurationValue(val selectedConfigurationValue: TogglesConfigurationValue) :
-        PartialViewState()
+        PartialViewState
 
-    data object Saving : PartialViewState()
-    data object Reverting : PartialViewState()
-    data class ExpressiveList(val enabled: Boolean) : PartialViewState()
+    data object Saving : PartialViewState
+    data object Reverting : PartialViewState
+    data class ExpressiveList(val enabled: Boolean) : PartialViewState
 }
 
 @HiltViewModel(assistedFactory = EnumValueViewModel.Factory::class)

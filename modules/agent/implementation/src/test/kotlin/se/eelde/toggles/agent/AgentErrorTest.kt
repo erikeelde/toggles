@@ -30,7 +30,10 @@ class AgentErrorTest {
 
     @Test
     fun `error json survives a message containing newlines and braces`() {
-        val nasty = "line one\nline two {\"not\": \"json\"}"
+        val nasty = """
+            line one
+            line two {"not": "json"}
+        """.trimIndent()
         val envelope = json.decodeFromString<AgentErrorEnvelope>(
             AgentError.json(AgentErrorCode.INTERNAL_ERROR, nasty)
         )

@@ -8,10 +8,10 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import javax.inject.Inject
 
-sealed class State<T> {
-    class Loading<T> : State<T>()
-    data class Success<T>(val data: T) : State<T>()
-    data class Failed<T>(val failed: String) : State<T>()
+sealed interface State<T> {
+    class Loading<T> : State<T>
+    data class Success<T>(val data: T) : State<T>
+    data class Failed<T>(val failed: String) : State<T>
 }
 
 data class OssViewState(
@@ -28,8 +28,8 @@ data class License(
     val url: String,
 )
 
-sealed class OssViewEffect {
-    data class Loaded(val viewdData: ImmutableList<ViewData>) : OssViewEffect()
+sealed interface OssViewEffect {
+    data class Loaded(val viewdData: ImmutableList<ViewData>) : OssViewEffect
 }
 
 @HiltViewModel
