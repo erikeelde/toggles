@@ -23,7 +23,7 @@ import se.eelde.toggles.database.dao.provider.ProviderScopeDao
         TogglesConfiguration::class,
         TogglesConfigurationValue::class,
         TogglesPredefinedConfigurationValue::class,
-        TogglesScope::class,
+        TogglesScope::class
     ],
     version = 12
 )

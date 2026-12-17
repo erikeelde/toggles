@@ -88,7 +88,7 @@ class TogglesProviderMatcherConfigurationKeyTest {
     fun testQuery() {
         togglesProvider.insert(
             TogglesProviderContract.configurationUri(),
-            togglesConfiguration.toContentValues(),
+            togglesConfiguration.toContentValues()
         )
 
         val configurationUri = TogglesProviderContract.configurationUri(togglesConfiguration.key)
@@ -105,7 +105,7 @@ class TogglesProviderMatcherConfigurationKeyTest {
     fun testDelete() {
         togglesProvider.insert(
             TogglesProviderContract.configurationUri(),
-            togglesConfiguration.toContentValues(),
+            togglesConfiguration.toContentValues()
         )
 
         val rowsDeleted = togglesProvider.delete(

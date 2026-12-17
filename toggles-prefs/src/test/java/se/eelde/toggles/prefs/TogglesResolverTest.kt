@@ -531,7 +531,7 @@ internal class TogglesResolverTest {
         addDefaultAutomatically = addDefaultAutomatically,
         updateDefaultAutomatically = updateDefaultAutomatically,
         onMissingToggle = onMissingToggle,
-        onDefaultMismatch = onDefaultMismatch,
+        onDefaultMismatch = onDefaultMismatch
     )
 
     private fun buildConfiguration(id: Long, key: String, type: String = Toggle.TYPE.STRING): TogglesConfiguration =
@@ -546,13 +546,12 @@ internal class TogglesResolverTest {
         configId: Long,
         value: String,
         scopeId: Long,
-    ): TogglesConfigurationValue =
-        TogglesConfigurationValue.Builder()
-            .setId(id)
-            .setConfigurationId(configId)
-            .setValue(value)
-            .setScope(scopeId)
-            .build()
+    ): TogglesConfigurationValue = TogglesConfigurationValue.Builder()
+        .setId(id)
+        .setConfigurationId(configId)
+        .setValue(value)
+        .setScope(scopeId)
+        .build()
 
     // endregion
 }

@@ -36,7 +36,7 @@ class MigrationTests {
     var testHelper = MigrationTestHelper(
         InstrumentationRegistry.getInstrumentation(),
         TogglesDatabase::class.java,
-        listOf<AutoMigrationSpec>(),
+        emptyList<AutoMigrationSpec>(),
         FrameworkSQLiteOpenHelperFactory()
     )
 
@@ -173,7 +173,7 @@ class MigrationTests {
                 originalDb,
                 "TestApplication",
                 "se.eelde.toggles.application",
-                "se.eelde.toggles.application",
+                "se.eelde.toggles.application"
             )
         )
 
@@ -185,7 +185,7 @@ class MigrationTests {
                 1,
                 "MyEnum",
                 Toggle.TYPE.ENUM,
-                0,
+                0
             )
         )
 
@@ -223,7 +223,7 @@ class MigrationTests {
             originalDb,
             "TestApplication",
             "se.eelde.toggles.application",
-            "se.eelde.toggles.application",
+            "se.eelde.toggles.application"
         )
 
         val scopeId = DatabaseHelper.insertScope(
@@ -255,14 +255,14 @@ class MigrationTests {
             originalDb,
             "TestApplication",
             "se.eelde.toggles.application",
-            "se.eelde.toggles.application",
+            "se.eelde.toggles.application"
         )
         val configurationId = DatabaseHelper.insertConfiguration(
             originalDb,
             applicationId,
             "MyBoolean",
             Toggle.TYPE.BOOLEAN,
-            0,
+            0
         )
         val scopeId = DatabaseHelper.insertScope(originalDb, applicationId, TogglesScope.SCOPE_DEFAULT)
 
@@ -330,14 +330,14 @@ class MigrationTests {
             originalDb,
             "TestApplication",
             "se.eelde.toggles.application",
-            "se.eelde.toggles.application",
+            "se.eelde.toggles.application"
         )
         val configurationId = DatabaseHelper.insertConfiguration(
             originalDb,
             applicationId,
             "MyBoolean",
             Toggle.TYPE.BOOLEAN,
-            0,
+            0
         )
         val scopeId = DatabaseHelper.insertScope(originalDb, applicationId, TogglesScope.SCOPE_DEFAULT)
         DatabaseHelper.insertConfigurationValue(originalDb, configurationId, "true", scopeId)
@@ -362,14 +362,14 @@ class MigrationTests {
             originalDb,
             "TestApplication",
             "se.eelde.toggles.application",
-            "se.eelde.toggles.application",
+            "se.eelde.toggles.application"
         )
         val configurationId = DatabaseHelper.insertConfiguration(
             originalDb,
             applicationId,
             "MyBoolean",
             Toggle.TYPE.BOOLEAN,
-            0,
+            0
         )
         // No FK exists at v9, so a value row can reference a scope id that never existed —
         // this is the pre-existing orphan the migration must drop.
@@ -395,14 +395,14 @@ class MigrationTests {
             originalDb,
             "TestApplication",
             "se.eelde.toggles.application",
-            "se.eelde.toggles.application",
+            "se.eelde.toggles.application"
         )
         val configurationId = DatabaseHelper.insertConfiguration(
             originalDb,
             applicationId,
             "MyBoolean",
             Toggle.TYPE.BOOLEAN,
-            0,
+            0
         )
         val scopeId = DatabaseHelper.insertScope(originalDb, applicationId, TogglesScope.SCOPE_DEFAULT)
         DatabaseHelper.insertConfigurationValue(originalDb, configurationId, "true", scopeId)
@@ -455,7 +455,7 @@ class MigrationTests {
             originalDb,
             "TestApplication",
             "se.eelde.toggles.application",
-            "se.eelde.toggles.application",
+            "se.eelde.toggles.application"
         )
         val scopeId =
             DatabaseHelper.insertScope(originalDb, applicationId, TogglesScope.SCOPE_DEFAULT)
@@ -465,7 +465,7 @@ class MigrationTests {
             applicationId,
             "MyBoolean",
             Toggle.TYPE.BOOLEAN,
-            0,
+            0
         )
         // A key that is null, empty or whitespace-only cannot be looked up by any client.
         val unreachableIds = listOf(null, "", "   ").map { key ->
@@ -474,7 +474,7 @@ class MigrationTests {
                 applicationId,
                 key,
                 Toggle.TYPE.BOOLEAN,
-                0,
+                0
             )
         }
 
@@ -525,14 +525,14 @@ class MigrationTests {
             originalDb,
             "TestApplication",
             "se.eelde.toggles.application",
-            "se.eelde.toggles.application",
+            "se.eelde.toggles.application"
         )
         val configurationId = DatabaseHelper.insertConfiguration(
             originalDb,
             applicationId,
             " my_key ",
             Toggle.TYPE.STRING,
-            0,
+            0
         )
 
         val migratedDb = testHelper.runMigrationsAndValidate(TEST_DB_NAME, 11, true, MIGRATION_10_11)
@@ -555,7 +555,7 @@ class MigrationTests {
             originalDb,
             "TestApplication",
             "se.eelde.toggles.application",
-            "se.eelde.toggles.application",
+            "se.eelde.toggles.application"
         )
         val scopeId =
             DatabaseHelper.insertScope(originalDb, applicationId, TogglesScope.SCOPE_DEFAULT)
@@ -564,7 +564,7 @@ class MigrationTests {
             applicationId,
             "MyBoolean",
             Toggle.TYPE.BOOLEAN,
-            0,
+            0
         )
         DatabaseHelper.insertConfigurationValue(originalDb, configurationId, "true", scopeId)
 
@@ -595,7 +595,7 @@ class MigrationTests {
             originalDb,
             "TestApplication",
             "se.eelde.toggles.application",
-            "se.eelde.toggles.application",
+            "se.eelde.toggles.application"
         )
         val scopeId =
             DatabaseHelper.insertScope(originalDb, applicationId, TogglesScope.SCOPE_DEFAULT)
@@ -604,7 +604,7 @@ class MigrationTests {
             applicationId,
             "MyBoolean",
             Toggle.TYPE.BOOLEAN,
-            0,
+            0
         )
         DatabaseHelper.insertConfigurationValue(originalDb, configurationId, "true", scopeId)
 
@@ -628,7 +628,7 @@ class MigrationTests {
             originalDb,
             "TestApplication",
             "se.eelde.toggles.application",
-            "se.eelde.toggles.application",
+            "se.eelde.toggles.application"
         )
         val scopeId =
             DatabaseHelper.insertScope(originalDb, applicationId, TogglesScope.SCOPE_DEFAULT)
@@ -637,7 +637,7 @@ class MigrationTests {
             applicationId,
             "MyBoolean",
             Toggle.TYPE.BOOLEAN,
-            0,
+            0
         )
         DatabaseHelper.insertConfigurationValue(originalDb, configurationId, null, scopeId)
 
@@ -682,7 +682,7 @@ class MigrationTests {
             originalDb,
             "TestApplication",
             "se.eelde.toggles.application",
-            "se.eelde.toggles.application",
+            "se.eelde.toggles.application"
         )
         val scopeId =
             DatabaseHelper.insertScope(originalDb, applicationId, TogglesScope.SCOPE_DEFAULT)
@@ -691,7 +691,7 @@ class MigrationTests {
             applicationId,
             "MyBoolean",
             Toggle.TYPE.BOOLEAN,
-            0,
+            0
         )
         DatabaseHelper.insertConfigurationValue(originalDb, configurationId, "true", scopeId)
 
@@ -720,7 +720,7 @@ class MigrationTests {
             originalDb,
             "TestApplication",
             "se.eelde.toggles.application",
-            "se.eelde.toggles.application",
+            "se.eelde.toggles.application"
         )
         val scopeId =
             DatabaseHelper.insertScope(originalDb, applicationId, TogglesScope.SCOPE_DEFAULT)
@@ -729,7 +729,7 @@ class MigrationTests {
             applicationId,
             "MyBoolean",
             Toggle.TYPE.BOOLEAN,
-            0,
+            0
         )
         DatabaseHelper.insertConfigurationValue(originalDb, configurationId, "true", scopeId)
 

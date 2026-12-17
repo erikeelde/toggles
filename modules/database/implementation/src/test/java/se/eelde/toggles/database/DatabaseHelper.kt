@@ -15,11 +15,7 @@ import se.eelde.toggles.database.tables.ScopeTable
 import kotlin.time.Instant
 
 object DatabaseHelper {
-    fun insertPredefinedConfigurationValue(
-        db: SupportSQLiteDatabase,
-        configurationId: Long,
-        value: String,
-    ): Long {
+    fun insertPredefinedConfigurationValue(db: SupportSQLiteDatabase, configurationId: Long, value: String): Long {
         val configurationValues = ContentValues()
         configurationValues.put(PredefinedConfigurationValueTable.COL_CONFIG_ID, configurationId)
         configurationValues.put(PredefinedConfigurationValueTable.COL_VALUE, value)
@@ -33,7 +29,7 @@ object DatabaseHelper {
 
     fun getPredefinedConfigurationValueByConfigurationId(
         db: SupportSQLiteDatabase,
-        configId: Long
+        configId: Long,
     ): List<TogglesPredefinedConfigurationValue> {
         @Suppress("MaxLineLength")
         val query = db.query(
@@ -56,12 +52,7 @@ object DatabaseHelper {
         return values.toList()
     }
 
-    fun insertConfigurationPre3(
-        db: SupportSQLiteDatabase,
-        applicationId: Long,
-        key: String,
-        type: String
-    ): Long {
+    fun insertConfigurationPre3(db: SupportSQLiteDatabase, applicationId: Long, key: String, type: String): Long {
         val configurationValues = ContentValues()
         configurationValues.put(ConfigurationTable.COL_APP_ID, applicationId)
         configurationValues.put(ConfigurationTable.COL_KEY, key)
@@ -74,7 +65,7 @@ object DatabaseHelper {
         applicationId: Long,
         key: String,
         type: String,
-        lastUse: Long
+        lastUse: Long,
     ): Long {
         val configurationValues = ContentValues()
         configurationValues.put(ConfigurationTable.COL_APP_ID, applicationId)
@@ -94,7 +85,7 @@ object DatabaseHelper {
         applicationId: Long,
         key: String?,
         type: String,
-        lastUse: Long
+        lastUse: Long,
     ): Long {
         val configurationValues = ContentValues()
         configurationValues.put(ConfigurationTable.COL_APP_ID, applicationId)
@@ -114,10 +105,7 @@ object DatabaseHelper {
         return ids.toList()
     }
 
-    fun getConfigurationValueIdsByConfigurationId(
-        db: SupportSQLiteDatabase,
-        configurationId: Long
-    ): List<Long> {
+    fun getConfigurationValueIdsByConfigurationId(db: SupportSQLiteDatabase, configurationId: Long): List<Long> {
         val cursor = db.query(
             "SELECT ${ConfigurationValueTable.COL_ID} FROM ${ConfigurationValueTable.TABLE_NAME} " +
                 "WHERE ${ConfigurationValueTable.COL_CONFIG_ID} = ?",
@@ -140,11 +128,7 @@ object DatabaseHelper {
         return query
     }
 
-    fun insertApplicationPre4(
-        db: SupportSQLiteDatabase,
-        applicationLabel: String,
-        packageName: String
-    ): Long {
+    fun insertApplicationPre4(db: SupportSQLiteDatabase, applicationLabel: String, packageName: String): Long {
         val applicationValues = ContentValues()
         applicationValues.put(ApplicationTable.COL_APP_LABEL, applicationLabel)
         applicationValues.put(ApplicationTable.COL_PACK_NAME, packageName)
@@ -191,12 +175,7 @@ object DatabaseHelper {
         )
     }
 
-    fun insertConfigurationValue(
-        db: SupportSQLiteDatabase,
-        configurationId: Long,
-        value: String?,
-        scope: Long,
-    ): Long {
+    fun insertConfigurationValue(db: SupportSQLiteDatabase, configurationId: Long, value: String?, scope: Long): Long {
         val values = ContentValues()
         values.put(ConfigurationValueTable.COL_CONFIG_ID, configurationId)
         values.put(ConfigurationValueTable.COL_VALUE, value)

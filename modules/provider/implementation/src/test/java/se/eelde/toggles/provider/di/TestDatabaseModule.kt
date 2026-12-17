@@ -19,8 +19,7 @@ import javax.inject.Singleton
 object TestDatabaseModule {
     @Singleton
     @Provides
-    fun provideTogglesDb(@ApplicationContext context: Context): TogglesDatabase {
-        return Room.inMemoryDatabaseBuilder(context, TogglesDatabase::class.java)
+    fun provideTogglesDb(@ApplicationContext context: Context): TogglesDatabase =
+        Room.inMemoryDatabaseBuilder(context, TogglesDatabase::class.java)
             .allowMainThreadQueries().build()
-    }
 }

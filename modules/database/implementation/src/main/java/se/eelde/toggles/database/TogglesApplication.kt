@@ -10,7 +10,7 @@ import se.eelde.toggles.database.tables.ApplicationTable
     tableName = ApplicationTable.TABLE_NAME,
     indices = [Index(value = arrayOf(ApplicationTable.COL_PACK_NAME), unique = true)]
 )
-data class TogglesApplication constructor(
+data class TogglesApplication(
     @PrimaryKey(autoGenerate = true)
     @ColumnInfo(name = ApplicationTable.COL_ID)
     var id: Long,
@@ -28,5 +28,5 @@ data class TogglesApplication constructor(
         name = ApplicationTable.COL_AGENT_CONTROL_ENABLED,
         defaultValue = "1"
     )
-    var agentControlEnabled: Boolean = true
+    var agentControlEnabled: Boolean = true,
 )

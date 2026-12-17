@@ -21,10 +21,7 @@ import se.eelde.toggles.provider.resolution.ScopeResolution
  * treated as disabled, matching the toggle's default. It is registered by
  * `se.eelde.toggles.MainViewModel.agentApiEnabled` in the toggles-app module.
  */
-class AgentApiGate(
-    private val agentDao: AgentDao,
-    private val context: Context,
-) {
+class AgentApiGate(private val agentDao: AgentDao, private val context: Context) {
 
     // Each early return is a distinct "no answer" gate — no application row, no configuration, no
     // resolvable scope chain — same rationale AgentCallHandler's endpoints use for ReturnCount.

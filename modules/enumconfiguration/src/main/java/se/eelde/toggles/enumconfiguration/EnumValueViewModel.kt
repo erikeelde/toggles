@@ -29,24 +29,24 @@ import kotlin.time.Clock
 data class ViewState(
     val title: String? = null,
     val selectedConfigurationValue: TogglesConfigurationValue? = null,
-    val configurationValues: List<TogglesPredefinedConfigurationValue> = listOf(),
+    val configurationValues: List<TogglesPredefinedConfigurationValue> = emptyList(),
     val saving: Boolean = false,
     val reverting: Boolean = false,
     val expressiveList: Boolean = false,
 )
 
-internal sealed class PartialViewState {
-    data object Empty : PartialViewState()
-    data class NewConfiguration(val title: String?) : PartialViewState()
+internal sealed interface PartialViewState {
+    data object Empty : PartialViewState
+    data class NewConfiguration(val title: String?) : PartialViewState
     data class ConfigurationValues(val configurationValues: List<TogglesPredefinedConfigurationValue>) :
-        PartialViewState()
+        PartialViewState
 
     data class SelectedConfigurationValue(val selectedConfigurationValue: TogglesConfigurationValue) :
-        PartialViewState()
+        PartialViewState
 
-    data object Saving : PartialViewState()
-    data object Reverting : PartialViewState()
-    data class ExpressiveList(val enabled: Boolean) : PartialViewState()
+    data object Saving : PartialViewState
+    data object Reverting : PartialViewState
+    data class ExpressiveList(val enabled: Boolean) : PartialViewState
 }
 
 @HiltViewModel(assistedFactory = EnumValueViewModel.Factory::class)
@@ -65,15 +65,11 @@ class EnumValueViewModel @AssistedInject internal constructor(
 
     @AssistedFactory
     interface Factory {
-        fun create(
-            enumConfiguration: EnumConfiguration
-        ): EnumValueViewModel
+        fun create(enumConfiguration: EnumConfiguration): EnumValueViewModel
     }
 
-    private val _state = MutableStateFlow(reduce(ViewState(), PartialViewState.Empty))
-
     val state: StateFlow<ViewState>
-        get() = _state
+        field = MutableStateFlow(reduce(ViewState(), PartialViewState.Empty))
 
     private val configurationId: Long = enumConfiguration.configurationId
     private val scopeId: Long = enumConfiguration.scopeId
@@ -83,34 +79,34 @@ class EnumValueViewModel @AssistedInject internal constructor(
     init {
         viewModelScope.launch {
             toggles.toggle("expressive_enum_list", false).collect {
-                _state.value = reduce(_state.value, PartialViewState.ExpressiveList(it))
+                state.value = reduce(state.value, PartialViewState.ExpressiveList(it))
             }
         }
 
         viewModelScope.launch {
             predefinedConfigurationValueDao.getByConfigurationId(configurationId).collect {
-                _state.value = reduce(_state.value, PartialViewState.ConfigurationValues(it))
+                state.value = reduce(state.value, PartialViewState.ConfigurationValues(it))
             }
         }
 
         viewModelScope.launch {
             configurationDao.getConfiguration(configurationId).collect {
-                _state.value = reduce(_state.value, PartialViewState.NewConfiguration(it?.key))
+                state.value = reduce(state.value, PartialViewState.NewConfiguration(it?.key))
             }
         }
         viewModelScope.launch {
             configurationValueDao.getConfigurationValue(configurationId, scopeId).collect {
                 if (it != null) {
                     selectedConfigurationValue = it
-                    _state.value =
-                        reduce(_state.value, PartialViewState.SelectedConfigurationValue(it))
+                    state.value =
+                        reduce(state.value, PartialViewState.SelectedConfigurationValue(it))
                 }
             }
         }
     }
 
-    private fun reduce(previousState: ViewState, partialViewState: PartialViewState): ViewState {
-        return when (partialViewState) {
+    private fun reduce(previousState: ViewState, partialViewState: PartialViewState): ViewState =
+        when (partialViewState) {
             is PartialViewState.NewConfiguration -> {
                 previousState.copy(title = partialViewState.title)
             }
@@ -139,10 +135,9 @@ class EnumValueViewModel @AssistedInject internal constructor(
                 previousState.copy(expressiveList = partialViewState.enabled)
             }
         }
-    }
 
     suspend fun saveClick(value: String) {
-        _state.value = reduce(_state.value, PartialViewState.Saving)
+        state.value = reduce(state.value, PartialViewState.Saving)
         updateConfigurationValue(value).join()
         application.contentResolver.notifyUpdate(
             TogglesProviderContract.toggleUri(configurationId)
@@ -153,7 +148,7 @@ class EnumValueViewModel @AssistedInject internal constructor(
     }
 
     suspend fun revertClick() {
-        _state.value = reduce(_state.value, PartialViewState.Reverting)
+        state.value = reduce(state.value, PartialViewState.Reverting)
         deleteConfigurationValue().join()
         application.contentResolver.notifyInsert(
             TogglesProviderContract.toggleUri(configurationId)

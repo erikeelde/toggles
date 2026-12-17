@@ -42,18 +42,14 @@ internal fun StringValueViewPreview() {
             save = {},
             revert = {},
             popBackStack = {},
-            asDialog = false,
+            asDialog = false
         )
     }
 }
 
 @SuppressLint("ComposeViewModelInjection")
 @Composable
-fun StringValueView(
-    stringConfiguration: StringConfiguration,
-    asDialog: Boolean,
-    back: () -> Unit,
-) {
+fun StringValueView(stringConfiguration: StringConfiguration, asDialog: Boolean, back: () -> Unit) {
     val viewModel: StringValueViewModel =
         hiltViewModel<StringValueViewModel, StringValueViewModel.Factory>(
             creationCallback = { factory ->
@@ -71,7 +67,7 @@ fun StringValueView(
         save = { scope.launch { viewModel.saveClick() } },
         revert = { viewModel.revertClick() },
         popBackStack = back,
-        asDialog = asDialog,
+        asDialog = asDialog
     )
 }
 
@@ -98,12 +94,12 @@ internal fun StringValueView(
                 .fillMaxWidth()
                 .padding(horizontal = 16.dp),
             value = viewState.stringValue.orEmpty(),
-            onValueChange = { setStringValue(it) },
+            onValueChange = { setStringValue(it) }
         )
         @OptIn(ExperimentalMaterial3ExpressiveApi::class)
         ButtonGroup(
             overflowIndicator = { ButtonGroupDefaults.OverflowIndicator(it) },
-            modifier = Modifier.fillMaxWidth().padding(8.dp),
+            modifier = Modifier.fillMaxWidth().padding(8.dp)
         ) {
             clickableItem(label = "Revert", onClick = {
                 scope.launch {
@@ -125,7 +121,7 @@ internal fun StringValueView(
         ToggleEditorDialog(
             title = viewState.title.orEmpty(),
             modifier = modifier,
-            content = body,
+            content = body
         )
     } else {
         Scaffold(
@@ -142,9 +138,9 @@ internal fun StringValueView(
                                 )
                             }
                         }
-                    },
+                    }
                 )
-            },
+            }
         ) { paddingValues ->
             Surface(modifier = Modifier.padding(paddingValues)) {
                 Column { body() }

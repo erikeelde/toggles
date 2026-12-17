@@ -100,25 +100,23 @@ class AgentApiGateTest {
         insertValue(configurationId, scopeId, value)
     }
 
-    private fun insertApplication(packageName: String): Long =
-        database.providerApplicationDao().insert(
-            TogglesApplication(
-                id = 0,
-                shortcutId = packageName,
-                packageName = packageName,
-                applicationLabel = packageName
-            )
+    private fun insertApplication(packageName: String): Long = database.providerApplicationDao().insert(
+        TogglesApplication(
+            id = 0,
+            shortcutId = packageName,
+            packageName = packageName,
+            applicationLabel = packageName
         )
+    )
 
-    private fun insertScope(applicationId: Long, name: String): Long =
-        database.providerScopeDao().insert(
-            TogglesScope(
-                id = 0,
-                applicationId = applicationId,
-                name = name,
-                timeStamp = Instant.fromEpochMilliseconds(0)
-            )
+    private fun insertScope(applicationId: Long, name: String): Long = database.providerScopeDao().insert(
+        TogglesScope(
+            id = 0,
+            applicationId = applicationId,
+            name = name,
+            timeStamp = Instant.fromEpochMilliseconds(0)
         )
+    )
 
     private fun insertConfiguration(applicationId: Long, key: String): Long =
         database.providerConfigurationDao().insert(

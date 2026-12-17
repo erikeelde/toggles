@@ -31,7 +31,7 @@ import se.eelde.toggles.database.tables.PredefinedConfigurationValueTable
         )
     ]
 )
-data class TogglesPredefinedConfigurationValue constructor(
+data class TogglesPredefinedConfigurationValue(
     @PrimaryKey(autoGenerate = true)
     @ColumnInfo(name = PredefinedConfigurationValueTable.COL_ID)
     var id: Long,
@@ -40,7 +40,7 @@ data class TogglesPredefinedConfigurationValue constructor(
     var configurationId: Long,
 
     @ColumnInfo(name = PredefinedConfigurationValueTable.COL_VALUE)
-    var value: String?
+    var value: String?,
 ) {
     companion object {
 

@@ -79,7 +79,7 @@ class TogglesProviderMatcherConfigurationTest {
 
         val uri = togglesProvider.insert(
             TogglesProviderContract.configurationUri(),
-            togglesConfiguration.toContentValues(),
+            togglesConfiguration.toContentValues()
         )
 
         assertEquals(
@@ -97,7 +97,7 @@ class TogglesProviderMatcherConfigurationTest {
 
         togglesProvider.insert(
             TogglesProviderContract.configurationUri(),
-            togglesConfiguration.toContentValues(),
+            togglesConfiguration.toContentValues()
         )
 
         val cursor = togglesProvider.query(
@@ -123,11 +123,11 @@ class TogglesProviderMatcherConfigurationTest {
 
         val uri1 = togglesProvider.insert(
             TogglesProviderContract.configurationUri(),
-            togglesConfiguration.toContentValues(),
+            togglesConfiguration.toContentValues()
         )
         val uri2 = togglesProvider.insert(
             TogglesProviderContract.configurationUri(),
-            togglesConfiguration.toContentValues(),
+            togglesConfiguration.toContentValues()
         )
 
         assertEquals(uri1.toString(), uri2.toString())
@@ -138,7 +138,7 @@ class TogglesProviderMatcherConfigurationTest {
         togglesProvider.delete(
             TogglesProviderContract.configurationUri(),
             null,
-            null,
+            null
         )
     }
 }
