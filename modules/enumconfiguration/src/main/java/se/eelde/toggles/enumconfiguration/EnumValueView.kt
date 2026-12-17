@@ -45,14 +45,14 @@ fun EnumValueView(
     if (asDialog) {
         ToggleEditorDialog(
             title = viewState.title.orEmpty(),
-            modifier = modifier
+            modifier = modifier,
         ) {
             EnumValueView(
                 state = viewState,
                 setEnumValue = { viewModel.saveClick(it) },
                 revert = { viewModel.revertClick() },
                 popBackStack = { back() },
-                asDialog = true
+                asDialog = true,
             )
         }
     } else {
@@ -70,9 +70,9 @@ fun EnumValueView(
                                 )
                             }
                         }
-                    }
+                    },
                 )
-            }
+            },
         ) { paddingValues ->
             EnumValueView(
                 state = viewState,
@@ -132,7 +132,7 @@ internal fun EnumValueView(
             @OptIn(ExperimentalMaterial3ExpressiveApi::class)
             ButtonGroup(
                 overflowIndicator = { ButtonGroupDefaults.OverflowIndicator(it) },
-                modifier = Modifier.fillMaxWidth().padding(8.dp)
+                modifier = Modifier.fillMaxWidth().padding(8.dp),
             ) {
                 clickableItem(label = "Revert", onClick = {
                     scope.launch {

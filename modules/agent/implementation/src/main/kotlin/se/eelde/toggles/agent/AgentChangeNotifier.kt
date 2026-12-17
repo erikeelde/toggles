@@ -16,7 +16,9 @@ interface AgentChangeNotifier {
     fun notifyScopesChanged()
 }
 
-class ContentResolverAgentChangeNotifier(private val contentResolver: ContentResolver) : AgentChangeNotifier {
+class ContentResolverAgentChangeNotifier(
+    private val contentResolver: ContentResolver,
+) : AgentChangeNotifier {
 
     override fun notifyConfigurationChanged(configurationId: Long) {
         contentResolver.notifyUpdate(TogglesProviderContract.toggleUri(configurationId))

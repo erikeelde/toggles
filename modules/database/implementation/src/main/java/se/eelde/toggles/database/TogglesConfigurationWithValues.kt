@@ -16,5 +16,5 @@ data class TogglesConfigurationWithValues(
     var type: String?,
 
     @Relation(parentColumn = "id", entityColumn = "configurationId")
-    var configurationValues: Set<TogglesConfigurationValue>? = null,
+    var configurationValues: Set<TogglesConfigurationValue>? = null
 )

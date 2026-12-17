@@ -10,15 +10,19 @@ import se.eelde.toggles.database.TogglesApplication
 import se.eelde.toggles.database.dao.application.TogglesApplicationDao
 import javax.inject.Inject
 
-internal data class ViewState(val applications: List<TogglesApplication> = emptyList())
+internal data class ViewState(
+    val applications: List<TogglesApplication> = emptyList(),
+)
 
 internal sealed interface PartialViewState {
     object Empty : PartialViewState
-    class Applications(val applications: List<TogglesApplication>) : PartialViewState
+    class Applications(val applications: List<TogglesApplication>) :
+        PartialViewState
 }
 
 @HiltViewModel
-internal class ApplicationViewModel @Inject constructor(applicationDao: TogglesApplicationDao) : ViewModel() {
+internal class ApplicationViewModel @Inject constructor(applicationDao: TogglesApplicationDao) :
+    ViewModel() {
 
     internal val state: StateFlow<ViewState>
         field = MutableStateFlow(reduce(ViewState(), PartialViewState.Empty))
@@ -31,8 +35,10 @@ internal class ApplicationViewModel @Inject constructor(applicationDao: TogglesA
         }
     }
 
-    private fun reduce(viewState: ViewState, partialViewState: PartialViewState): ViewState = when (partialViewState) {
-        is PartialViewState.Applications -> viewState.copy(applications = partialViewState.applications)
-        PartialViewState.Empty -> viewState
+    private fun reduce(viewState: ViewState, partialViewState: PartialViewState): ViewState {
+        return when (partialViewState) {
+            is PartialViewState.Applications -> viewState.copy(applications = partialViewState.applications)
+            PartialViewState.Empty -> viewState
+        }
     }
 }

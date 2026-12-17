@@ -37,7 +37,8 @@ internal class TogglesProvider(context: Context) {
 
     // Returns the actively selected scope (highest timestamp). This may be the default scope
     // when no other scope has been explicitly selected by the user.
-    fun getSelectedScope(scopes: List<ToggleScope>): ToggleScope? = scopes.maxByOrNull { it.timeStamp }
+    fun getSelectedScope(scopes: List<ToggleScope>): ToggleScope? =
+        scopes.maxByOrNull { it.timeStamp }
 
     fun getConfigurationValueForScope(
         scopeId: Long,
@@ -127,11 +128,7 @@ internal class TogglesProvider(context: Context) {
     private fun queryConfigurationValues(configId: Long): List<TogglesConfigurationValue> {
         val values = mutableListOf<TogglesConfigurationValue>()
         val cursor = contentResolver.query(
-            configurationValueUri(configId),
-            null,
-            null,
-            null,
-            null
+            configurationValueUri(configId), null, null, null, null
         ) ?: return emptyList()
         cursor.use {
             if (it.moveToFirst()) {

@@ -5,7 +5,6 @@ import dev.detekt.gradle.extensions.DetektExtension
 import dev.detekt.gradle.plugin.DetektPlugin
 import org.gradle.api.Project
 import org.gradle.kotlin.dsl.configure
-import org.gradle.kotlin.dsl.dependencies
 import org.gradle.kotlin.dsl.withType
 
 internal fun Project.configureDetekt(libraryRules: Boolean) {
@@ -13,17 +12,11 @@ internal fun Project.configureDetekt(libraryRules: Boolean) {
         apply(DetektPlugin::class.java)
     }
 
-    dependencies {
-        add(
+    if (libraryRules) {
+        dependencies.add(
             "detektPlugins",
-            libs.findLibrary("dev.detekt.detekt.rules.ktlint.wrapper").get()
+            libs.findLibrary("dev.detekt.detekt.rules.libraries").get()
         )
-        if (libraryRules) {
-            add(
-                "detektPlugins",
-                libs.findLibrary("dev.detekt.detekt.rules.libraries").get()
-            )
-        }
     }
 
     extensions.configure<DetektExtension> {

@@ -22,8 +22,7 @@ interface AgentDao {
     fun getApplications(): List<TogglesApplication>
 
     @Query(
-        "SELECT * FROM " + ApplicationTable.TABLE_NAME + " WHERE " + ApplicationTable.COL_PACK_NAME +
-            " = (:packageName)"
+        "SELECT * FROM " + ApplicationTable.TABLE_NAME + " WHERE " + ApplicationTable.COL_PACK_NAME + " = (:packageName)"
     )
     fun getApplicationByPackageName(packageName: String): TogglesApplication?
 

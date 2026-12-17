@@ -26,7 +26,7 @@ data class ViewState(
     val title: String? = null,
     val stringValue: String? = null,
     val saving: Boolean = false,
-    val reverting: Boolean = false,
+    val reverting: Boolean = false
 )
 
 private sealed interface PartialViewState {
@@ -46,11 +46,13 @@ class StringValueViewModel
     @IoDispatcher
     private val ioDispatcher: CoroutineDispatcher,
     private val clock: Clock,
-    @Assisted stringConfiguration: StringConfiguration,
+    @Assisted stringConfiguration: StringConfiguration
 ) : ViewModel() {
     @AssistedFactory
     interface Factory {
-        fun create(stringConfiguration: StringConfiguration): StringValueViewModel
+        fun create(
+            stringConfiguration: StringConfiguration
+        ): StringValueViewModel
     }
 
     private val configurationId = stringConfiguration.configurationId
@@ -83,8 +85,8 @@ class StringValueViewModel
         }
     }
 
-    private fun reduce(previousState: ViewState, partialViewState: PartialViewState): ViewState =
-        when (partialViewState) {
+    private fun reduce(previousState: ViewState, partialViewState: PartialViewState): ViewState {
+        return when (partialViewState) {
             is PartialViewState.NewConfiguration -> {
                 previousState.copy(title = partialViewState.title)
             }
@@ -105,6 +107,7 @@ class StringValueViewModel
                 previousState.copy(stringValue = partialViewState.value)
             }
         }
+    }
 
     fun setStringValue(newValue: String) {
         state.value = reduce(state.value, PartialViewState.NewConfigurationValue(newValue))

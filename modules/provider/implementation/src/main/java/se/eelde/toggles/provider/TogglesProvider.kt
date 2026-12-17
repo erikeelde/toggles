@@ -73,10 +73,12 @@ class TogglesProvider : ContentProvider() {
     }
 
     internal var entryPointBuilder: EntryPointBuilder = object : EntryPointBuilder {
-        override fun build(context: Context): TogglesProviderEntryPoint = EntryPointAccessors.fromApplication(
-            context,
-            TogglesProviderEntryPoint::class.java
-        )
+        override fun build(context: Context): TogglesProviderEntryPoint {
+            return EntryPointAccessors.fromApplication(
+                context,
+                TogglesProviderEntryPoint::class.java
+            )
+        }
     }
 
     @EntryPoint
@@ -113,7 +115,7 @@ class TogglesProvider : ContentProvider() {
                 id = 0,
                 packageName = callingPackageName,
                 applicationLabel = packageManagerWrapper.applicationLabel,
-                shortcutId = callingPackageName
+                shortcutId = callingPackageName,
             )
 
             togglesApplication.id = applicationDao.insert(togglesApplication)
@@ -153,7 +155,7 @@ class TogglesProvider : ContentProvider() {
         projection: Array<String>?,
         selection: String?,
         selectionArgs: Array<String>?,
-        sortOrder: String?,
+        sortOrder: String?
     ): Cursor {
         val callingApplication = getCallingApplication(applicationDao)
         if (!isTogglesApplication(callingApplication)) {
@@ -227,8 +229,9 @@ class TogglesProvider : ContentProvider() {
         return cursor
     }
 
-    private fun isTogglesApplication(callingApplication: TogglesApplication): Boolean =
-        callingApplication.packageName == requireContext.packageName
+    private fun isTogglesApplication(callingApplication: TogglesApplication): Boolean {
+        return callingApplication.packageName == requireContext.packageName
+    }
 
     @Suppress("LongMethod", "CyclomaticComplexMethod")
     override fun insert(uri: Uri, values: ContentValues?): Uri? {
@@ -256,7 +259,7 @@ class TogglesProvider : ContentProvider() {
                             applicationId = callingApplication.id,
                             key = toggle.key,
                             type = toggle.type,
-                            lastUse = clock.now()
+                            lastUse = clock.now(),
                         )
 
                     togglesConfiguration.id = configurationDao.insert(togglesConfiguration)
@@ -310,7 +313,7 @@ class TogglesProvider : ContentProvider() {
                     applicationId = callingApplication.id,
                     key = togglesConfiguration.key,
                     type = togglesConfiguration.type,
-                    lastUse = clock.now()
+                    lastUse = clock.now(),
                 )
                 insertId = try {
                     configurationDao.insert(databaseConfiguration)
@@ -386,7 +389,12 @@ class TogglesProvider : ContentProvider() {
         return super.bulkInsert(uri, values)
     }
 
-    override fun update(uri: Uri, values: ContentValues?, selection: String?, selectionArgs: Array<String>?): Int {
+    override fun update(
+        uri: Uri,
+        values: ContentValues?,
+        selection: String?,
+        selectionArgs: Array<String>?
+    ): Int {
         val callingApplication = getCallingApplication(applicationDao)
 
         if (!isTogglesApplication(callingApplication)) {
@@ -407,7 +415,7 @@ class TogglesProvider : ContentProvider() {
     private fun performUpdate(
         uri: Uri,
         contentValues: ContentValues,
-        callingApplication: TogglesApplication,
+        callingApplication: TogglesApplication
     ): Pair<Int, Uri> = when (togglesUriMatcher.match(uri)) {
         UriMatch.CURRENT_CONFIGURATION_ID -> {
             val toggle = Toggle.fromContentValues(contentValues)
@@ -539,11 +547,8 @@ class TogglesProvider : ContentProvider() {
                 "vnd.android.cursor.dir/vnd.$packageName.predefinedConfigurationValue"
 
             UriMatch.CONFIGURATION_VALUE_ID -> "vnd.android.cursor.dir/vnd.$packageName.configurationValue"
-
             UriMatch.CONFIGURATION_VALUE_KEY -> "vnd.android.cursor.dir/vnd.$packageName.configurationValue"
-
             UriMatch.CONFIGURATION_VALUES -> "vnd.android.cursor.dir/vnd.$packageName.configurationValue"
-
             UriMatch.SCOPES ->
                 "vnd.android.cursor.dir/vnd.$packageName.scope"
 
@@ -553,19 +558,27 @@ class TogglesProvider : ContentProvider() {
 
     companion object {
 
-        private fun getDefaultScope(scopeDao: ProviderScopeDao, applicationId: Long): TogglesScope =
-            scopeDao.getDefaultScope(applicationId)
-                ?: error("No default scope for application $applicationId")
+        private fun getDefaultScope(
+            scopeDao: ProviderScopeDao,
+            applicationId: Long
+        ): TogglesScope = scopeDao.getDefaultScope(applicationId)
+            ?: error("No default scope for application $applicationId")
 
-        private fun getSelectedScope(scopeDao: ProviderScopeDao, applicationId: Long): TogglesScope =
-            scopeDao.getSelectedScope(applicationId)
-                ?: error("No selected scope for application $applicationId")
+        private fun getSelectedScope(
+            scopeDao: ProviderScopeDao,
+            applicationId: Long
+        ): TogglesScope = scopeDao.getSelectedScope(applicationId)
+            ?: error("No selected scope for application $applicationId")
 
         // Scope construction (names, timestamps) lives on TogglesScope's companion object in
         // modules/database/implementation so the agent API's on-demand application creation
         // (AgentCallHandler.resolveOrCreateApplication) produces identical scopes without
         // duplicating this logic.
-        private fun createDefaultScope(scopeDao: ProviderScopeDao, applicationId: Long, clock: Clock): TogglesScope {
+        private fun createDefaultScope(
+            scopeDao: ProviderScopeDao,
+            applicationId: Long,
+            clock: Clock,
+        ): TogglesScope {
             val scope = TogglesScope.defaultScope(applicationId, clock)
             scope.id = scopeDao.insert(scope)
             return scope

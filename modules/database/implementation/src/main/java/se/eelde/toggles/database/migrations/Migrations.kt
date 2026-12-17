@@ -8,18 +8,18 @@ import androidx.sqlite.db.SupportSQLiteDatabase
 object Migrations {
     internal const val LEGACY_SCOPE_NAME = "wrench_default"
 
-    private const val DATABASE_VERSION_1 = 1
-    private const val DATABASE_VERSION_2 = 2
-    private const val DATABASE_VERSION_3 = 3
-    private const val DATABASE_VERSION_4 = 4
-    private const val DATABASE_VERSION_5 = 5
-    private const val DATABASE_VERSION_6 = 6
-    private const val DATABASE_VERSION_7 = 7
-    private const val DATABASE_VERSION_8 = 8
-    private const val DATABASE_VERSION_9 = 9
-    private const val DATABASE_VERSION_10 = 10
-    private const val DATABASE_VERSION_11 = 11
-    private const val DATABASE_VERSION_12 = 12
+    private const val databaseVersion1 = 1
+    private const val databaseVersion2 = 2
+    private const val databaseVersion3 = 3
+    private const val databaseVersion4 = 4
+    private const val databaseVersion5 = 5
+    private const val databaseVersion6 = 6
+    private const val databaseVersion7 = 7
+    private const val databaseVersion8 = 8
+    private const val databaseVersion9 = 9
+    private const val databaseVersion10 = 10
+    private const val databaseVersion11 = 11
+    private const val databaseVersion12 = 12
 
     /**
      * A configuration key is the sole identifier of a toggle, so a row whose key is null - or
@@ -30,7 +30,7 @@ object Migrations {
     private const val UNREACHABLE_KEY =
         "configurationKey IS NULL OR TRIM(configurationKey, ' ' || char(9) || char(10) || char(13)) = ''"
 
-    val MIGRATION_1_2: Migration = object : Migration(DATABASE_VERSION_1, DATABASE_VERSION_2) {
+    val MIGRATION_1_2: Migration = object : Migration(databaseVersion1, databaseVersion2) {
         override fun migrate(db: SupportSQLiteDatabase) {
             run {
                 val tableName = "application"
@@ -144,7 +144,7 @@ object Migrations {
         }
     }
 
-    val MIGRATION_2_3: Migration = object : Migration(DATABASE_VERSION_2, DATABASE_VERSION_3) {
+    val MIGRATION_2_3: Migration = object : Migration(databaseVersion2, databaseVersion3) {
         override fun migrate(db: SupportSQLiteDatabase) {
             run {
                 // Reinstate indexes - due to a bug in a previous migration (1 -> 2) these indexes may be missing.
@@ -241,7 +241,7 @@ object Migrations {
         }
     }
 
-    val MIGRATION_3_4: Migration = object : Migration(DATABASE_VERSION_3, DATABASE_VERSION_4) {
+    val MIGRATION_3_4: Migration = object : Migration(databaseVersion3, databaseVersion4) {
         override fun migrate(db: SupportSQLiteDatabase) {
             run {
                 val tableName = "TogglesNotification"
@@ -275,7 +275,7 @@ object Migrations {
             }
         }
     }
-    val MIGRATION_4_5: Migration = object : Migration(DATABASE_VERSION_4, DATABASE_VERSION_5) {
+    val MIGRATION_4_5: Migration = object : Migration(databaseVersion4, databaseVersion5) {
         override fun migrate(db: SupportSQLiteDatabase) {
             run {
                 val tableName = "TogglesNotification"
@@ -283,7 +283,7 @@ object Migrations {
             }
         }
     }
-    val MIGRATION_5_6: Migration = object : Migration(DATABASE_VERSION_5, DATABASE_VERSION_6) {
+    val MIGRATION_5_6: Migration = object : Migration(databaseVersion5, databaseVersion6) {
         override fun migrate(db: SupportSQLiteDatabase) {
             run {
                 val tableName = "predefinedConfigurationValue"
@@ -309,7 +309,7 @@ object Migrations {
         }
     }
 
-    val MIGRATION_6_7: Migration = object : Migration(DATABASE_VERSION_6, DATABASE_VERSION_7) {
+    val MIGRATION_6_7: Migration = object : Migration(databaseVersion6, databaseVersion7) {
         override fun migrate(db: SupportSQLiteDatabase) {
             run {
                 val tableName = "scope"
@@ -321,7 +321,7 @@ object Migrations {
         }
     }
 
-    val MIGRATION_7_8: Migration = object : Migration(DATABASE_VERSION_7, DATABASE_VERSION_8) {
+    val MIGRATION_7_8: Migration = object : Migration(databaseVersion7, databaseVersion8) {
         override fun migrate(db: SupportSQLiteDatabase) {
             run {
                 val tableName = "configurationValue"
@@ -352,7 +352,7 @@ object Migrations {
         }
     }
 
-    val MIGRATION_8_9: Migration = object : Migration(DATABASE_VERSION_8, DATABASE_VERSION_9) {
+    val MIGRATION_8_9: Migration = object : Migration(databaseVersion8, databaseVersion9) {
         override fun migrate(db: SupportSQLiteDatabase) {
             db.execSQL(
                 "ALTER TABLE application ADD COLUMN agentControlEnabled INTEGER NOT NULL DEFAULT 1"
@@ -360,7 +360,7 @@ object Migrations {
         }
     }
 
-    val MIGRATION_9_10: Migration = object : Migration(DATABASE_VERSION_9, DATABASE_VERSION_10) {
+    val MIGRATION_9_10: Migration = object : Migration(databaseVersion9, databaseVersion10) {
         override fun migrate(db: SupportSQLiteDatabase) {
             run {
                 val tableName = "configurationValue"
@@ -403,7 +403,7 @@ object Migrations {
         }
     }
 
-    val MIGRATION_10_11: Migration = object : Migration(DATABASE_VERSION_10, DATABASE_VERSION_11) {
+    val MIGRATION_10_11: Migration = object : Migration(databaseVersion10, databaseVersion11) {
         override fun migrate(db: SupportSQLiteDatabase) {
             run {
                 // Drop children of unreachable configurations explicitly. Both child tables
@@ -441,7 +441,7 @@ object Migrations {
         }
     }
 
-    val MIGRATION_11_12: Migration = object : Migration(DATABASE_VERSION_11, DATABASE_VERSION_12) {
+    val MIGRATION_11_12: Migration = object : Migration(databaseVersion11, databaseVersion12) {
         override fun migrate(db: SupportSQLiteDatabase) {
             run {
                 val tableName = "configurationValue"

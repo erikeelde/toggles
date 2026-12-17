@@ -88,7 +88,7 @@ internal class AgentApplicationProvisioner(
             id = 0,
             packageName = packageName,
             applicationLabel = applicationLabel,
-            shortcutId = packageName
+            shortcutId = packageName,
         )
         application.id = agentMutationDao.insertApplication(application)
 

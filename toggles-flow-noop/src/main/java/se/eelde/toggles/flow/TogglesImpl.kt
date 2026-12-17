@@ -13,5 +13,9 @@ public class TogglesImpl(@Suppress("UNUSED_PARAMETER") context: Context) : Toggl
 
     override fun toggle(key: String, defaultValue: String): Flow<String> = flowOf(defaultValue)
 
-    override fun <T : Enum<T>> toggle(key: String, type: Class<T>, defaultValue: T): Flow<T> = flowOf(defaultValue)
+    override fun <T : Enum<T>> toggle(
+        key: String,
+        type: Class<T>,
+        defaultValue: T
+    ): Flow<T> = flowOf(defaultValue)
 }
