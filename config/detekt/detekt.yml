@@ -2,3 +2,6 @@ naming:
   FunctionNaming:
     ignoreAnnotated: ['Composable']
 
+ktlint:
+  TrailingCommaOnCallSite:
+    useTrailingCommaOnCallSite: false

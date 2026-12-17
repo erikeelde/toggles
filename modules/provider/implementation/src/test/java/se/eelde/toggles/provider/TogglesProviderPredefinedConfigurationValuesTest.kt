@@ -117,19 +117,15 @@ class TogglesProviderPredefinedConfigurationValuesTest {
         togglesProvider.delete(TogglesProviderContract.toggleValueUri(), null, null)
     }
 
-    private fun getToggleValue(value: String): ToggleValue {
-        return ToggleValue {
-            id = 0
-            this.value = value
-        }
+    private fun getToggleValue(value: String): ToggleValue = ToggleValue {
+        id = 0
+        this.value = value
     }
 
-    private fun getToggle(key: String): Toggle {
-        return Toggle {
-            id = 0L
-            type = "toggletype"
-            this.key = key
-            value = "togglevalue"
-        }
+    private fun getToggle(key: String): Toggle = Toggle {
+        id = 0L
+        type = "toggletype"
+        this.key = key
+        value = "togglevalue"
     }
 }

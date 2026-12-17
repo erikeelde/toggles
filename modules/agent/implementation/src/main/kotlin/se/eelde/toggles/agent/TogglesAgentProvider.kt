@@ -130,24 +130,18 @@ class TogglesAgentProvider : ContentProvider() {
         projection: Array<String>?,
         selection: String?,
         selectionArgs: Array<String>?,
-        sortOrder: String?
+        sortOrder: String?,
     ): Cursor? = null
 
     override fun insert(uri: Uri, values: ContentValues?): Uri? = null
 
-    override fun update(
-        uri: Uri,
-        values: ContentValues?,
-        selection: String?,
-        selectionArgs: Array<String>?
-    ): Int = 0
+    override fun update(uri: Uri, values: ContentValues?, selection: String?, selectionArgs: Array<String>?): Int = 0
 
     override fun delete(uri: Uri, selection: String?, selectionArgs: Array<String>?): Int = 0
 
-    override fun call(method: String, arg: String?, extras: Bundle?): Bundle =
-        Bundle().apply {
-            putString(RESULT_KEY, callResult(method, extras))
-        }
+    override fun call(method: String, arg: String?, extras: Bundle?): Bundle = Bundle().apply {
+        putString(RESULT_KEY, callResult(method, extras))
+    }
 
     // Two early returns — caller authorization, then the enabled gate — each a distinct rejection
     // reason a caller needs to tell apart, same rationale AgentCallHandler's endpoints use.

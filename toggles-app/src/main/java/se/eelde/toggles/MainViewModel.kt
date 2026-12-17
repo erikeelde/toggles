@@ -7,9 +7,7 @@ import se.eelde.toggles.flow.Toggles
 import javax.inject.Inject
 
 @HiltViewModel
-class MainViewModel @Inject constructor(
-    toggles: Toggles,
-) : ViewModel() {
+class MainViewModel @Inject constructor(toggles: Toggles) : ViewModel() {
     /**
      * When true, the leaf editor/scope screens render as a dialog overlay; when false they
      * render as the adaptive extra pane. Dogfooded through the app's own toggles-flow instance.

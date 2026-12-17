@@ -19,18 +19,18 @@ import kotlin.time.Clock
 
 internal data class ViewState(
     val title: String? = null,
-    val scopes: List<TogglesScope> = listOf(),
+    val scopes: List<TogglesScope> = emptyList(),
     val selectedScope: TogglesScope? = null,
     val saving: Boolean = false,
-    val reverting: Boolean = false
+    val reverting: Boolean = false,
 )
 
-private sealed class PartialViewState {
-    object Empty : PartialViewState()
-    data class NewConfiguration(val title: String?) : PartialViewState()
-    class Scopes(val scopes: List<TogglesScope>) : PartialViewState()
-    object Saving : PartialViewState()
-    object Reverting : PartialViewState()
+private sealed interface PartialViewState {
+    object Empty : PartialViewState
+    data class NewConfiguration(val title: String?) : PartialViewState
+    class Scopes(val scopes: List<TogglesScope>) : PartialViewState
+    object Saving : PartialViewState
+    object Reverting : PartialViewState
 }
 
 @HiltViewModel(assistedFactory = ScopeViewModel.Factory::class)
@@ -44,32 +44,32 @@ class ScopeViewModel @AssistedInject internal constructor(
 
     @AssistedFactory
     interface Factory {
-        fun create(
-            scope: Scope
-        ): ScopeViewModel
+        fun create(scope: Scope): ScopeViewModel
     }
 
     private val applicationId: Long = scope.applicationId
 
-    private val _state = MutableStateFlow(reduce(ViewState(), PartialViewState.Empty))
-
     internal val state: StateFlow<ViewState>
-        get() = _state
+        field = MutableStateFlow(reduce(ViewState(), PartialViewState.Empty))
 
     init {
         viewModelScope.launch {
             scopeDao.getScopes(applicationId = applicationId).collect {
-                _state.value = reduce(_state.value, PartialViewState.Scopes(it))
+                state.value = reduce(state.value, PartialViewState.Scopes(it))
             }
         }
     }
 
-    private fun reduce(previousState: ViewState, partialViewState: PartialViewState): ViewState {
-        return when (partialViewState) {
+    private fun reduce(previousState: ViewState, partialViewState: PartialViewState): ViewState =
+        when (partialViewState) {
             PartialViewState.Empty -> previousState
+
             is PartialViewState.NewConfiguration -> previousState
+
             PartialViewState.Reverting -> previousState
+
             PartialViewState.Saving -> previousState
+
             is PartialViewState.Scopes -> {
                 previousState.copy(
                     selectedScope = partialViewState.scopes.maxByOrNull { it.timeStamp }
@@ -78,7 +78,6 @@ class ScopeViewModel @AssistedInject internal constructor(
                 )
             }
         }
-    }
 
     internal fun selectScope(togglesScope: TogglesScope) {
         viewModelScope.launch {

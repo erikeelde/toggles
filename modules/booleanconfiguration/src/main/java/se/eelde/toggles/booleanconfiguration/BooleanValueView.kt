@@ -50,7 +50,7 @@ fun BooleanValueView(
         revert = { scope.launch { viewModel.revertClick() } },
         checkedChanged = { viewModel.checkedChanged(it) },
         popBackStack = back,
-        asDialog = asDialog,
+        asDialog = asDialog
     )
 }
 
@@ -73,24 +73,24 @@ fun BooleanValueView(
         @OptIn(ExperimentalMaterial3ExpressiveApi::class)
         ButtonGroup(
             overflowIndicator = { ButtonGroupDefaults.OverflowIndicator(it) },
-            modifier = Modifier.padding(8.dp),
+            modifier = Modifier.padding(8.dp)
         ) {
             toggleableItem(
                 checked = viewState.checked == false,
                 label = "Off",
-                onCheckedChange = { checkedChanged(false) },
+                onCheckedChange = { checkedChanged(false) }
             )
             toggleableItem(
                 checked = viewState.checked == true,
                 label = "On",
-                onCheckedChange = { checkedChanged(true) },
+                onCheckedChange = { checkedChanged(true) }
             )
         }
 
         @OptIn(ExperimentalMaterial3ExpressiveApi::class)
         ButtonGroup(
             overflowIndicator = { ButtonGroupDefaults.OverflowIndicator(it) },
-            modifier = Modifier.fillMaxWidth().padding(8.dp),
+            modifier = Modifier.fillMaxWidth().padding(8.dp)
         ) {
             clickableItem(label = "Revert", onClick = {
                 scope.launch {
@@ -111,7 +111,7 @@ fun BooleanValueView(
         ToggleEditorDialog(
             title = viewState.title.orEmpty(),
             modifier = modifier,
-            content = body,
+            content = body
         )
     } else {
         Scaffold(
@@ -128,9 +128,9 @@ fun BooleanValueView(
                                 )
                             }
                         }
-                    },
+                    }
                 )
-            },
+            }
         ) { paddingValues ->
             Surface(
                 modifier = Modifier

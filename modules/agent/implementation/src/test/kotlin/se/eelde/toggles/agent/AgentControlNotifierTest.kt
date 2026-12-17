@@ -68,7 +68,7 @@ class AgentControlNotifierTest {
         val title = notification.extras.getCharSequence(Notification.EXTRA_TITLE).toString()
         val text = notification.extras.getCharSequence(Notification.EXTRA_TEXT).toString()
         assertTrue(
-            "expected the package name in the notification, got title=\"$title\" text=\"$text\"",
+            """expected the package name in the notification, got title="$title" text="$text"""",
             title.contains("com.example.app") || text.contains("com.example.app")
         )
     }

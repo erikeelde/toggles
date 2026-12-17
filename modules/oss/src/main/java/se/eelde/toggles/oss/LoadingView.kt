@@ -13,10 +13,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 
 @Composable
-fun LoadingView(loadingTitle: String, modifier: Modifier = Modifier) =
-    LoadingView(modifier = modifier) {
-        Text(text = loadingTitle)
-    }
+fun LoadingView(loadingTitle: String, modifier: Modifier = Modifier) = LoadingView(modifier = modifier) {
+    Text(text = loadingTitle)
+}
 
 @Composable
 fun LoadingView(modifier: Modifier = Modifier, content: @Composable () -> Unit = {}) {

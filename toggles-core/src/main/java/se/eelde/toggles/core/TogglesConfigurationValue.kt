@@ -24,33 +24,30 @@ public class TogglesConfigurationValue private constructor(
         public var scope: Long = 0
 
         public fun setId(id: Long): Builder = apply { this.id = id }
-        public fun setConfigurationId(configurationId: Long): Builder =
-            apply { this.configurationId = configurationId }
+        public fun setConfigurationId(configurationId: Long): Builder = apply { this.configurationId = configurationId }
 
         public fun setValue(value: String): Builder = apply { this.value = value }
         public fun setScope(scope: Long): Builder = apply { this.scope = scope }
 
-        public fun build(): TogglesConfigurationValue =
-            TogglesConfigurationValue(
-                id = id,
-                configurationId = configurationId,
-                value = value,
-                scope = scope
-            )
+        public fun build(): TogglesConfigurationValue = TogglesConfigurationValue(
+            id = id,
+            configurationId = configurationId,
+            value = value,
+            scope = scope
+        )
     }
 
     public fun copy(
         id: Long = this.id,
         configurationId: Long = this.configurationId,
         value: String? = this.value,
-        scope: Long = this.scope
-    ): TogglesConfigurationValue =
-        TogglesConfigurationValue(
-            id = id,
-            configurationId = configurationId,
-            value = value,
-            scope = scope
-        )
+        scope: Long = this.scope,
+    ): TogglesConfigurationValue = TogglesConfigurationValue(
+        id = id,
+        configurationId = configurationId,
+        value = value,
+        scope = scope
+    )
 
     public fun toContentValues(): ContentValues = ContentValues().apply {
         put(ColumnNames.ConfigurationValue.COL_ID, id)
@@ -81,40 +78,34 @@ public class TogglesConfigurationValue private constructor(
         return result
     }
 
-    override fun toString(): String {
-        return "TogglesConfigurationValue(id=$id, configurationId='$configurationId', value=$value, scope='$scope')"
-    }
+    override fun toString(): String =
+        "TogglesConfigurationValue(id=$id, configurationId='$configurationId', value=$value, scope='$scope')"
 
     public companion object {
         @JvmStatic
-        public fun fromContentValues(values: ContentValues): TogglesConfigurationValue {
-            return TogglesConfigurationValue(
-                id = values.getAsLong(ColumnNames.ConfigurationValue.COL_ID) ?: 0,
-                configurationId = requireNotNull(
-                    values.getAsLong(ColumnNames.ConfigurationValue.COL_CONFIG_ID)
-                ) { "Missing required field: ${ColumnNames.ConfigurationValue.COL_CONFIG_ID}" },
-                value = values.getAsString(ColumnNames.ConfigurationValue.COL_VALUE),
-                scope = requireNotNull(
-                    values.getAsLong(ColumnNames.ConfigurationValue.COL_SCOPE)
-                ) { "Missing required field: ${ColumnNames.ConfigurationValue.COL_SCOPE}" },
-            )
-        }
+        public fun fromContentValues(values: ContentValues): TogglesConfigurationValue = TogglesConfigurationValue(
+            id = values.getAsLong(ColumnNames.ConfigurationValue.COL_ID) ?: 0,
+            configurationId = requireNotNull(
+                values.getAsLong(ColumnNames.ConfigurationValue.COL_CONFIG_ID)
+            ) { "Missing required field: ${ColumnNames.ConfigurationValue.COL_CONFIG_ID}" },
+            value = values.getAsString(ColumnNames.ConfigurationValue.COL_VALUE),
+            scope = requireNotNull(
+                values.getAsLong(ColumnNames.ConfigurationValue.COL_SCOPE)
+            ) { "Missing required field: ${ColumnNames.ConfigurationValue.COL_SCOPE}" }
+        )
 
         @JvmStatic
-        public fun fromCursor(cursor: Cursor): TogglesConfigurationValue {
-            return TogglesConfigurationValue(
-                id = cursor.getLongOrThrow(ColumnNames.ConfigurationValue.COL_ID),
-                configurationId = cursor.getLongOrThrow(ColumnNames.ConfigurationValue.COL_CONFIG_ID),
-                value = cursor.getStringOrNull(ColumnNames.ConfigurationValue.COL_VALUE),
-                scope = cursor.getLongOrThrow(ColumnNames.ConfigurationValue.COL_SCOPE),
-            )
-        }
+        public fun fromCursor(cursor: Cursor): TogglesConfigurationValue = TogglesConfigurationValue(
+            id = cursor.getLongOrThrow(ColumnNames.ConfigurationValue.COL_ID),
+            configurationId = cursor.getLongOrThrow(ColumnNames.ConfigurationValue.COL_CONFIG_ID),
+            value = cursor.getStringOrNull(ColumnNames.ConfigurationValue.COL_VALUE),
+            scope = cursor.getLongOrThrow(ColumnNames.ConfigurationValue.COL_SCOPE)
+        )
     }
 }
 
 @JvmSynthetic
 @Suppress("LibraryEntitiesShouldNotBePublic")
-public fun TogglesConfigurationValue(initializer: TogglesConfigurationValue.Builder.() -> Unit):
-    TogglesConfigurationValue {
-    return TogglesConfigurationValue.Builder().apply(initializer).build()
-}
+public fun TogglesConfigurationValue(
+    initializer: TogglesConfigurationValue.Builder.() -> Unit,
+): TogglesConfigurationValue = TogglesConfigurationValue.Builder().apply(initializer).build()

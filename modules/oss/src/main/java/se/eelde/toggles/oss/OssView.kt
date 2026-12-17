@@ -164,7 +164,7 @@ fun LicenseSelector(title: String, licenses: ImmutableList<License>, close: () -
                 ) {
                     Text(stringResource(id = R.string.close))
                 }
-            },
+            }
         )
     }
 }

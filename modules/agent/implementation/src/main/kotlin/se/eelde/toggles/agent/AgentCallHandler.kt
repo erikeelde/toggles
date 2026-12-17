@@ -62,12 +62,19 @@ class AgentCallHandler(
     fun handle(method: String, extras: Bundle?): String = try {
         when (method) {
             AgentCallContract.METHOD_SET_CONFIGURATION_VALUE -> setConfigurationValue(extras)
+
             AgentCallContract.METHOD_CREATE_SCOPE -> createScope(extras)
+
             AgentCallContract.METHOD_SELECT_SCOPE -> selectScope(extras)
+
             AgentCallContract.METHOD_CREATE_CONFIGURATION -> createConfiguration(extras)
+
             AgentCallContract.METHOD_DELETE_CONFIGURATION -> deleteConfiguration(extras)
+
             AgentCallContract.METHOD_DELETE_CONFIGURATION_VALUE -> configurationValueDeleter.handle(extras)
+
             AgentCallContract.METHOD_DELETE_SCOPE -> scopeDeleter.handle(extras)
+
             else -> AgentError.json(
                 AgentErrorCode.UNKNOWN_ENDPOINT,
                 "no such method: $method. Read /describe for the available endpoints."

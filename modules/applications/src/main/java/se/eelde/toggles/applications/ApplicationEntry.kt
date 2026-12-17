@@ -19,20 +19,18 @@ import androidx.navigation3.runtime.NavKey
 import se.eelde.toggles.routes.Applications
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterial3AdaptiveApi::class)
-fun EntryProviderScope<NavKey>.applicationNavigations(
-    navigateToConfigurations: (Long) -> Unit,
-) {
+fun EntryProviderScope<NavKey>.applicationNavigations(navigateToConfigurations: (Long) -> Unit) {
     entry<Applications>(
         metadata = ListDetailSceneStrategy.listPane(
             detailPlaceholder = {
                 Box(
                     modifier = Modifier.fillMaxSize(),
-                    contentAlignment = Alignment.Center,
+                    contentAlignment = Alignment.Center
                 ) {
                     Text(
                         text = "Select an application",
                         style = MaterialTheme.typography.bodyLarge,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                 }
             }
@@ -44,7 +42,7 @@ fun EntryProviderScope<NavKey>.applicationNavigations(
         Scaffold(
             topBar = {
                 TopAppBar(title = { Text("Applications") })
-            },
+            }
         ) { paddingValues ->
             ApplicationsView(
                 viewState = viewState.value,

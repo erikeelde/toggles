@@ -372,18 +372,16 @@ class TogglesAgentProviderTest {
         assertEquals(1, list.applications.count { it.packageName == "com.example.app" })
     }
 
-    private fun setConfigurationValueExtras(configurationId: Long, scopeId: Long, value: String) =
-        Bundle().apply {
-            putLong("configurationId", configurationId)
-            putLong("scopeId", scopeId)
-            putString("value", value)
-        }
+    private fun setConfigurationValueExtras(configurationId: Long, scopeId: Long, value: String) = Bundle().apply {
+        putLong("configurationId", configurationId)
+        putLong("scopeId", scopeId)
+        putString("value", value)
+    }
 
-    private fun deleteScopeExtras(packageName: String, scopeId: Long) =
-        Bundle().apply {
-            putString("package", packageName)
-            putLong("scopeId", scopeId)
-        }
+    private fun deleteScopeExtras(packageName: String, scopeId: Long) = Bundle().apply {
+        putString("package", packageName)
+        putLong("scopeId", scopeId)
+    }
 
     // AgentApiGate resolves the gate for context.packageName specifically (see its kdoc), so
     // tests must register the toggle under this exact package — the actual package Robolectric
@@ -409,15 +407,14 @@ class TogglesAgentProviderTest {
             )
         )
 
-    private fun insertScope(applicationId: Long, name: String): Long =
-        togglesDatabase.providerScopeDao().insert(
-            TogglesScope(
-                id = 0,
-                applicationId = applicationId,
-                name = name,
-                timeStamp = Instant.fromEpochMilliseconds(0)
-            )
+    private fun insertScope(applicationId: Long, name: String): Long = togglesDatabase.providerScopeDao().insert(
+        TogglesScope(
+            id = 0,
+            applicationId = applicationId,
+            name = name,
+            timeStamp = Instant.fromEpochMilliseconds(0)
         )
+    )
 
     private fun insertConfiguration(applicationId: Long, key: String, type: String): Long =
         togglesDatabase.providerConfigurationDao().insert(

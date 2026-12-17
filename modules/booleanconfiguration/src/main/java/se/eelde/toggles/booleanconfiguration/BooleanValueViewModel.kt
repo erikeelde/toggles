@@ -26,15 +26,15 @@ data class ViewState(
     val title: String? = null,
     val checked: Boolean? = null,
     val saving: Boolean = false,
-    val reverting: Boolean = false
+    val reverting: Boolean = false,
 )
 
-private sealed class PartialViewState {
-    object Empty : PartialViewState()
-    data class NewConfiguration(val title: String?) : PartialViewState()
-    data class NewConfigurationValue(val checked: Boolean) : PartialViewState()
-    object Saving : PartialViewState()
-    object Reverting : PartialViewState()
+private sealed interface PartialViewState {
+    object Empty : PartialViewState
+    data class NewConfiguration(val title: String?) : PartialViewState
+    data class NewConfigurationValue(val checked: Boolean) : PartialViewState
+    object Saving : PartialViewState
+    object Reverting : PartialViewState
 }
 
 @HiltViewModel(assistedFactory = BooleanValueViewModel.Factory::class)
@@ -45,30 +45,26 @@ class BooleanValueViewModel @AssistedInject internal constructor(
     @IoDispatcher
     private val ioDispatcher: CoroutineDispatcher,
     private val clock: Clock,
-    @Assisted booleanConfiguration: BooleanConfiguration
+    @Assisted booleanConfiguration: BooleanConfiguration,
 ) : ViewModel() {
 
     @AssistedFactory
     interface Factory {
-        fun create(
-            booleanConfiguration: BooleanConfiguration
-        ): BooleanValueViewModel
+        fun create(booleanConfiguration: BooleanConfiguration): BooleanValueViewModel
     }
 
     private val configurationId = booleanConfiguration.configurationId
     private val scopeId = booleanConfiguration.scopeId
 
-    private val _state = MutableStateFlow(reduce(ViewState(), PartialViewState.Empty))
-
     val state: StateFlow<ViewState>
-        get() = _state
+        field = MutableStateFlow(reduce(ViewState(), PartialViewState.Empty))
 
     private var selectedConfigurationValue: TogglesConfigurationValue? = null
 
     init {
         viewModelScope.launch {
             configurationDao.getConfiguration(configurationId).collect {
-                _state.value = reduce(state.value, PartialViewState.NewConfiguration(it?.key))
+                state.value = reduce(state.value, PartialViewState.NewConfiguration(it?.key))
             }
         }
         viewModelScope.launch {
@@ -76,7 +72,7 @@ class BooleanValueViewModel @AssistedInject internal constructor(
                 if (it != null) {
                     selectedConfigurationValue = it
                     // viewEffects.value = Event(ViewEffect.CheckedChanged(it.value!!.toBoolean()))
-                    _state.value = reduce(
+                    state.value = reduce(
                         state.value,
                         PartialViewState.NewConfigurationValue(
                             requireNotNull(it.value) { "ConfigurationValue ${it.id} has null value" }.toBoolean()
@@ -88,11 +84,11 @@ class BooleanValueViewModel @AssistedInject internal constructor(
     }
 
     fun checkedChanged(checked: Boolean) {
-        _state.value = reduce(state.value, PartialViewState.NewConfigurationValue(checked))
+        state.value = reduce(state.value, PartialViewState.NewConfigurationValue(checked))
     }
 
-    private fun reduce(previousState: ViewState, partialViewState: PartialViewState): ViewState {
-        return when (partialViewState) {
+    private fun reduce(previousState: ViewState, partialViewState: PartialViewState): ViewState =
+        when (partialViewState) {
             is PartialViewState.NewConfiguration -> {
                 previousState.copy(title = partialViewState.title)
             }
@@ -112,10 +108,9 @@ class BooleanValueViewModel @AssistedInject internal constructor(
             is PartialViewState.NewConfigurationValue ->
                 previousState.copy(checked = partialViewState.checked)
         }
-    }
 
     suspend fun saveClick() {
-        _state.value = reduce(state.value, PartialViewState.Saving)
+        state.value = reduce(state.value, PartialViewState.Saving)
         state.value.checked?.let { checkedState ->
             updateConfigurationValue(checkedState.toString()).join()
         } ?: run {
@@ -124,7 +119,7 @@ class BooleanValueViewModel @AssistedInject internal constructor(
     }
 
     suspend fun revertClick() {
-        _state.value = reduce(state.value, PartialViewState.Reverting)
+        state.value = reduce(state.value, PartialViewState.Reverting)
         deleteConfigurationValue().join()
     }
 

@@ -57,8 +57,7 @@ if $run_static; then
   ./gradlew assembleAndroidTest
   ./gradlew detekt
   ./gradlew versionCatalogFormat
-  # TODO: restore detektMain when detekt supports AGP 9 built-in Kotlin (https://github.com/detekt/detekt/issues/8320)
-  # ./gradlew detektMain
+  ./gradlew detektMain
 fi
 
 if $run_unit; then

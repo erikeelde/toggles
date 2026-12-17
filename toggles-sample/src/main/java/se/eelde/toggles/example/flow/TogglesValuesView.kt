@@ -14,11 +14,11 @@ import androidx.compose.ui.unit.dp
 import se.eelde.toggles.example.MyEnum
 import se.eelde.toggles.example.R
 
-sealed class Config<out T : Any> {
-    abstract val title: String
+sealed interface Config<out T : Any> {
+    val title: String
 
-    data class Loading<out T : Any>(override val title: String) : Config<T>()
-    data class Success<out T : Any>(override val title: String, val value: T) : Config<T>()
+    data class Loading<out T : Any>(override val title: String) : Config<T>
+    data class Success<out T : Any>(override val title: String, val value: T) : Config<T>
 }
 
 data class ViewState(
@@ -29,14 +29,13 @@ data class ViewState(
     val enumConfig: Config<MyEnum>,
 ) {
     companion object {
-        fun loading(resources: Resources): ViewState =
-            ViewState(
-                stringConfig = Config.Loading(resources.getString(R.string.string_configuration)),
-                intConfig = Config.Loading(resources.getString(R.string.int_configuration)),
-                boolConfig = Config.Loading(resources.getString(R.string.boolean_configuration)),
-                urlConfig = Config.Loading(resources.getString(R.string.url_configuration)),
-                enumConfig = Config.Loading(resources.getString(R.string.enum_configuration)),
-            )
+        fun loading(resources: Resources): ViewState = ViewState(
+            stringConfig = Config.Loading(resources.getString(R.string.string_configuration)),
+            intConfig = Config.Loading(resources.getString(R.string.int_configuration)),
+            boolConfig = Config.Loading(resources.getString(R.string.boolean_configuration)),
+            urlConfig = Config.Loading(resources.getString(R.string.url_configuration)),
+            enumConfig = Config.Loading(resources.getString(R.string.enum_configuration))
+        )
     }
 }
 

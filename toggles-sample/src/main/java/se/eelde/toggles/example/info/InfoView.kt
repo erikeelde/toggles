@@ -27,12 +27,12 @@ private fun InfoView(viewState: InfoViewState, modifier: Modifier = Modifier) {
             Text(text = "Configurations")
         }
 
-        viewState.configurations.forEach {
-            ListItem(supportingContent = { Text(text = it.type) }) {
-                Text(text = it.key)
+        viewState.configurations.forEach { configuration ->
+            ListItem(supportingContent = { Text(text = configuration.type) }) {
+                Text(text = configuration.key)
             }
 
-            it.values.forEach {
+            configuration.values.forEach {
                 ListItem(
                     modifier = Modifier.padding(start = 16.dp),
                     supportingContent = { Text(text = it.toString()) }

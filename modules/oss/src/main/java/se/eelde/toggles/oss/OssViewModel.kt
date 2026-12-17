@@ -8,44 +8,31 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import javax.inject.Inject
 
-sealed class State<T> {
-    class Loading<T> : State<T>()
-    data class Success<T>(val data: T) : State<T>()
-    data class Failed<T>(val failed: String) : State<T>()
+sealed interface State<T> {
+    class Loading<T> : State<T>
+    data class Success<T>(val data: T) : State<T>
+    data class Failed<T>(val failed: String) : State<T>
 }
 
-data class OssViewState(
-    val loadingState: State<ImmutableList<ViewData>> = State.Loading(),
-)
+data class OssViewState(val loadingState: State<ImmutableList<ViewData>> = State.Loading())
 
-data class ViewData(
-    val title: String,
-    val licenses: List<License>,
-)
+data class ViewData(val title: String, val licenses: List<License>)
 
-data class License(
-    val title: String,
-    val url: String,
-)
+data class License(val title: String, val url: String)
 
-sealed class OssViewEffect {
-    data class Loaded(val viewdData: ImmutableList<ViewData>) : OssViewEffect()
+sealed interface OssViewEffect {
+    data class Loaded(val viewdData: ImmutableList<ViewData>) : OssViewEffect
 }
 
 @HiltViewModel
-class OssProjectViewModel @Inject constructor(
-    licenseParser: LicenceProvider,
-) : ViewModel() {
-
-    private val _state =
-        MutableStateFlow(OssViewState())
+class OssProjectViewModel @Inject constructor(licenseParser: LicenceProvider) : ViewModel() {
 
     val uiState: StateFlow<OssViewState>
-        get() = _state
+        field = MutableStateFlow(OssViewState())
 
     init {
-        _state.value = reduce(
-            _state.value,
+        uiState.value = reduce(
+            uiState.value,
             OssViewEffect.Loaded(
                 licenseParser.licences().map {
                     val licenses = it.spdxLicenses.orEmpty()
@@ -63,12 +50,9 @@ class OssProjectViewModel @Inject constructor(
         )
     }
 
-    fun reduce(
-        oldViewState: OssViewState,
-        viewEffect: OssViewEffect,
-    ) = when (viewEffect) {
+    fun reduce(oldViewState: OssViewState, viewEffect: OssViewEffect) = when (viewEffect) {
         is OssViewEffect.Loaded -> oldViewState.copy(
-            loadingState = State.Success(viewEffect.viewdData),
+            loadingState = State.Success(viewEffect.viewdData)
         )
     }
 }
